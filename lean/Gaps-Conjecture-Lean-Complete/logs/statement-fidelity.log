@@ -1,0 +1,11 @@
+Source for comparison: Gaps-Conjecture-Lean-Round2.zip
+Archive sha256: 96ea1a66625be4562d1c99c4ad2cdf1dbaf2a0d4b168c1c17906ca9c043c5d07
+Cube.lean (entire file, end): byte-identical; sha256 467090d1be059f2bcdc60e86538d328c7442076fa828b12d30dfc03684ffb679
+GapsWitness.lean (def Attainable, theorem gaps_iff_of_exclusion): byte-identical; sha256 a41e1fb3c0d2e01d90ef4802d1457b389149fe3d82bd4a69d939be0cd1f75122
+GapsCore.lean (def posPart, theorem trade_divisible): byte-identical; sha256 27b81ffb0df846ff2861b46bcd3996399ccd41263a24d46134e001e8c8ba114a
+Cube.lean supplies Pt, sum, order, inc, Trade, mag and mass.
+GapsCore.lean supplies posPart and volume. GapsWitness.lean supplies Attainable and GapsConjecture.
+Ghorbani et al. (2020), Section 2.1, equations (1) and (2): integer multiplicity at each subset and signed incidence sum zero for all orders at most t.
+Coordinate.inc_sum (Lean name Trades.inc_sum) identifies inc with the signed sum over containing blocks.
+Trades.mass_twice_volume proves the normalization. Trades.classical_uniform_iff checks the exact-t, uniform-block version in the volume window.
+exit status 0

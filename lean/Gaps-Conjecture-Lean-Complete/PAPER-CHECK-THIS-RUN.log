@@ -1,0 +1,7 @@
+Independent re-execution of selected original manuscript certificate functions (not Lean):
+block-tables PASS
+extremizers PASS
+profiles PASS
+moment-audit PASS
+convolutions and direct products PASS
+The complete connected-graph search and the independent C++ enumeration were not rerun in this turn.

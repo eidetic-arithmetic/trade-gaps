@@ -1,0 +1,21 @@
+{
+  "id": "gaps-conjecture-trades-with-repeated-blocks",
+  "title": "The gaps conjecture for trades with repeated blocks",
+  "statement": "Let $t$ be a nonnegative integer. A trade on a finite set $V$ is a function $f:2^V\\to\\mathbb Z$ such that $\\sum_{X\\supseteq S}f(X)=0$ whenever $S\\subseteq V$ and $|S|\\le t$. Its volume is $\\sum_{X\\subseteq V}\\max(f(X),0)$. Positive and negative coefficients give the two legs, with arbitrary integral multiplicities. Determine the positive attainable volumes strictly below $2^{t+1}$ over all finite carriers. Prove that they are exactly $2^{t+1}-2^j$ for integers $0\\le j\\le t$.",
+  "why_open": "Khosrovshahi and Malik and, independently, Mahmoodian and Soltankhah considered the conjecture in work dating to 1988. Krotov established the simple case in 2018. Ghorbani, Kamali, Khosrovshahi and Krotov explicitly identified the repeated-block case as open in 2020 (page 2). Jason Gray now supplies a mathematical manuscript and a complete Lean proof with this intake request. We request historical and statement review with the proof already in hand.",
+  "references": [
+    "https://doi.org/10.37236/8367",
+    "https://doi.org/10.1002/jcd.21592"
+  ],
+  "fields": [
+    "Combinatorics"
+  ],
+  "authors": [
+    "G. B. Khosrovshahi",
+    "F. Malik",
+    "E. S. Mahmoodian",
+    "N. Soltankhah"
+  ],
+  "year": 1988,
+  "proposer": "jasongray1649"
+}

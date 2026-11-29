@@ -1,0 +1,6 @@
+RepeatedBlockGaps.lean:4875:8: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Trades.gaps_conjecture : Trades.GapsConjecture
+'Trades.gaps_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.classical_uniform_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status 0

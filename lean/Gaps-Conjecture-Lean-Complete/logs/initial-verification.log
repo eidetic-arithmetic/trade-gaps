@@ -1,0 +1,21 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Cube
+Checking Separation
+Checking NormalForm
+Checking Moments
+Checking Classification
+Checking FourTests
+Checking Examples
+Checking Projection
+Checking Coordinate
+Checking Binomial
+Checking SecondBand
+Checking Realization
+Checking Witnesses
+Checking Window
+Checking GapsCore
+GapsCore.lean:33:25: error: tactic 'split' failed, consider using `set_option trace.split.failure true`
+n : Nat
+f : Pt n → Int
+x : Pt n
+⊢ (fun x => 0) x ≤ (fun x => if f x < 0 then -f x else f x) x

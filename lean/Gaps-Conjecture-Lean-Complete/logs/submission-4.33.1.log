@@ -1,0 +1,198 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking ProblemStatement
+Checking Reference
+Reference.lean:208:112: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:209:123: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:679:18: warning: This simp argument is unused:
+  show -D < 0 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:707:51: warning: This simp argument is unused:
+  show -D < 0 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [test, q, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:1720:10: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_left_comm, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:1913:38: warning: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_left_comm, Int.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:1913:69: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:2023:32: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:2297:77: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:2299:77: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:2896:16: warning: This simp argument is unused:
+  Bool.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:3703:18: warning: This simp argument is unused:
+  Bool.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plus, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:4545:39: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [meet, and_left_comm, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Reference.lean:4906:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking OMAStatements/S_gaps_conjecture_trades_with_repeated_blocks
+Checking Candidate
+Candidate.lean:207:112: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:208:123: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:678:18: warning: This simp argument is unused:
+  show -D < 0 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:706:51: warning: This simp argument is unused:
+  show -D < 0 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [test, q, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:1719:10: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_left_comm, Int.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:1912:38: warning: This simp argument is unused:
+  Int.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_left_comm, Int.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:1912:69: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:2022:32: warning: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:2296:77: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:2298:77: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slice, twist, hs, negIf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:2895:16: warning: This simp argument is unused:
+  Bool.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dot, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:3702:18: warning: This simp argument is unused:
+  Bool.xor_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [plus, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:4544:39: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [meet, and_left_comm, and_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Candidate.lean:4905:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+OMA.solution : OMA.S_gaps_conjecture_trades_with_repeated_blocks.Problem
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalReference.Trades.submitted_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit.txt: 2 axiom-report lines; standard dependencies only
+exit status 0

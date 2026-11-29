@@ -1,0 +1,6 @@
+Scalar square inequalities: 8101
+All normalized eight-point supports with zero XOR: {3: 1, 4: 10, 5: 10, 6: 1}
+Dense subthreshold cases: {6: 1}
+Every dense case has normalized mass exactly 15/8.
+Unrestricted eight-point sets in dimension four: 12870
+Binary Möbius/complement tables: 256

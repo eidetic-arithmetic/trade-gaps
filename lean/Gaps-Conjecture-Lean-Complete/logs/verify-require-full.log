@@ -1,0 +1,152 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Cube
+Checking Separation
+Checking NormalForm
+Checking Moments
+Checking Classification
+Checking FourTests
+Checking Examples
+Checking Projection
+Checking Coordinate
+Checking Binomial
+Checking SecondBand
+Checking Realization
+Checking Witnesses
+Checking Window
+Checking GapsCore
+Checking GapsSplitting
+Checking GapsBinary
+Checking GapsWitness
+Checking GapsMoments
+Checking GapsQuadratic
+Checking GapsAffine
+Checking GapsReedMuller
+'Trades.lattice' depends on axioms: [propext, Quot.sound]
+'Trades.compressed_trade' depends on axioms: [propext, Quot.sound]
+'Trades.mass_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.normal_form' depends on axioms: [propext, Quot.sound]
+'Trades.realization' depends on axioms: [propext, Quot.sound]
+'Trades.even_score' depends on axioms: [propext, Quot.sound]
+'Trades.next_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.upper_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.construct' depends on axioms: [propext, Quot.sound]
+'Trades.attain_8_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_4_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_10_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_2_2' depends on axioms: [propext, Quot.sound]
+'Trades.attain_6_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_12_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_8_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_4_2' depends on axioms: [propext, Quot.sound]
+'Trades.attain_14_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_10_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_6_2' depends on axioms: [propext, Quot.sound]
+'Trades.lift_trade' depends on axioms: [propext, Quot.sound]
+'Trades.lift_mass' depends on axioms: [propext, Quot.sound]
+'Trades.lift_support' depends on axioms: [propext, Quot.sound]
+'Trades.lift_W' depends on axioms: [propext, Quot.sound]
+'Trades.two_tests' depends on axioms: [propext, Quot.sound]
+'Trades.sharp_witness' depends on axioms: [propext, Quot.sound]
+'Trades.plane_sign' depends on axioms: [propext, Quot.sound]
+'Trades.push_test' depends on axioms: [propext, Quot.sound]
+'Trades.contract' depends on axioms: [propext, Quot.sound]
+'Trades.window_bound' depends on axioms: [propext, Quot.sound]
+'Trades.window_sharp' does not depend on any axioms
+'Trades.inc_even_of_walsh' depends on axioms: [propext, Quot.sound]
+'Trades.odd_binary_code' depends on axioms: [propext, Quot.sound]
+'Trades.flatIndicator_divisible' depends on axioms: [propext, Quot.sound]
+'Trades.twoflat_parity_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.gaps_conjecture_of_KQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Trades.gaps_conjecture_of_KQ : KasamiTokuraInput → QuadraticRigidityInput → GapsConjecture :=
+fun K Q => gaps_conjecture_of_inputs (binary_weight_of_K K) (parity_lift_of_KQ K Q)
+'Trades.min_mass_trade' depends on axioms: [propext, Quot.sound]
+'Trades.peak_trichotomy' depends on axioms: [propext, Quot.sound]
+'Trades.mass_twice_volume' depends on axioms: [propext, Quot.sound]
+'Trades.trade_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.first_gap' depends on axioms: [propext, Quot.sound]
+'Trades.gaps_strength_at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.split_divisible' depends on axioms: [propext, Quot.sound]
+'Trades.split_mass' depends on axioms: [propext, Quot.sound]
+'Trades.split_decreases_bound' depends on axioms: [propext, Quot.sound]
+'Trades.ambient_bounded_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.gap_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.gaps_conjecture_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Trades.gaps_conjecture_of_inputs : BinaryWeightLaw → ParityLiftOrQuadratic → GapsConjecture :=
+fun weight lift => gaps_iff_of_exclusion (gaps_exclusion_of_inputs weight lift)
+def Trades.GapsConjecture : Prop :=
+∀ (t : Nat) (m : Int), Attainable t m ↔ ∃ j, j ≤ t ∧ m = 2 ^ (t + 1) - 2 ^ j
+'Trades.qparseval' depends on axioms: [propext, Quot.sound]
+'Trades.qbinary_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.dense_odd_rigidity_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.qcharacter_extension' depends on axioms: [propext, Quot.sound]
+'Trades.qaffine_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.quadratic_rigidity_by_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.binary_code_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.rm_degree_equivalence' depends on axioms: [propext, Quot.sound]
+'Trades.rm_submask_twice_mod' depends on axioms: [propext, Quot.sound]
+'Trades.gaps_conjecture_of_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+gaps_conjecture_of_K : KasamiTokuraInput → GapsConjecture
+/workspace/scratch/1cc61ad13296/temp/tmp.JT5hUp24PL/baseline-audit.txt: 31 axiom-report lines; standard dependencies only
+/workspace/scratch/1cc61ad13296/temp/tmp.JT5hUp24PL/draft-audit.txt: 17 axiom-report lines; standard dependencies only
+/workspace/scratch/1cc61ad13296/temp/tmp.JT5hUp24PL/progress-audit.txt: 10 axiom-report lines; standard dependencies only
+Checking GapsUniform
+GapsUniform.lean:66:8: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking GapsGeometry
+Checking GapsBinaryMinimum
+Checking GapsBinaryGap
+Checking GapsFiber
+Checking GapsDescent
+Checking GapsToggle
+Checking GapsFlatRestriction
+Checking GapsDenseStep
+Checking GapsFlatSets
+Checking GapsFlatJoin
+Checking GapsFlatTranslate
+Checking GapsTriple
+Checking GapsTripleQuarter
+Checking GapsThreeFlats
+Checking GapsClassical
+Checking GapsComplete
+Trades.gaps_conjecture : Trades.GapsConjecture
+'Trades.gaps_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/scratch/1cc61ad13296/temp/tmp.JT5hUp24PL/full-audit.txt: 1 axiom-report lines; standard dependencies only
+'Trades.binary_minimum_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.binary_first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.binary_heavy_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.dense_toggle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.FlatSet.triple_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.FlatSet.pair_toggle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.low_weight_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.quadratic_rigidity_by_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.gap_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.uniform_attainable_iff' depends on axioms: [propext, Quot.sound]
+'Trades.uniform_gaps_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.classical_uniform_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.exact_uniform_trade_iff' depends on axioms: [propext, Quot.sound]
+def Trades.GapsConjecture : Prop :=
+∀ (t : Nat) (m : Int), Trades.Attainable t m ↔ ∃ j, j ≤ t ∧ m = 2 ^ (t + 1) - 2 ^ j
+def Trades.Attainable : Nat → Int → Prop :=
+fun t m =>
+  ∃ n f, Trades.Trade n (t + 1) f ∧ 0 < Trades.mass n f ∧ Trades.mass n f < 2 * 2 ^ (t + 1) ∧ Trades.volume n f = m
+def Trades.Trade : (n : Nat) → Nat → (Trades.Pt n → Int) → Prop :=
+fun n h f => ∀ (s : Trades.Pt n), Trades.order n s < h → Trades.inc n f s = 0
+def Trades.volume : (n : Nat) → (Trades.Pt n → Int) → Int :=
+fun n f => Trades.sum n fun x => Trades.posPart (f x)
+/workspace/scratch/1cc61ad13296/temp/tmp.JT5hUp24PL/geometry-audit.txt: 13 axiom-report lines; standard dependencies only
+Unconditional repeated-block gaps conjecture verified.
+Rank t+2, possible weights and volumes: {(4, 1): Fraction(9, 4), (8, 0): Fraction(35, 16), (10, 0): Fraction(315, 128)}
+strength 5 volume 70 normalized profile [(1, Fraction(7, 4)), (2, Fraction(7, 8)), (3, Fraction(1, 4)), (4, Fraction(1, 32))]
+strength 2 volume 9 normalized profile [(1, Fraction(7, 4)), (2, Fraction(1, 1)), (3, Fraction(1, 4))]
+strength 7 volume 315 normalized profile [(1, Fraction(105, 64)), (2, Fraction(15, 16)), (3, Fraction(45, 128)), (4, Fraction(5, 64)), (5, Fraction(1, 128))]
+Four-bit sections, unnormalized cost -> signing count: [(40, 448), (44, 16), (48, 1344), (52, 1072), (56, 1216)]
+Sharpness family agrees at k=1 through 10.
+Multiplicity split: 385 scalar parity-compatible cases passed.
+Signed-cube witnesses: 36 cases, all t=0..7 and 0<=j<=t, passed.
+Scalar square inequalities: 8101
+All normalized eight-point supports with zero XOR: {3: 1, 4: 10, 5: 10, 6: 1}
+Dense subthreshold cases: {6: 1}
+Every dense case has normalized mass exactly 15/8.
+Unrestricted eight-point sets in dimension four: 12870
+Binary Möbius/complement tables: 256
+exit status 0

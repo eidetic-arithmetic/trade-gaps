@@ -1,0 +1,52 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Cube
+Checking Separation
+Checking NormalForm
+Checking Moments
+Checking Classification
+Checking FourTests
+Checking Examples
+Checking Projection
+Checking Coordinate
+Checking Binomial
+Checking SecondBand
+Checking Realization
+Checking Witnesses
+Checking Window
+'Trades.lattice' depends on axioms: [propext, Quot.sound]
+'Trades.compressed_trade' depends on axioms: [propext, Quot.sound]
+'Trades.mass_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.normal_form' depends on axioms: [propext, Quot.sound]
+'Trades.realization' depends on axioms: [propext, Quot.sound]
+'Trades.even_score' depends on axioms: [propext, Quot.sound]
+'Trades.next_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.upper_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.construct' depends on axioms: [propext, Quot.sound]
+'Trades.attain_8_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_4_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_10_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_2_2' depends on axioms: [propext, Quot.sound]
+'Trades.attain_6_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_12_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_8_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_4_2' depends on axioms: [propext, Quot.sound]
+'Trades.attain_14_0' depends on axioms: [propext, Quot.sound]
+'Trades.attain_10_1' depends on axioms: [propext, Quot.sound]
+'Trades.attain_6_2' depends on axioms: [propext, Quot.sound]
+'Trades.lift_trade' depends on axioms: [propext, Quot.sound]
+'Trades.lift_mass' depends on axioms: [propext, Quot.sound]
+'Trades.lift_support' depends on axioms: [propext, Quot.sound]
+'Trades.lift_W' depends on axioms: [propext, Quot.sound]
+'Trades.two_tests' depends on axioms: [propext, Quot.sound]
+'Trades.sharp_witness' depends on axioms: [propext, Quot.sound]
+'Trades.plane_sign' depends on axioms: [propext, Quot.sound]
+'Trades.push_test' depends on axioms: [propext, Quot.sound]
+'Trades.contract' depends on axioms: [propext, Quot.sound]
+'Trades.window_bound' depends on axioms: [propext, Quot.sound]
+'Trades.window_sharp' does not depend on any axioms
+Rank t+2, possible weights and volumes: {(4, 1): Fraction(9, 4), (8, 0): Fraction(35, 16), (10, 0): Fraction(315, 128)}
+strength 5 volume 70 normalized profile [(1, Fraction(7, 4)), (2, Fraction(7, 8)), (3, Fraction(1, 4)), (4, Fraction(1, 32))]
+strength 2 volume 9 normalized profile [(1, Fraction(7, 4)), (2, Fraction(1, 1)), (3, Fraction(1, 4))]
+strength 7 volume 315 normalized profile [(1, Fraction(105, 64)), (2, Fraction(15, 16)), (3, Fraction(45, 128)), (4, Fraction(5, 64)), (5, Fraction(1, 128))]
+Four-bit sections, unnormalized cost -> signing count: [(40, 448), (44, 16), (48, 1344), (52, 1072), (56, 1216)]
+Sharpness family agrees at k=1 through 10.

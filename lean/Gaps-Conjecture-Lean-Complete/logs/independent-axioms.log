@@ -1,0 +1,11 @@
+Trades.gaps_conjecture : Trades.GapsConjecture
+'Trades.gaps_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.low_weight_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trades.uniform_gaps_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Trades.GapsConjecture : Prop :=
+∀ (t : Nat) (m : Int), Trades.Attainable t m ↔ ∃ j, j ≤ t ∧ m = 2 ^ (t + 1) - 2 ^ j
+def Trades.Attainable : Nat → Int → Prop :=
+fun t m =>
+  ∃ n f, Trades.Trade n (t + 1) f ∧ 0 < Trades.mass n f ∧ Trades.mass n f < 2 * 2 ^ (t + 1) ∧ Trades.volume n f = m
+def Trades.Trade : (n : Nat) → Nat → (Trades.Pt n → Int) → Prop :=
+fun n h f => ∀ (s : Trades.Pt n), Trades.order n s < h → Trades.inc n f s = 0

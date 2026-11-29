@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=.94in,bottom=.94in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{183346}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Jason Gray},pdftitle={Beyond the gaps in the volumes of integral trades}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\title{\bfseries\color{ink}Beyond the gaps in the volumes of integral trades}
+\author{Jason Gray}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum volume of a nonempty integral $[t]$-trade is $M=2^t$. We determine all volumes strictly between $2M$ and $3M$ at affine rank $t+2$, including the least strength at which each occurs and all multiplicity profiles. The interval contains ten distinct normalized volumes. One volume, $5M/2$, has two different profiles at this rank. At arbitrary rank we prove a sharp separation bound for pairs of large Walsh coefficients. Throughout $2M<m<5M/2$ at most one coefficient has the larger allowable magnitude on the affine span. Its presence forces sign compatibility on frequency planes and excludes a particular pattern on every four-dimensional frequency section. The general volume spectrum in this interval remains undetermined. We give analytic proofs and a Lean~4 development using the standard library.
+\end{abstract}
+
+\section{The question beyond twice the minimum}
+A $[t]$-trade on $s$ ground points is represented by its signed block multiplicities $z\colon\F^s\to\Z$. A bit vector represents a subset. Positive and negative values specify the two legs. Each set of at most $t$ ground points must occur equally often in the two legs, counting repeated blocks. Thus
+\[
+ m_I:=\sum_x z(x)\prod_{i\in I} x_i=0\qquad (|I|\le t),
+\]
+where the bits in the product are ordinary integers. Write $L=\norm z=2m$, with $m$ the volume of either leg. The affine rank is the dimension of the affine span of $\supp z$. We use $h=t+1$, $D=2^h=2M$, and $\rho=m/M=L/D$ throughout.
+
+The classical gaps problem asks which volumes below $2M$ are possible. Mahmoodian and Soltankhah treated the first gap \cite{ms}. Krotov treated simple trades \cite{k}, and Ghorbani et al. determined the simple spectrum up to $5M/2$ \cite{g}. Our companion manuscript \cite{comp} addresses repeated blocks below $2M$ and gives two infinite families above that threshold. Neither family can be simple at its stated strength. Both use only Walsh coefficients of the old magnitude $D$. The failure of the simple spectrum above $2M$ therefore has two separate aspects: more arrangements of coefficients of magnitude $D$ become possible, and coefficients of magnitude $2D$ can also occur.
+
+We examine both effects. Section~\ref{sec:rank} gives a complete answer through the open endpoint $3M$ in the first rank that admits a nonconstant linear form. Sections~\ref{sec:sep} and~\ref{sec:four} place restrictions at arbitrary rank. The unrestricted spectrum in the next band is the problem motivating the local obstructions.
+
+\paragraph{The Walsh lattice.}
+For $a\in\F^s$, put $\chi_a(x)=(-1)^{a\cdot x}$ and $\widehat z(a)=\sum_x z(x)\chi_a(x)$. If $A=\supp a$, then
+\[
+ \widehat z(a)=\sum_{I\subseteq A}(-2)^{|I|}m_I.
+\]
+Consequently every coefficient is a multiple of $D$, each coefficient of order below $h$ vanishes, and $\abs{\widehat z(a)}\le L$. Inversion gives $L\ge D$ for nonzero $z$, with equality attained by the full parity character on $h$ bits. These facts explain both the normalization and the change in the allowable coefficients at $m=2M$.
+
+\section{An exact spectrum at rank \texorpdfstring{$t+2$}{t+2}}\label{sec:rank}
+Choose $r$ original coordinates giving a basis on the direction space of the affine span of the support. Projection onto these positions is injective on that span. Taking the corresponding marginal preserves every nonzero multiplicity and preserves strength because each incidence in the projected table tests original positions. Thus we may work on $r$ bits. In this section $r=t+2=h+1$.
+\begin{theorem}\label{th:rank}
+For $2<\rho<3$, the possibilities at affine rank $r=t+2$ are exactly the rows of Table~\ref{tab:spec} with $t\ge t_{\min}$. In a row $(p,q)$, let $S$ be the sum of $p$ independent uniform signs and $q$ further independent signs of weight two. For $j\ge1$, the number of distinct blocks of multiplicity $j$ is $2^r\Pr(|S|=2j)$.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Ones $p$ & Twos $q$ & $m/2^t$ & $t_{\min}$ & First volume\\\midrule
+8&0&$35/16$&5&70\\
+4&1&$9/4$&2&9\\
+10&0&$315/128$&7&315\\\midrule
+2&2&$5/2$&1&5\\
+6&1&$5/2$&4&40\\
+12&0&$693/256$&9&1386\\
+8&1&$175/64$&6&175\\
+4&2&$11/4$&3&22\\
+14&0&$3003/1024$&11&6006\\
+10&1&$189/64$&8&756\\
+6&2&$95/32$&5&95\\\bottomrule
+\end{tabular}
+\caption{All weight patterns in the open band $2<m/2^t<3$, in increasing volume ratio. The horizontal rule marks the first appearance of two large coefficients.}\label{tab:spec}
+\end{table}
+
+\begin{proof}
+Write $X_i=(-1)^{x_i}$. Fourier inversion, multiplied by full parity, complements the Walsh indices. Since only orders $r-1$ and $r$ can survive, the result is
+\[
+ 2z(x)=\Bigl(\prod_i X_i\Bigr)P(X),\qquad P(X)=c+\sum_{i=1}^r a_iX_i .
+\]
+All coefficients of $P$ are integers by the Walsh lattice. Conversely, any such integer form whose coefficient sum is even defines an integral trade by this formula. Integrality follows by reduction modulo two. Multiplication by full parity leaves only orders $r-1,r$, which implies the required incidence vanishing by expanding each bit as $(1-X_i)/2$.
+
+It follows that $\rho=\E|P|$. Introducing an extra independent sign and multiplying the whole form by it makes the constant another independent signed term without changing the absolute distribution. Each coefficient magnitude is bounded by $\rho$, either by the Walsh bound or by conditioning on its sign. Below $3$ the nonzero magnitudes are one and two. The number $p$ of odd coefficients is even, and $p+q\le r+1$.
+
+For completeness, the binomial expression evaluated in the table is
+\[
+ F(p,q)=2^{-p-q}\sum_{i=0}^p\sum_{j=0}^q
+ \binom pi\binom qj\abs{p-2i+2q-4j}.
+\]
+It is nondecreasing in either count because averaging $|y+a|$ and $|y-a|$ gives $\max(|y|,|a|)$. Three twos alone have moment $3$, and sixteen ones have moment $6435/2048>3$. Hence only even $0\le p\le14$ and $0\le q\le2$ need be considered. The rows follow by substitution. In the lower subinterval, the separate cutoffs $F(12,0)=693/256$, $F(6,1)=5/2$ and $F(2,2)=5/2$ explain why precisely three rows survive.
+
+For existence, make one nonzero weight the constant and the other $p+q-1$ weights variable. This is possible exactly when $t\ge p+q-3$. The sign construction gives the displayed multiplicities. To see that the rank is full, select two weight-one signs in the homogenized sum. Their sum takes $0$ with probability $1/2$ and $\pm2$ with probability $1/4$ each. The remaining terms have positive probability of nonzero sum, so conditioning shows $\Pr(S=0)<1/2$. The support on $r$ bits therefore has more than $2^{r-1}$ points and cannot lie in a proper affine subspace. Adding unused variables to $P$ doubles every count and increases the strength by one. At $\rho=5/2$ the two rows even have different maximum multiplicities, three and four, respectively.
+\end{proof}
+
+The calculation extends to any fixed cap $C$ on $\rho$ at this rank. The coefficient magnitudes are bounded by $C$. With $n$ nonzero terms the moment is at least $\E|S_n|$ for $n$ unit signs, because conditioning on all other terms shows monotonicity in each magnitude. The binomial formula gives $\E|S_{2j}|=2j\binom{2j}{j}/4^j\sim 2\sqrt{j/\pi}$. Thus the number of candidate weight lists under a fixed cap is finite independently of $t$. Actual rank must still be checked for individual lists at other caps.
+
+\section{How much mass two parity tests require}\label{sec:sep}
+Call $\pm\chi_a$ an oriented parity test and its signed sum against $z$ its correlation. Tests are compared on the support, so redundant coordinates never generate spurious distinctions.
+\begin{theorem}\label{th:two}
+Suppose two oriented parity tests differ at some support point, and their correlations are $A,B$. Then $A+B+D\le2L$. In particular if both correlations equal $kD$, where $k\ge1$, then $m\ge(k+\tfrac12)M$. The latter bound is attained at every $k\ge1$ and every $t\ge1$.
+\end{theorem}
+\begin{proof}
+Let $H$ be the disagreement region. For two distinct linear characters, $H$ is an affine hyperplane. The restriction of $z$ to $H$, extended by zero, has Walsh coefficients half the sum or difference of two coefficients of $z$. Each is in $(D/2)\Z$. The restriction is nonzero, so inversion and the triangle inequality give $\sum_{x\in H}|z(x)|\ge D/2$. If the tests are opposite everywhere the same bound follows from $L\ge D$. On $H$ their contributions cancel, and off $H$ their total contribution is at most twice the mass. Hence $A+B\le2(L-D/2)$.
+
+For equality use the rank-$t+2$ linear form with four weights $(k,k,1,1)$, making the first weight the constant. The two tests from the weights $k,k$ have correlations $kD$. They differ on a nonzero cell: with $X_1=-1$ set $X_2=X_3=1$, where the two $k$ terms cancel but $P=2$. Averaging over the two $k$ signs gives $\rho=k+1/2$. When they cancel the two unit signs have mean absolute sum one, and when they agree the conditional mean is $2k$.
+\end{proof}
+On the affine span this gives a dichotomy for $2<\rho<5/2$. Either all nonzero Walsh coefficients have magnitude $D$, or just one has magnitude $2D$ and all other nonzero ones have magnitude $D$. Indeed distinct characters on the full span cannot agree up to sign throughout a spanning support. In the latter branch orient the large character to be positive and multiply $z$ by it. The resulting table $g$ has sum $2D$ and total negative mass $(L-2D)/2=m-2M$.
+
+\section{Sign compatibility and a forbidden four-dimensional section}\label{sec:four}
+\begin{lemma}\label{lem:four}
+For any four oriented parity tests whose pointwise product is $-1$, the sum of their correlations is at most $2L$.
+\end{lemma}
+\begin{proof}
+At every point, an odd number of the four signs are negative. Their sum is $2$ or $-2$. Multiply by $z$ and sum.
+\end{proof}
+In the branch with a large coefficient, use the table $g$ just defined and set $F(a)=\widehat g(a)/D$. Thus $F(0)=2$. If $F(u),F(v),F(u+v)$ all have magnitude one, then
+\[
+                    F(u)F(v)F(u+v)=1 .
+\]
+Otherwise orient the four tests at $0,u,v,u+v$ toward their coefficients. They have negative product and correlation sum $5D>2L$, contradicting Lemma~\ref{lem:four}. For example, on a subspace of dimension $d$ where all nonzero frequencies have magnitude one, their signs are a single character. After translation, the signed masses of $g$ projected to the dual of this subspace are $D+D/2^d$ at one point and $D/2^d$ elsewhere. For $d\ge1$, integrality gives $d\le h$. This explains what a complete family of smaller tests determines about a larger one.
+
+\begin{theorem}\label{th:window}
+In a four-dimensional frequency section through the large coefficient, suppose the other three points of a two-dimensional subspace through it are zeros, and all twelve remaining coefficients have magnitude $D$. Then $L\ge5D/2$. Thus this pattern cannot occur in the open band of Theorem~\ref{th:two}'s dichotomy.
+\end{theorem}
+\begin{proof}
+Assume $L<5D/2$ and move the large coefficient to the origin as above. Write the section as $E\oplus Q$ with $\dim E=\dim Q=2$, where $E$ contains the three zeros. On the three other cosets of $E$ write the sign functions as $A(x), B(x), C(x)$ with $x\in E$. The sign identity gives
+\[
+                         A(x)B(y)=C(x+y)\qquad(x,y\in E).
+\]
+Putting $x$ or $y$ equal to zero shows $C(x)/C(0)$ is a character and both $A$ and $B$ have that same character times their own initial signs. Also $A(0)B(0)=C(0)$. Thus a character on the whole section makes all twelve signs positive. Such multiplication translates the table of signed masses projected to the four corresponding parities and preserves its mass.
+
+In these coordinates the normalized spectrum on the section is $2\mathbf1_{\{0\}}+\mathbf1-\mathbf1_E$. Its unnormalized Walsh transform has value $14$ at zero, $-2$ at the three other points of $E^\perp$, and $2$ elsewhere. Inversion shows the projected table has mass $D(14+3\cdot2+12\cdot2)/16=11D/4$. Projection sums entries in fibres and cannot increase mass. This contradicts the assumption.
+\end{proof}
+
+The section bound is sharp as a statement about real four-bit tables. Keeping eleven positive light coefficients and reversing one gives unnormalized inverse mass $40$ in place of $44$, hence projected mass $5D/2$. This certifies the local constant. Realizing such a section inside a trade of prescribed strength is a separate extension problem.
+
+As a consequence, if the set of even coefficients of $F$ on the full frequency space is itself a subspace, then in the open band its dimension or its codimension is at most one. Indeed if both are at least two, take two independent directions in the subspace and two independent modulo it. Their span gives precisely the forbidden section. This conclusion and the uniqueness of the large coefficient apply at arbitrary rank.
+
+\section{What remains to classify}
+At rank $t+2$ the problem becomes a first moment of a linear form. The next rank gives a quadratic form on signs, with integral values after division by four. In the open band $2<\rho<5/2$, its weights have magnitude one except possibly at one monomial of magnitude two. This suggests two concrete calculations: classify the admissible signed quadratic forms with unit coefficients under the enlarged moment bound, and classify those with one doubled coefficient subject to the four-dimensional obstruction. Complementing all Walsh indices to produce the polynomial only translates the frequency constraints. Even an exact answer at this next rank would still require a separate argument to describe trades of unbounded excess rank.
+
+\section*{Formal verification and reproducibility}
+The accompanying archive includes Lean~4.19.0 source, a clean-build script, a kernel axiom report, and an independent integer computation. The formal predicate \code{Trade n h f} imposes all original inclusion equations of orders strictly less than $h$, so $h=t+1$. \code{next\_band} and \code{upper\_band} start with this predicate on $n=t+2$ bits and conclude the exact volume exclusions and dimension bounds. \code{realization} proves the construction for every integer weight list of even total. For all eleven rows, explicit witnesses are checked at their least strengths, including the strict half-support bound. The doubling operation is verified for arbitrary strength. \code{two\_tests} and \code{plane\_sign} hold in arbitrary dimension. \code{window\_bound} proves the section bound by marginal contraction, inversion, and a kernel-checked finite test of sign compatibility on the three cosets. A separate Python enumeration evaluates all $2^{12}$ inverse transforms directly and finds $448$ signings at the minimum cost $40$. Lean checks that coordinate marginals preserve strength and that injectivity on the support preserves mass. The linear-algebra argument selecting independent coordinates, the interpretation of the signed-sum distribution as block counts, and the fixed-cap asymptotic argument are given in the text. The full higher-rank volume spectrum and priority for the new refinements are not asserted.
+
+\section*{Contribution statement}
+This investigation arose in Jason Gray's broader research program on the numerical conditions for relational possibility. Gray directed the investigation beyond the gaps interval and requested a formal proof. The companion manuscript credits OpenAI's ChatGPT (Astra 6.2) with suggesting the direction. In this continuation ChatGPT developed the arguments, wrote and ran the Lean formalization and computational checks, and drafted the manuscript.
+
+\enlargethispage{1.5\baselineskip}
+\begin{thebibliography}{9}\small
+\bibitem{ms} E. S. Mahmoodian and N. Soltankhah, On the existence of $(v,k,t)$ trades, \emph{Australas. J. Combin.} \textbf{6} (1992), 279--291.
+\bibitem{k} D. S. Krotov, On the gaps of the spectrum of volumes of trades, \emph{J. Combin. Des.} \textbf{26} (2018), 119--126. \href{https://doi.org/10.1002/jcd.21592}{doi:10.1002/jcd.21592}.
+\bibitem{g} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, On the volumes and affine types of trades, \emph{Electron. J. Combin.} \textbf{27} (2020), Paper 1.29. \href{https://doi.org/10.37236/8367}{doi:10.37236/8367}.
+\bibitem{comp} J. Gray, The gaps conjecture for trades with repeated blocks, companion manuscript, November 2026.
+\end{thebibliography}
+\end{document}
