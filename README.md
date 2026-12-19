@@ -4,6 +4,12 @@ Jason Gray.
 
 A $t$-trade is a pair of collections of blocks that cover every $t$-element set equally often, and its volume is the number of blocks on each side. The paper proves that the volumes of trades below $2^{t+1}$ are exactly $2^{t+1}-2^j$ for $0\le j\le t$, with repeated blocks allowed. This is the repeated-block case of the gaps conjecture. The Lean proof checks this statement.
 
+## History of the conjecture
+
+Nasrin Soltankhah formulated the small-volume existence and nonexistence conjecture in her M.Sc. thesis, *Investigation of Existence and Non-Existence of Some $(v,k,t)$ Trades*, Sharif University of Technology, September 1988, supervised by E. S. Mahmoodian.
+
+E. S. Mahmoodian and N. Soltankhah gave the journal formulation in [“On the existence of $(v,k,t)$ trades”](https://ajc.maths.uq.edu.au/pdf/6/ocr-ajc-v6-p279.pdf), *Australasian Journal of Combinatorics* **6** (1992), 279–291; see the remark on p. 290. Their definition already allowed repeated blocks. [Ghorbani, Kamali, Khosrovshahi, and Krotov (2020)](https://doi.org/10.37236/8367) later identified the remaining gap for trades with repeated blocks. The 2026 paper and Lean proof mirrored here address that case.
+
 ## What this repository records
 
 This repository mirrors two public postings, without changes.
