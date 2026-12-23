@@ -1,0 +1,304 @@
+\section{Fourier measures and a finite-index decomposition}
+It is convenient to use counting-measure coefficients on the dual side. On any finite abelian group $H$ let $\mu:H\to\mathbb C$ and put
+\[
+\mathscr F\mu(\chi)=\sum_{x\in H}\mu(x)\overline{\chi(x)},\qquad
+\|\mu\|_1=\sum_{x\in H}|\mu(x)|.
+\]
+Call $\mu$ integral-transform if $\mathscr F\mu$ is integer-valued. By Fourier inversion and finite duality, the values of $\|\mu\|_1$ on such measures with $NH=0$ are exactly $\mathcal S_N$. We distinguish integer-valued transforms from the numerical spectrum of their norms. In particular, integrality is imposed on the transform, not on $\mu(x)$ itself. Inversion gives $|\mathscr F\mu(\chi)|\le\|\mu\|_1$ and $\mu(0)\in\R$ for integral-transform measures. Every coefficient is a rational multiple of a sum of roots of unity. The norm is therefore algebraic; in exponent two all coefficients and their absolute values are dyadic.
+
+For a subgroup $U$ of $H$, write $m_U=|U|^{-1}1_U$. A \emph{coset term} in the measure description is $\epsilon\chi m_U$, with $\epsilon\in\{1,-1\}$ and $\chi$ a character of $H$. Its norm is one and its transform is a signed indicator of a coset in $\widehat H$. Conversely the inverse transform of any signed coset indicator has this form. In particular every finite sum of these terms is integral-transform.
+\begin{theorem}[Quantitative idempotent theorem, input \cite{Sanders}]\label{r:thm:input}
+For every $M\ge1$ there is an integer $L=L(M)$, independent of the finite abelian group $H$, such that every integral-transform $\mu$ with $\|\mu\|_1\le M$ is a sum of at most $L$ coset terms. One may take the coset-length bound from \cite[Theorem~1.1]{Sanders}; on binary groups the sharper bound of \cite[Theorem~11.1]{Sanders} is available.
+\end{theorem}
+We use only this uniform bound and do not attempt to improve it. Our estimates below are explicit in any admissible $L$; they are not efficient numerical bounds for large $M$.
+
+\begin{lemma}[Exact sums and products]\label{r:lem:add}
+For every $N\ge1$, $\mathcal S_N$ is closed under ordinary sums and products and has least positive element $1$.
+\end{lemma}
+\begin{proof}
+Nonzero integral transforms take an integer value of absolute value at least one, so the lower bound follows; a point mass of weight one attains it. Products follow by tensoring measures on the product group. To form the sum, embed two measures $\mu,\nu$ on $H,K$ into $H\oplus K$ on its two coordinate subgroups, which intersect only at zero. An embedded measure is still integral-transform because each character restricts to a character on the subgroup. Both masses at zero are real. If necessary replace $\nu$ by $-\nu$ so that the masses there have the same sign (zeros cause no problem). The norm of the sum is then exactly $\|\mu\|_1+\|\nu\|_1$. The group has exponent dividing $N$.
+\end{proof}
+
+For two subgroups define the symmetric distance
+\begin{equation}\label{r:eq:distance}
+d(U,V)=\log_2\max\big\{[U:U\cap V],[V:U\cap V]\big\}.
+\end{equation}
+This is a metric on the set of subgroups. Indeed
+\begin{align*}
+[U:U\cap W]&\le[U:U\cap V\cap W]\\
+&=[U:U\cap V][U\cap V:U\cap V\cap W]\\
+&\le [U:U\cap V][V:V\cap W],
+\end{align*}
+and the reversed inequality of indices is analogous. Taking the maximum and logarithm proves the triangle inequality. For two coset terms $\mu_i=\epsilon_i\chi_i m_{U_i}$ and $\mu_j=\epsilon_j\chi_j m_{U_j}$, their absolute overlap is
+\begin{equation}\label{r:eq:overlap}
+\sum_x \min\{|\mu_i(x)|,|\mu_j(x)|\}
+=\frac{|U_i\cap U_j|}{\max\{|U_i|,|U_j|\}}=2^{-d(U_i,U_j)}.
+\end{equation}
+This formula is independent of the phases.
+
+\begin{lemma}[Finite reduction within a cluster]\label{r:lem:cluster}
+Suppose $NH=0$ and $\mu=\sum_{i=1}^s\epsilon_i\chi_i m_{U_i}$, with $d(U_i,U_j)\le R$ for all $i,j$. There is an integral-transform measure $\bar\mu$ on a finite abelian group of exponent dividing $N$ and order at most
+\begin{equation}\label{r:eq:clusterbound}
+B_{N,s}(R)=2^{s(s-1)R}N^{s^2}
+\end{equation}
+with $\|\bar\mu\|_1=\|\mu\|_1$. Consequently, for fixed $N,s,R$ the possible norms of such clusters form a finite set. In exponent two, for integer $R$, $\bar\mu$ can be taken on a vector space of dimension at most $s((s-1)R+s)$, and its norm is an integer multiple of $2^{-((s-1)R+s)}$.
+\end{lemma}
+\begin{proof}
+Let $U=\sum_i U_i$ and $K=\bigcap_i U_i$. For each $i$ the map from $U_i/K$ into the product of $U_i/(U_i\cap U_j)$ is injective, giving $[U_i:K]\le 2^{(s-1)R}$. Intersect $K$ with the kernels of all $\chi_i|_K$ to get $K_0$. Their orders divide $N$, so $[K:K_0]\le N^s$. Each term is constant on every $K_0$-coset in $U$; outside $U$ every term vanishes. Push the sum forward to $U/K_0$. It is the sum of the same signed character-Haar terms on the images $U_i/K_0$, so it is integral-transform. Since values are constant on each fiber, taking the pushforward preserves the sum of the absolute values exactly. The quotient is generated by the images of $U_i$, hence its order is bounded by $\prod_i[U_i:K_0]$, which is at most \eqref{r:eq:clusterbound}. Its exponent divides $N$.
+
+There are finitely many abelian groups of bounded order, and the integer transform of a sum of $s$ terms is bounded by $s$ in absolute value. This proves finiteness. In the binary case the argument gives $[U_i:K_0]\le2^{(s-1)R+s}$. On the quotient every term has coefficients $0$ or $\pm 2^{-e}$ with $e\le(s-1)R+s$, so taking absolute values and summing proves the dyadic assertion as well as the dimension bound.
+\end{proof}
+
+\begin{lemma}[Cancellation between clusters]\label{r:lem:cancel}
+Partition the indices of a coset decomposition into clusters $C$, and put $\mu_C=\sum_{i\in C}\mu_i$. Then
+\begin{equation}\label{r:eq:cancel}
+0\le \sum_C\|\mu_C\|_1-\Big\|\sum_C\mu_C\Big\|_1
+\le 2\sum_{i<j:\ i,j\text{ in different clusters}}2^{-d(U_i,U_j)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any complex numbers $a_1,\ldots,a_k$, one has
+\[
+\sum_i|a_i|-\Big|\sum_i a_i\Big|\le 2\sum_{i<j}\min(|a_i|,|a_j|).
+\] One proof is to order by decreasing magnitude and apply the reverse triangle inequality to the first term and the sum of the rest; the difference is at most twice the sum of the magnitudes of the rest. Moreover $\min(\sum_i x_i,\sum_j y_j)\le\sum_{i,j}\min(x_i,y_j)$ for nonnegative lists. Indeed, if $\sum_i x_i\le\sum_j y_j$, each $x_i$ is at most the latter sum, and $\sum_j\min(x_i,y_j)\ge x_i$. Apply these bounds at every point, then use \eqref{r:eq:overlap}.
+\end{proof}
+
+\section{Limits and their exact decomposition}
+\begin{theorem}[One-sided compactness]\label{r:thm:compact}
+Fix $N$ and let $\lambda_k\in\mathcal S_N$ converge to a finite $\lambda$. There is a subsequence and a finite list of members $a_1,\ldots,a_s\in\mathcal S_N$ such that $\lambda=\sum_i a_i$ and all norms on that subsequence are at most $\lambda$. If the original norms are pairwise distinct, at least two of the $a_i$ are positive.
+\end{theorem}
+\begin{proof}
+For each $k$ choose an integral-transform measure of norm $\lambda_k$. The norms are bounded; Theorem~\ref{r:thm:input} supplies a common length bound. Pass to a subsequence on which the number of coset terms is a fixed integer $\ell$ (the case $\ell=0$ is immediate). Label the terms $1,\ldots,\ell$ in each decomposition. For each of the finitely many pairs of indices, pass successively to a subsequence on which their distances are either bounded or tend to infinity. This is possible for any sequence of nonnegative real numbers. By the triangle inequality the relation of bounded distance is an equivalence relation on the label set. Thus within each cluster the distances are uniformly bounded, and between clusters they diverge.
+
+Lemma~\ref{r:lem:cluster} shows that the norm of each cluster lies in a fixed finite set, because $N$ is fixed. After another subsequence these norms are constant, say $a_C$. They themselves belong to $\mathcal S_N$. Lemma~\ref{r:lem:cancel} gives
+\[
+0\le\sum_C a_C-\lambda_k\le2\sum_{i<j\ \mathrm{cross}}2^{-d(U_{i,k},U_{j,k})}\longrightarrow0.
+\]
+This proves the first claim. If only one cluster has positive norm, all other cluster measures vanish identically, so the entire norm on the subsequence equals that single constant. If all vanish the norm is zero. Neither possibility can occur for distinct norms.
+\end{proof}
+By Lemma~\ref{r:lem:add} the limit in this theorem is in $\mathcal S_N$. Thus the set is closed. It cannot contain a strictly decreasing infinite sequence: such a sequence converges to a limit from above, whereas Theorem~\ref{r:thm:compact} gives a subsequence approaching from at most the limit. In the usual order on $\R$, absence of an infinite decreasing sequence is equivalent to being well-ordered. In particular for every $x\in\R$ there is an $\epsilon>0$ with $\mathcal S_N\cap(x,x+\epsilon)=\varnothing$. This statement does not require $x$ to be in the spectrum.
+
+To identify the derived set exactly we need a converse to Theorem~\ref{r:thm:compact}. The following construction works without any restriction on the original orders of the two groups beyond the fixed exponent bound. It is important that the transforms remain integer-valued throughout.
+\begin{lemma}[Controlled overlap]\label{r:lem:below}
+Let $N\ge2$, and let $a,b\in\mathcal S_N^+$. There is a real constant $\delta>0$ such that
+\begin{equation}\label{r:eq:geom}
+a+b-\delta N^{-j}\in\mathcal S_N\qquad(j\ge0).
+\end{equation}
+In particular $a+b$ is a limit from below of distinct norms.
+\end{lemma}
+\begin{proof}
+Choose measures $\mu$ and $\nu$ with norms $a,b$. Tensor each with the uniform probability measure on $C_N$, a cyclic group of order $N$. This does not change its norm or integrality of its transform. For any nonzero coefficient of the original measure, pair its location with a generator of $C_N$; the resulting location has order exactly $N$, and the coefficient remains nonzero. Thus we can assume the two groups $H,K$ contain points $x,y$ of order $N$ with $\mu(x)\ne0$ and $\nu(y)\ne0$.
+
+Embed the groups into the pushout
+\[
+J=(H\oplus K)/\langle(x,-y)\rangle.
+\]
+Both maps are injective, and their images intersect in the common cyclic subgroup: if $(h,0)$ lies in the quotienting subgroup, its second coordinate forces the multiplier to be a multiple of $N$, hence $h=0$; the intersection assertion follows from $(h,-k)=i(x,-y)$. The exponent of $J$ divides $N$. At the shared point corresponding to $x,y$, both coefficients are nonzero. Choose a global sign for $\nu$ such that their triangle inequality is strict there. This is always possible for two nonzero complex numbers. Write $\tilde\mu,\tilde\nu$ for the embedded measures. The triangle inequality has total positive deficit
+\[
+\delta=\|\tilde\mu\|_1+\|\tilde\nu\|_1-\|\tilde\mu+\tilde\nu\|_1>0.
+\]
+For each $j$ take two independent copies $A,B$ of $C_N^j$ and in $J\oplus A\oplus B$ put the first measure on $J\oplus A\oplus0$, multiplying by $m_A$, and the second on $J\oplus0\oplus B$, multiplying by $m_B$. Off the common zero extra coordinates there is no overlap. On those coordinates both original measures are scaled by $N^{-j}$. The deficit of the triangle inequality is therefore exactly $\delta N^{-j}$. The embeddings, the Haar factors, and the sign preserve integral spectrum. This proves \eqref{r:eq:geom}.
+\end{proof}
+
+Combining Theorem~\ref{r:thm:compact} and Lemma~\ref{r:lem:below} proves
+\begin{equation}\label{r:eq:firstderiv}
+\mathcal S_N'=\mathcal S_N^++\mathcal S_N^+\qquad(N\ge2).
+\end{equation}
+For completeness, if $A,B$ are closed subsets of $[0,\infty)$, then $A+B$ is closed and
+\begin{equation}\label{r:eq:sumderive}
+(A+B)'=(A'+B)\cup(A+B').
+\end{equation}
+To prove the equality, take distinct sums $a_i+b_i$ converging to a finite limit. Nonnegativity makes both coordinate sequences bounded, so pass to a subsequence on which both converge. At least one component must have infinitely many distinct values (otherwise only finitely many sums are possible). Passing to distinct values in that component gives one of the two stated inclusions. The reverse inclusion is obtained by holding one summand fixed. The same compactness without distinctness proves closedness. The set $\mathcal S_N^+$ is closed, with all elements at least one. Applying \eqref{r:eq:sumderive} inductively to \eqref{r:eq:firstderiv} proves \eqref{r:eq:derivative}. The least element of the $j$th derived set is $j+1$ (attained by $j+1$ copies of $1$). All assertions in Theorem~\ref{r:thm:spectrum}(1)--(2) follow.
+
+\subsection{The ordinal calculation}
+Let $m\ge2$ be an integer. The compact set $K_m=\mathcal S_N\cap[0,m]$ has
+\[
+K_m^{(m-1)}=\{m\},\qquad K_m^{(m)}=\varnothing.
+\]
+Indeed truncation commutes with the finite derived-set operations here: at $m$ there is a right-hand gap, and away from $m$ the assertion follows from local neighborhoods. The order topology on a compact well-ordered subset of $\R$ is its usual subspace topology. This can be seen by enumerating it in increasing order: at a limit ordinal the supremum of all preceding points is in the compact set and must be the indexed point. At a successor ordinal there is a predecessor and there is no accumulation from the right. In a compact ordinal interval $[0,\alpha]$, the $k$th derivative for $k\ge1$ consists exactly of the points with nonzero index divisible on the left by $\omega^k$, as follows inductively from the description of limit ordinals. Since the $(m-1)$st derivative of $K_m$ consists only of its last point, the last index is exactly $\omega^{m-1}$. Hence its order type is $\omega^{m-1}+1$. For $m=1$ the set is $\{0,1\}$, also giving the stated expression. Taking the supremum over the integer cuts yields order type $\omega^\omega$. This completes the proof of Theorem~\ref{r:thm:spectrum}.
+
+\section{Effective finite reduction and right-hand gaps}\label{r:sec:effective}
+The preceding compactness proof admits a finite version. The result concerns possible norm values, not a bounded-dimensional model of every original function.
+\begin{theorem}[Finite norm-value certificate]\label{r:thm:effective}
+Fix $N\ge2$, an algebraic real target $x\ge0$, a bound $M>x$, and an admissible coset-length bound $L=L(M)$ as in Theorem~\ref{r:thm:input}. There are explicitly computable (from $N,L,x$) integers $D$ and a positive real $\eta$ such that:
+\begin{enumerate}
+\item if $x\in\mathcal S_N$, it is the norm of an integer-valued function on a finite abelian group of exponent dividing $N$ and order at most $D$;
+\item $\mathcal S_N\cap(x,x+\min\{\eta,M-x\})=\varnothing$.
+\end{enumerate}
+In particular the membership test for a prescribed algebraic norm reduces to a finite enumeration, given a valid uniform length bound. No efficiency claim is made.
+\end{theorem}
+\begin{proof}
+Put $P=\binom L2$ and start at $R_0=1$. For any integer $R\ge1$, let $B(R)=2^{L(L-1)R}N^{L^2}$. Form the finite set $E(R)$ of norms of all integer functions bounded by $L$ in absolute value on all finite abelian groups of order at most $B(R)$ and exponent dividing $N$. Every such norm is algebraic, and this set is computable by enumerating finite cyclic decompositions and the functions, using exact real algebraic arithmetic. Let $\Sigma(R)$ be the sums of at most $L$ members of $E(R)$, including the empty sum. Define
+\[
+\delta_j=\min\big(\{1\}\cup\{|y-x|: y\in\Sigma(R_j),\ y\ne x\}\big)>0.
+\]
+For $j=0,\ldots,P$ choose the next integer $R_{j+1}>2R_j$ so large that $2P2^{-R_{j+1}}<\delta_j/2$. This is a finite recursion; for $P=0$ the latter inequality is automatic. Set $D=B(R_P)^L$ and $\eta=\tfrac12\min_{j\le P}\delta_j$.
+
+Given any measure with norm $\lambda\le M$ and at most $L$ coset terms, there are at most $P$ pair distances. Among the $P+1$ disjoint intervals $(R_j,R_{j+1}]$ there is one containing none of these distances. For that $j$, the relation $d(U_i,U_k)\le R_j$ is transitive: the triangle inequality gives $d(U_i,U_k)\le2R_j<R_{j+1}$ along a chain of two such comparisons, and the empty interval forces $d(U_i,U_k)\le R_j$. Use these equivalence classes as clusters. Lemma~\ref{r:lem:cluster} puts their norms in $E(R_j)$ and Lemma~\ref{r:lem:cancel} yields a sum $y\in\Sigma(R_j)$ with
+\[
+0\le y-\lambda\le 2P2^{-R_{j+1}}<\delta_j/2.
+\]
+If $\lambda=x$, then $y=x$ by the definition of $\delta_j$. Lemma~\ref{r:lem:add} realizes the sum of the bounded-group norms on a product group of order at most $D$. If $\lambda>x$ then $y>x$ and $y-x\ge\delta_j$, which implies $\lambda-x\ge\delta_j/2\ge\eta$. These arguments also cover zero; alternatively its norm certificate is trivial.
+\end{proof}
+
+\begin{corollary}[A direct binary bound]\label{r:cor:binarybound}
+For $N=2$ and $x\in2^{-b}\Z_{\ge0}$ with $b\ge0$, the recursion can be carried out using integers only. Let $L,P,R_0$ be as above, put $\beta_j=(L-1)R_j+L$, and choose
+\[
+R_{j+1}=\max(2R_j+1,\beta_j,b)+\lceil\log_2(4L^2)\rceil+1,
+\qquad 0\le j\le P.
+\]
+If $x\in\mathcal S_2$, it occurs on $\F_2^d$ with $d\le L\beta_P$. A right-hand gap at $x$, up to $M$, is at least $2^{-\max(b,\beta_P)-1}$.
+\end{corollary}
+\begin{proof}
+For a cluster containing $s$ terms at distance at most $R_j$, Lemma~\ref{r:lem:cluster} puts its norm in $2^{-\beta_j}\Z$ and its dimension at most $s\beta_j$. Thus any nonzero difference between the sum of cluster norms and $x$ is at least $2^{-\max(b,\beta_j)}$. The chosen $R_{j+1}$ makes the overlap loss less than half that spacing. Repeat the previous argument, and add the quotient dimensions across the clusters to obtain $L\beta_j\le L\beta_P$. For the stated gap, take $\lambda\le M$; outside the window one may also take the minimum with $M-x$.
+\end{proof}
+
+\section{Why the exponent bound matters}\label{r:sec:unbounded}
+\begin{theorem}[Dichotomy for classes of finite abelian groups]\label{r:thm:dichotomy}
+Let $\mathcal G$ be a nonempty class of finite abelian groups closed under isomorphism, subgroups, quotients and finite products. Its set of norms of integer-valued functions is closed and well-ordered if and only if the group exponents in $\mathcal G$ are bounded. In the unbounded case it contains a strictly decreasing infinite sequence of norms of indicator functions whose limit is transcendental, and therefore not a finite-group norm.
+\end{theorem}
+\begin{proof}
+If the exponents are bounded, their least common multiple is a finite $N$. A finite product in the class attains that exponent and has a cyclic subgroup of order $N$. All finite abelian groups of exponent dividing $N$ embed into powers of this cyclic group, so the class consists of exactly those groups. Theorem~\ref{r:thm:spectrum}, or the trivial case $N=1$, applies.
+
+If the exponents are unbounded, the class contains cyclic groups of unbounded order. Taking subgroups, either their odd orders are unbounded or their powers of two are unbounded. In the first case, for odd $n\ge3$, the indicator of $\{0,1\}$ on $C_n$ has norm
+\begin{equation}\label{r:eq:odd}
+\frac1n\sum_{k=0}^{n-1}|1+e^{2\pi i k/n}|=\frac2n\csc\left(\frac{\pi}{2n}\right).
+\end{equation}
+For example, summing $|\cos(\pi k/n)|$ in symmetric pairs gives the Dirichlet-kernel formula on the right. It is strictly above $4/\pi$ since $\sin u<u$ for $u>0$, and tends to $4/\pi$ as $n$ tends to infinity. An infinite sequence converging from above has a strictly decreasing subsequence. The limit is transcendental, whereas every finite-group norm is algebraic.
+
+In the remaining case consider powers of two $n\ge4$, which are coprime to three. Take the indicator of $\{0,1,2\}$. Its norm is the average of $|1+2\cos(2\pi k/n)|$. The negative part occurs strictly between $n/3$ and $2n/3$. If $c$ is the number of integers strictly in that interval, then $c/n=1/3+\varepsilon/(3n)$ with $\varepsilon\in\{-1,1\}$ according to $n\bmod 3$. The cosine sum over those integers is $-\sin(c\pi/n)/\sin(\pi/n)$. Thus the norm equals
+\[
+1-\frac{2c}{n}+\frac4n\frac{\sin(c\pi/n)}{\sin(\pi/n)}
+=\frac13+\frac{2\sqrt3}{\pi}+\frac{2\sqrt3\pi}{9n^2}+O(n^{-3}).
+\]
+For the expansion, set $u=\pi/n$ and expand $(u/\sin u)\sin(\pi/3+\varepsilon u/3)$; the first-order terms cancel against $-2c/n$. The positive quadratic coefficient is independent of $\varepsilon$. For sufficiently large $n$ these values approach the displayed limit from above, giving a decreasing subsequence. The limit is again transcendental, since otherwise $\pi$ would be algebraic. This proves both failures.
+\end{proof}
+The bounded-exponent hypothesis in the spectrum theorem is therefore not a technical convenience in this problem: the topology of the possible numbers changes when arbitrarily large character orders are allowed. The two-point calculation \eqref{r:eq:odd} is classical; compare the work on norms of idempotent measures \cite{Saeki}. The dichotomy uses it together with the distinct three-point calculation for the unbounded binary-primary case.
+
+\section{Binary norms have bounded dyadic complexity}\label{r:sec:digits}
+The topological theorem does not on its own imply a polynomial bound for the number of values on a fine arithmetic grid. Here the coset decomposition yields a separate uniform bound on the number of signed binary terms needed to write a norm.
+\begin{theorem}[Sparse signed binary expression]\label{r:thm:digit}
+Fix $M\ge1$ and an admissible binary coset-length bound $L=L(M)$. Put $K=L6^L$. Every $\lambda\in\mathcal S_2\cap[0,M]$ is expressible as a sum of at most $K$ terms of the form $\pm2^{-e}$, with $e\ge0$ an integer. In particular, for $t\ge0$,
+\begin{equation}\label{r:eq:grid}
+\#\big(\mathcal S_2\cap[0,M]\cap 2^{-t}\Z\big)
+\le\big(2t+2\lceil\log_2 K\rceil+5\big)^K.
+\end{equation}
+Moreover, the number of intervals of length $\epsilon$ needed to cover $\mathcal S_2\cap[0,M]$ is $O_M((1+\log(1/\epsilon))^K)$ as $\epsilon\downarrow0$.
+\end{theorem}
+\begin{proof}
+Write the measure as a sum of $\ell\le L$ signed character-Haar terms. At each point the $i$th term is either zero or $\pm 2^{-d_i}$, with $d_i=\dim U_i$. Partition the space by these three states for each term. There are at most $3^\ell$ regions. For a region with active set $I\ne\varnothing$, the sign of the sum of the active weights is constant; denote it by $\sigma$, allowing either sign if the sum is zero. To count the region, intersect the signed level sets of each active term and exclude the inactive support subspaces. Each active level set is either empty or an affine subspace, and inclusion-exclusion over the inactive terms expresses the count as a signed sum of at most $2^\ell$ powers $2^d$ (empty intersections contribute zero). Every such intersection is contained in $U_i$ for each active $i$, hence $d\le d_i$. The contribution of that region to the norm is its count multiplied by $\sigma\sum_{i\in I}\pm 2^{-d_i}$. Expanding gives at most $\ell 3^\ell 2^\ell\le K$ signed unit dyadic terms with nonpositive powers. This includes zero by the empty sum.
+
+Truncate each signed expression after exponent $q=t+1+\lceil\log_2 K\rceil$, replacing terms with larger exponent by zero. The error is at most $K2^{-q-1}\le 2^{-t-2}$. Thus each truncated value can be within this error of at most one point of $2^{-t}\Z$. Using $K$ slots, each has $2(q+1)+1$ possibilities, which proves \eqref{r:eq:grid}. Taking $q=\lceil\log_2(K/\epsilon)\rceil$ instead gives an error at most $\epsilon/2$ and the covering bound.
+\end{proof}
+The exponent $K$ is a preliminary bound, replaced by the sharp exponent in Section~\ref{b:sec:local}. Nevertheless the number of values on a dyadic grid is bounded polynomially in the logarithm of its size, not merely by the size of the grid. This is not a consequence of countability or even of finite Cantor--Bendixson rank alone. It is an independent arithmetic consequence of the bounded coset decomposition.
+
+\section{The denominator budget and the geometry of the spectrum}\label{r:sec:rank}
+We now connect the derived-set calculation to an extremal problem on the support of the realizing measure. The result is stronger than the finite norm-value certificate: it bounds the actual support of \emph{every} realization subject to a coefficient denominator constraint. It also gives a sharp leading coefficient for this bound at every spectral value.
+
+Fix $N\ge2$, let $K=\mathbb Q(\zeta_N)$, and denote its ring of integers by $\mathcal O_K$. For a positive integer $D$, call an integral-transform measure $D$-granular if
+\[
+                 D\mu(x)\in\mathcal O_K\quad(x\in H).
+\]
+This condition refers to the coefficients of the measure, not its norm or its transform. Every finite realization has such a denominator $D$ with prime factors dividing $N$; indeed one may take $D=|H|$. For binary groups this is the ordinary grid condition $\mu(x)\in D^{-1}\Z$. This is the usual Fourier granularity condition when $D=2^h$; the terminology and Fourier dimension have an established role in the study of Boolean functions \cite{GOS,TWXZ,Sanyal}. The present problem fixes the norm value and permits arbitrary integer-valued transforms, rather than bounding the dimension solely in terms of sparsity. An elementary support-size bound is $|\supp\mu|\le D\|\mu\|_1$: for each nonzero coefficient, the arithmetic mean of the moduli of the conjugates of $D\mu(x)$ is at least one by its nonzero integral field norm, and Galois conjugation permutes the coefficients because the transform is integer-valued. Summing gives the bound. Control of the subgroup generated by this support, rather than its cardinality, requires a further argument.
+
+Write $J(\mu)=\langle\supp\mu\rangle$ for the subgroup generated by the support, and $J_{\rm aff}(\mu)=\langle x-y:x,y\in\supp\mu\rangle$ for the direction group of its affine span. For nonzero $\mu$ the latter is a subgroup of $J(\mu)$. For a positive $x\in\mathcal S_N$, put
+\[
+ r_N(x)=\max\{r\ge1:x\in r\mathcal S_N^+\}.
+\]
+Theorem~\ref{r:thm:spectrum} identifies $r_N(x)-1$ with the Cantor--Bendixson rank of $x$. The maximum exists since every positive summand is at least one.
+
+\begin{lemma}[Pruning large supports]\label{r:lem:prune}
+Suppose $\mu$ is $D$-granular and has a decomposition into at most $L$ coset terms. For any integer $B>L^2$ with $B\ge2$, there is a decomposition using only a sublist of these same terms, with every supporting subgroup of order at most $DB^L$.
+\end{lemma}
+\begin{proof}
+Among the $L+1$ pairwise disjoint intervals $(DB^j,DB^{j+1}]$, $0\le j\le L$, at least one contains no supporting subgroup order. Fix it and split the terms into $\mu_{\rm small}$, with orders at most $DB^j$, and $\mu_{\rm large}$, with orders greater than $DB^{j+1}$. Write $V$ for the union of the small supporting subgroups. Its cardinality is at most $LDB^j$.
+
+At any point outside $V$, the large sum equals $\mu$, so $D\mu_{\rm large}$ there is an algebraic integer. Every embedding of $K$ into $\mathbb C$ sends the character values to roots of unity of modulus one. Consequently, for every such embedding $\sigma$ and every point $u$,
+\[
+        |\sigma(D\mu_{\rm large}(u))|\le L/B^{j+1}<1.
+\]
+An algebraic integer all of whose conjugates have modulus less than one is zero: otherwise its field norm would be a nonzero integer of absolute value less than one. Thus the large sum is supported inside $V$. Its total variation is at most
+\[
+                 (LDB^j)\,\frac{L}{DB^{j+1}}=L^2/B<1.
+\]
+Since the large sum itself has integer-valued transform, it must vanish by the minimum-norm bound of Lemma~\ref{r:lem:add}. The remaining terms have orders at most $DB^j\le DB^L$.
+\end{proof}
+The algebraic-integer step is essential for complex coefficients: a small absolute value alone need not make an algebraic integer zero. The argument also avoids an assumption that the orders of the small supporting groups divide $D$.
+
+\begin{theorem}[Local rank theorem]\label{r:thm:localrank}
+For every $x\in\mathcal S_N^+$ there are $\epsilon_x>0$ and $C_x\ge1$ such that every $D$-granular integral-transform measure with exponent dividing $N$ and
+\[
+                     |\|\mu\|_1-x|<\epsilon_x
+\]
+satisfies
+\begin{equation}\label{r:eq:localrank}
+                     |J(\mu)|\le C_xD^{r_N(x)}.
+\end{equation}
+The constants do not depend on the group or on $D$. More generally, for each $M\ge1$ there is $C_{N,M}$ with
+\begin{equation}\label{r:eq:uniformrank}
+             \|\mu\|_1\le M\quad\Longrightarrow\quad |J(\mu)|\le C_{N,M}D^{\lfloor M\rfloor}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose $M>x$ and a coset-length bound $L=L(M)$. In the proof of Theorem~\ref{r:thm:effective}, use the same target $x$, sets $E(R_j)$ and $\Sigma(R_j)$, positive separations $\delta_j$ and thresholds $R_j$. Choose $\epsilon_x<\min\{x,M-x,\tfrac14\min_{j\le P}\delta_j\}$. First prune the decomposition by Lemma~\ref{r:lem:prune}. As before, an empty distance interval produces clusters with all internal distances at most $R_j$ and sum of cluster norms $y\in\Sigma(R_j)$, with $0\le y-\|\mu\|_1<\delta_j/2$. Hence $|y-x|<3\delta_j/4$ and necessarily $y=x$. Discard all clusters with norm zero. There are at most $r_N(x)$ remaining clusters because their positive norms sum to $x$.
+
+For any cluster $C$, choose one of its subgroups $U_0$. The sum of its supporting subgroups has order at most
+\[
+             |U_0|\prod_{i\in C\setminus\{0\}}[U_i:U_i\cap U_0]
+             \le DB^L 2^{(L-1)R_P}.
+\]
+The first bound follows by adding one subgroup at a time; its intersection with the group already generated contains $U_i\cap U_0$. The original support is contained in the union of these cluster subgroups, so its generated subgroup has order at most their product. This gives \eqref{r:eq:localrank} with an explicitly specified constant.
+
+For \eqref{r:eq:uniformrank}, instead choose a single $R>0$ satisfying $2P2^{-R}<\lfloor M\rfloor+1-M$, where $P=\binom L2$. Group the pruned terms by the connected components of the graph whose edges satisfy $d(U_i,U_j)\le R$. Internal distances are at most $(L-1)R$ by the triangle inequality, and cross distances exceed $R$. Lemma~\ref{r:lem:cancel} bounds the sum of the cluster norms by $M+2P2^{-R}<\lfloor M\rfloor+1$. Thus there are at most $\lfloor M\rfloor$ positive clusters. The same product bound applies with $R_P$ replaced by $(L-1)R$. If the measure is zero, its generated support subgroup is trivial and the conclusion holds as well.
+\end{proof}
+
+\begin{theorem}[Exact geometric meaning of derived rank]\label{r:thm:ranklimit}
+Fix $x\in\mathcal S_N^+$ and define $A_h(x)$ and $B_h(x)$ to be, respectively, the maximum of $\log_N|J_{\rm aff}(\mu)|$ and $\log_N|J(\mu)|$ over all $N^h$-granular integral-transform measures of norm exactly $x$ on finite abelian groups of exponent dividing $N$. For all sufficiently large integer $h$ these maxima exist, and
+\begin{equation}\label{r:eq:ranklimit}
+         A_h(x)=r_N(x)h+O_{N,x}(1),\qquad B_h(x)=r_N(x)h+O_{N,x}(1).
+\end{equation}
+In particular, their limiting slope is exactly one plus the Cantor--Bendixson rank of $x$.
+\end{theorem}
+\begin{proof}
+The local rank theorem gives the upper bound for both quantities; it also bounds the integer subgroup orders, so any nonempty set of admissible orders has a maximum. For the lower bound write $x=a_1+\cdots+a_r$ with $r=r_N(x)$ and $a_i>0$ in $\mathcal S_N$. Choose a finite measure $\nu_i$ of norm $a_i$ with coefficients in $N^{-e_i}\mathcal O_K$. For $h\ge \max_i e_i+2$ tensor it with Haar probability on $P_i=C_N^{h-e_i}$. This preserves the norm and makes the coefficients $N^h$-granular. Place the resulting measures in independent coordinate subgroups of their direct product. Choose their signs so that the real coefficients at the common origin have the same sign. Then their sum is integral-transform, is $N^h$-granular, and has norm exactly $x$, by the same argument as Lemma~\ref{r:lem:add}.
+
+For each $i$, fix a point of nonzero coefficient in $\nu_i$. All of its copies across $P_i$ belong to the support, except possibly the common origin (which can in any case be omitted). Differences of these copies generate $P_i$: every nonzero element of $P_i$ is a difference of two nonzero elements since $|P_i|\ge3$. The groups $P_i$ are independent, so $|J_{\rm aff}(\mu)|\ge\prod_i|P_i|=N^{rh-\sum_i e_i}$. This proves the lower bound and existence of admissible measures. No alignment of coefficient phases other than the real sign at the origin is required.
+\end{proof}
+
+In elementary abelian groups of prime order exponent, the logarithm in this result is simply affine dimension. In particular an isolated positive norm permits dimension at most $h+O(1)$ when its coefficient lattice is $2^{-h}\Z$, whereas norm $m\in\mathbb N$ permits dimension $mh+O(1)$. These estimates are uniform on a sufficiently small neighborhood of each norm. The dimension jump is therefore not inferred from the ordinal alone: the exact coefficients follow from the support pruning and the count of positive clusters. The same argument shows that no number with Cantor--Bendixson rank less than $r-1$ can be the limit of norm values of measures with support dimension at least $(r-1+\eta)h$ for any fixed $\eta>0$ as $h\to\infty$.
+
+\section{A polylogarithmic covering bound for all exponents}\label{r:sec:generalcover}
+The preceding binary expansion is special to real coefficients, but its metric consequence extends to every bounded exponent. Let $s=\omega(N)$ be the number of distinct prime divisors of $N$ and let $\mathcal D_N$ be the set of positive integers with no prime factors outside those dividing $N$.
+\begin{theorem}[Bounded-complexity norm expression]\label{r:thm:generalcover}
+Fix $N,M$ and $L=L(M)$, and put $K_0=2^L(N+1)^L$. Each norm in $\mathcal S_N\cap[0,M]$ can be expressed as a sum of at most $K_0$ signed terms, each of the form
+\begin{equation}\label{r:eq:radical}
+             \left|\sum_{i=1}^L\frac{\xi_i}{d_i}\right|,
+           \qquad \xi_i\in\{0\}\cup\{\pm\zeta_N^a:0\le a<N\},\quad d_i\in\mathcal D_N.
+\end{equation}
+In particular its algebraic degree over $\mathbb Q$ is at most $\varphi(N)2^{K_0}$. For every $0<\varepsilon<1/2$, the set $\mathcal S_N\cap[0,M]$ admits a cover by
+\begin{equation}\label{r:eq:polycover}
+                   O_{N,M}\big((1+\log(1/\varepsilon))^{sLK_0}\big)
+\end{equation}
+intervals of length $\varepsilon$. Its upper box-counting dimension is zero. On a grid of mesh $1/D$ the number of exact values in the bounded interval is $O_{N,M}((1+\log D)^{sLK_0})$, for every integer $D\ge2$.
+\end{theorem}
+\begin{proof}
+Use the coset decomposition from Theorem~\ref{r:thm:input}. Each point specifies, for each term, either absence from the subgroup or one of at most $N$ character phases on it. A region with active index set $I\ne\varnothing$ has constant measure value $\sum_{i\in I}\xi_i/|U_i|$. Its cardinality is calculated by inclusion-exclusion, intersecting the active character level cosets and excluding the inactive subgroups. Each nonempty intersection is a coset of a subgroup $W$ contained in every active $U_i$. Its contribution in the expanded norm is, up to the inclusion-exclusion sign,
+\[
+                    |W|\left|\sum_{i\in I}\xi_i/|U_i|\right|
+                   =\left|\sum_{i\in I}\xi_i/[U_i:W]\right|.
+\]
+These indices lie in $\mathcal D_N$. There are at most $(N+1)^L$ regions and at most $2^L$ summands per region. This proves \eqref{r:eq:radical}. Each absolute value is the square root of $z\bar z$ with $z\in\mathbb Q(\zeta_N)$, so adjoining at most $K_0$ square roots gives the degree bound. This is a uniform bound on degrees, not a claim that one fixed number field contains all values.
+
+In every expression replace each reciprocal with denominator greater than $T$ by zero, leaving the others unchanged. The total error is at most $K_0L/T$ by the reverse triangle inequality. There are at most $\prod_{p\mid N}(1+\lfloor\log_p T\rfloor)=O_N((1+\log T)^s)$ denominators at most $T$. Counting the finitely many choices per slot, with padding by zero, gives $O_{N,M}((1+\log T)^{sLK_0})$ approximants. Choose $T\ge 4K_0L/\varepsilon$ to get the asserted cover. For the grid choose $T\ge 4K_0LD$ so that at most one grid value lies within the error of any approximant. Taking the logarithm of the covering number and dividing by $\log(1/\varepsilon)$ gives upper box-counting dimension zero.
+\end{proof}
+The counting exponent here is preliminary; the sharp exponent is established in Section~\ref{n:sec:upper}. The uniform algebraic degree bound is useful independently of that improvement. The estimate includes irrational algebraic values at odd or composite exponent. As a further elementary restriction, every rational member of $\mathcal S_N$ has denominator supported on the primes of $N$: multiplying its norm by the order of its realizing group makes it a sum of algebraic integers, since $|z|=\sqrt{z\bar z}$ is integral for an algebraic integer $z$. A rational algebraic integer is integral. In particular $\mathcal S_2\cap\mathcal S_N=\Z_{\ge0}$ for odd $N$.
+
+\section{The locally compact setting}\label{r:sec:lca}
+The numerical scope of the spectrum theorem is not actually limited to finite groups. This extension is a direct consequence of the qualitative norm-additive form of Cohen's theorem; it is not a new proof of that theorem.
+\begin{proposition}[No new values in bounded-exponent LCA groups]\label{r:prop:lca}
+Over all locally compact abelian groups $G$ of exponent dividing $N$, the Fourier--Stieltjes norms of integer-valued elements of $B(G)$ form precisely $\mathcal S_N$.
+\end{proposition}
+\begin{proof}
+By Sanders \cite[Theorem~12.5]{Sanders}, any such function $f$ decomposes as a finite sum of integer-valued $f_i$ whose norms add exactly, each a finite integer combination of coset indicators of a single open subgroup $V_i\le G$. The quotient $G/V_i$ is discrete and has exponent dividing $N$. The function induced there has finite support; the group $T_i$ generated by that support is finite (a finitely generated abelian group of bounded exponent is finite). Pullback along a quotient preserves Fourier--Stieltjes norm, by the injective dual map. Extension by zero from a finite subgroup of a discrete abelian group also preserves norm: on its compact dual the transform of the corresponding polynomial is pulled back along the restriction map onto the finite dual, which pushes Haar measure to Haar measure. Thus the norm of each $f_i$ belongs to $\mathcal S_N$, and the exact sum of these norms does too by Lemma~\ref{r:lem:add}. The reverse inclusion is immediate from finite groups.
+\end{proof}
+This proposition positions the main theorem relative to the established qualitative decomposition: the latter gives a finite realization of any norm of an individual locally compact function of bounded exponent, while Theorem~\ref{r:thm:spectrum} controls sequences of varying finite realizations and identifies exactly when their values accumulate.

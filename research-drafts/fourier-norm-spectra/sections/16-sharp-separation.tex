@@ -1,0 +1,55 @@
+\section{The first integer band of full-order separation}\label{sec:sharp-separation}
+The Fano argument in Section~\ref{sec:numerical-separation} distinguishes two kinds of support geometry even when the ambient measures have equal amplitudes. For the full ambient spectrum there is an earlier obstruction. Four measures suffice, on ordinary coordinate subspaces, and their dimensions differ by just one. The obstruction is visible in the signs of their interaction terms.
+
+\begin{theorem}[Sharp integer threshold]\label{thm:sharp-separation}
+Put $E(m)=2^m-m-1$ and $G_t=2^{-t}\Z$. For every integer $m\ge4$ and every $\eta>0$, all sufficiently large $t$ satisfy
+\[
+ \#\{x\in(\mathcal S_2\setminus\mathcal T)\cap G_t\cap(m-\eta,m):
+           x\text{ is isolated in }\mathcal S_2\}\ \ge c_{m,\eta} t^{E(m)}
+\]
+for some $c_{m,\eta}>0$. Four is the least integer $m\ge2$ with this property. Equivalently, among integer bands $m\ge2$, the unrestricted leading grid constants satisfy $L_m^{\rm amb}>L_m^{\rm grid}$ exactly when $m\ge4$.
+\end{theorem}
+
+At $m=4$ there are eleven nonsingleton subsets. For four minimum trades of one strength, nonzero interactions give six negative pair terms, four positive triple terms and one negative quadruple term. We construct six negative and five positive terms. Widely separated dyadic exponents preserve these counts even if a competing realization permutes the labels or uses a different strength.
+
+\subsection{Changing the sign of a mixed difference}
+For a finite nonempty set $I$ put
+\[
+ D_I(a)=\sum_{J\subseteq I}(-1)^{|I|-|J|}\left|\sum_{j\in J}a_j\right|.
+\]
+For equal absolute amplitudes, a nonzero $D_I$ has sign $(-1)^{|I|-1}$ when $|I|\ge2$. Indeed its value at unit amplitudes with $k$ negative signs, $0<k<|I|$, is $2(-1)^{|I|-1}\binom{|I|-2}{k-1}$ by Lemma~\ref{lem:coefficient-rigidity}; it is zero if all signs agree. Averaging over a support intersection preserves the weak sign. With independent uniform signs and arbitrary positive weights, the average is strictly of this sign by \eqref{eq:weighted-mixed-positive}. Both facts apply to any number of labels.
+
+Now distinguish one label $*$ and give it weight two. Give every other label weight one. On a set of size $j=k+1\ge4$ containing $*$, assign the fixed signs $(-2,1,\ldots,1)$. Then
+\begin{equation}\label{eq:reverse-sign}
+ D_I(-2,1,\ldots,1)=2(-1)^{k}(2-k)=2(-1)^j(j-3).
+\end{equation}
+To see this, pair terms that differ by $*$. The result is the $k$th forward difference at zero of $F(s)=|s-2|-s$ on nonnegative integers. This function equals $-2+4\mathbf1_{s=0}+2\mathbf1_{s=1}$, whose $k$th difference is the displayed value. For the first reversal, $D_4(-2,1,1,1)=2$.
+
+Call a nonsingleton subset ordinary here if it omits $*$ or has size at most three. The ordinary sets are closed under taking nonsingleton subsets. Use independent signs on the intersection of every ordinary set, and the fixed signs above on every other intersection. The following construction realizes these requirements simultaneously. For every ordinary set $A$ introduce a block of $|A|$ independent bits indexed by $i\in A$. All labels of $A$ have this entire block free, and all other labels set it to zero. In its character, label $i\in A$ uses its own bit in this block. Take the product of these characters and use global signs negative for $*$ and positive for all other labels. On an ordinary intersection $I$, its own block supplies independent uniform signs even conditional on all other blocks. On any other intersection every marker block is fixed to zero, since no ordinary set contains $I$.
+
+Consequently all $q=E(m)$ interactions are nonzero. Relative to the equal-amplitude sign rule, exactly the sets containing $*$ of size at least four reverse their sign. The net increase in the number of positive terms is
+\begin{equation}\label{eq:surplus-sign}
+ \sum_{k=3}^{m-1}(-1)^{k+1}\binom{m-1}{k}
+ =1-(m-1)+\binom{m-1}{2}=\binom{m-2}{2}>0.
+\end{equation}
+Here $k$ counts the light labels accompanying $*$. Thus even the unlabelled sign count distinguishes the two expansions.
+
+\subsection{Realization, counting and exclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp-separation}]
+Fix $m$. Let $b_i$ be the dimension of the marker coordinates for label $i$, $b_I$ their intersection dimension, and $b=1+\max_i b_i$. Independently for each nonsingleton $A\subseteq[m]$ choose $s_A\in\{0,\ldots,n\}$, and add $s_A$ free coordinates shared precisely by $A$. Set $h=(q+1)n+b$. Pad each light space privately to dimension $h$, and the heavy space to $h-1$. There is room since at most $qn$ shared coordinates enter any label. Extend all characters trivially on the added coordinates. The signed uniform probability measure on each support has integral transform. Their amplitudes on the common grid of denominator $2^h$ are $1,\ldots,1,2$ in absolute value. On each nonsingleton intersection the averaged mixed difference $c_I$ at these integer weights is exactly the fixed coefficient calculated above. The norm of the sum is
+\[
+ x_s=m+\sum_{|I|\ge2} c_I 2^{-d_I},\qquad
+ d_I=h-b_I-\sum_{A\supseteq I}s_A .
+\]
+The costs are at least $n$. Since some two labels have opposite signs at the common origin, the triangle loss is strict. Thus $x_s<m$ and $x_s\to m$ uniformly as $n\to\infty$.
+
+Choose the scale-matching gap $K$ of Lemma~\ref{lem:scale-match} for the finite union of our coefficients and all competing cluster coefficients near $m$, as in Section~\ref{sec:numerical-separation}. Omit parameter vectors with $|d_I-d_J|\le K$ for some $I\ne J$. The rows $(\mathbf1_{A\supseteq I})_A$ are distinct; fixing all variables except one on which two rows differ excludes at most $2K+1$ choices for that pair. Only $O_m(n^{q-1})$ vectors are omitted. If two surviving vectors give the same number, matching pairs their terms exactly. For each of at most $q!$ pairings the second list of labelled costs is determined, and the subset zeta matrix recovers its parameters by backward substitution. This leaves $\Omega_m(n^q)$ distinct values.
+
+For a trade of any strength giving such a value, the uniform clustering reduction preceding Lemma~\ref{lem:coefficient-rigidity} provides at most $m$ nonzero actual trades of that strength, with singleton norm sum $m$. Their expansion has at most $E(m)$ terms. Scale matching forces all $E(m)$ terms, hence all $m$ clusters and norm one for each. Minimum trades at the same strength have the same absolute amplitude, by Section~\ref{sec:integralconstant}. The sign of every nonzero interaction in this competing expansion therefore follows the equal-amplitude rule. Matching preserves the sign of every term, contradicting \eqref{eq:surplus-sign}.
+
+If $x_s$ were the sum of two positive ambient norms, apply the same uniform reduction to the two summands separately, as in the isolation proof of Theorem~\ref{thm:strict-spectrum}. With $c_1,c_2\ge1$ clusters on the two sides and $c_1+c_2\le m$, there are at most $E(c_1)+E(c_2)<q$ interactions. Matching excludes this; the derived-set theorem gives isolation. Finally take $n=\lfloor(t-b)/(q+1)\rfloor$, so $h\le t$ and every constructed value lies on $G_t$. The global upper count supplies the matching order.
+
+At $m=2$ Proposition~\ref{n:prop:near2} gives actual equality in a left neighborhood. At $m=3$ Theorem~\ref{thm:integralconstant} gives both cumulative grid counts as $t^4/48+O(t^3)$. Inclusion leaves at most $O(t^3)$ missing grid points on the entire interval through three, whereas $E(3)=4$. This proves sharpness. Subtracting the leading grid asymptotics in Section~\ref{sec:general-binary-constants} proves the coefficient statement.
+\end{proof}
+
+For four labels the construction can also be realized with an ambient amplitude cap of three. Change the marker on each triple containing $*$: put just one free bit on the three supports and use it in the character of one of its two light labels. On that triple the other light always has sign opposite to the heavy, since no larger marker is active. The mixed difference on the triple equals two when the two light signs differ and zero when they agree (substitute the weights $2,1,1$). Its average is therefore positive as required. Retain the original markers on the light triple and on every pair. All eleven interactions still have the required signs. At a point of exactly three supports the light triple has magnitude at most three, and a heavy triple has magnitude at most two. At a point of at most two supports the magnitude is at most three, and at a full intersection it is one. All bounds are in units of $2^{-h}$. It follows that $\mathcal S_{2,B}\setminus\mathcal T_B$ contains a family of order $t^{11}$ near four for every $B\ge3$. The trade exclusion itself remains unrestricted.

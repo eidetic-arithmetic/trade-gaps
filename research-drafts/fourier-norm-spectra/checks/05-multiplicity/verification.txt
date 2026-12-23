@@ -1,0 +1,7 @@
+24 marker families, 13080 fixed-bit feasibility cases; all dimensions, sign classes, cap and intersection claims PASS
+4 explicit signed marker sums; exact cap and every Walsh condition PASS
+92 explicit third-band witnesses; exact masses, pair dimensions, cap, sampled low Walsh moments PASS
+t=16: 322 distinct separated values; ratio to t^3/6 = 0.471680
+t=32: 3850 distinct separated values; ratio to t^3/6 = 0.704956
+t=64: 36890 distinct separated values; ratio to t^3/6 = 0.844345
+All bounded-multiplicity and third-band checks passed.

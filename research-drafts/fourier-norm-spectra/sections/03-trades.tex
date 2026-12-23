@@ -1,0 +1,101 @@
+\section{The normalized volume spectrum of trades}\label{r:sec:trades}
+Write a binary integral $[t]$-trade on $v$ points as a nonzero integer function $z:\F_2^v\to\Z$ satisfying
+\begin{equation}\label{r:eq:trade}
+\sum_{x\in\F_2^v}z(x)\prod_{i\in I}x_i=0\qquad(I\subseteq[v],\ |I|\le t),
+\end{equation}
+where the bits in the product are ordinary integers. This is equivalent to the vanishing of all signed marginal counts through order $t$. Its volume is $m(z)=\|z\|_1/2$. The simple case has $z(x)\in\{-1,0,1\}$; the two legs are disjoint by taking positive and negative parts. Let $\mathcal T$ and $\mathcal T_{\mathrm{simp}}$ denote the sets of normalized volumes $\rho(z)=m(z)/2^t$ over all $t\ge0$, all $v$, and the indicated kinds of nonzero trades, adjoining zero to each set. This use of ``normalized'' varies $t$ as well as the ground set.
+
+For $a\in\F_2^v$ the unnormalized Walsh transform is
+\[
+\mathscr Fz(a)=\sum_x z(x)(-1)^{a\cdot x}
+=\sum_{I\subseteq\supp(a)}(-2)^{|I|}\sum_x z(x)\prod_{i\in I}x_i.
+\]
+The vanishing equations \eqref{r:eq:trade} imply that every coefficient is divisible by $2^{t+1}$. Hence the measure $\mu=z/2^{t+1}$ is integral-transform and its norm is exactly $\rho(z)$. We have
+\begin{equation}\label{r:eq:inclusion}
+\mathcal T_{\mathrm{simp}}\subseteq\mathcal T\subseteq\mathcal S_2.
+\end{equation}
+In particular the usual minimum $2^t$ follows from Lemma~\ref{r:lem:add}, with equality supplied by a signed coordinate $(t+1)$-cube. No gaps theorem at any finite range is used in the argument below.
+\begin{corollary}[Global one-sided gaps and polynomial volume bound]\label{r:cor:tradeupper}
+For each real $x$ there is an $\epsilon_x>0$ such that no normalized integral trade volume, of any strength or ground-set size, is in $(x,x+\epsilon_x)$. Every finite accumulation point of normalized volumes is dyadic rational. For every fixed $M\ge1$ there are constants $K_M,C_M$ such that for all $t\ge0$
+\begin{equation}\label{r:eq:polytrade}
+\#\{m\in\Z_{>0}:m\le M2^t,\ m\text{ is the volume of an integral }[t]\text{-trade}\}
+\le C_M(1+t)^{K_M}.
+\end{equation}
+The same bounds hold for simple trades. Both statements are uniform over the ground set.
+\end{corollary}
+\begin{proof}
+The right-gap and closure assertions follow from Theorem~\ref{r:thm:spectrum} and \eqref{r:eq:inclusion}. At fixed $t$, each normalized volume is in $2^{-t}\Z$, so Theorem~\ref{r:thm:digit} gives \eqref{r:eq:polytrade}.
+\end{proof}
+In particular, in every bounded normalized band the fraction of integers that can be trade volumes tends to zero exponentially fast up to a polynomial factor as the strength grows. The result does not claim that the precise spectrum above a given threshold is known.
+
+\subsection{An exact ordinal lower construction}
+A signed coordinate $h$-cube with $h=t+1$ free bits, all other coordinates fixed, and sign equal up to a constant to their full parity, is a minimum trade. Fixing any $h-1$ original coordinates leaves some free parameter, so the signed sum vanishes. We will also use a version in which each independent free parameter determines one or more coordinate bits, each such bit being that parameter or its complement; fixing $h-1$ coordinates still leaves a parameter. Such a parametrized cube has $2^h$ distinct rows and is a minimum simple trade. Disjoint union of simple trades of a common strength is again a simple trade (add fixed selector coordinates to separate their supports). It follows, for example, that all positive integer normalized volumes occur in the simple case.
+
+\begin{lemma}[Independent small cancellations in a star]\label{r:lem:star}
+For any fixed $m\ge2$ and any strictly increasing list of $m-1$ integers $d_1,\ldots,d_{m-1}$ with $d_1\ge\max(1,\lceil\log_2(m-1)\rceil)$, the normalized value
+\begin{equation}\label{r:eq:star}
+m-\sum_{j=1}^{m-1}2^{-d_j}
+\end{equation}
+is realized by a simple trade of every strength $t$ with $t+1\ge \max_j(d_j+1)$.
+\end{lemma}
+\begin{proof}
+Put $h=t+1$, $e_j=d_j+1$, and $b=\lceil\log_2(m-1)\rceil$. Take a central coordinate $h$-cube, with $b$ of its free coordinates regarded as marker bits. Give each of the $m-1$ other cubes a different fixed marker word. The $j$th such cube varies in $h-e_j$ of the remaining central coordinates (possible since $e_j\ge b$), and has $e_j$ independent private free bits, disjoint for distinct $j$. All bits not used by that cube are fixed; in particular the central cube has all private bits zero. The other central coordinates of each leaf cube may be fixed at zero. The leaf cubes are mutually disjoint because of their markers. Each intersects the central cube in exactly $2^{h-e_j}$ points. On this intersection their parity signs differ by a constant, so choose the sign of each leaf to cancel the central one there. No point belongs to three cubes. The sum is therefore a simple trade, whose normalized mass is $m-\sum_j2\cdot2^{h-e_j}/2^h$, as required.
+\end{proof}
+\begin{theorem}[Exact ordinal trade spectrum]\label{r:thm:tradeordinal}
+For every integer $m\ge1$, both $\mathcal T_{\mathrm{simp}}\cap[0,m]$ and $\mathcal T\cap[0,m]$ have order type $\omega^{m-1}+1$. Their full order types are $\omega^\omega$. Moreover, if $C$ is the closure of either set, then $C^{(m-1)}\cap[0,m]=\{m\}$ for $m\ge2$.
+\end{theorem}
+\begin{proof}
+The upper ordinal bound follows from \eqref{r:eq:inclusion} and Theorem~\ref{r:thm:spectrum}. For $m=1$ both sets contain exactly $0,1$. For $m\ge2$, take the values \eqref{r:eq:star} for all strictly increasing tuples of $m-1$ integers above the fixed lower bound. The usual lexicographic order on these tuples has order type $\omega^{m-1}$: for each choice of first entry, the remaining tuple has type $\omega^{m-2}$, and there are countably infinitely many first entries. In this order the values \eqref{r:eq:star} are strictly increasing. At the first differing index, the contribution from the smaller exponent is strictly greater than the sum of the other tuple's remaining contributions, because the exponents in that tuple are distinct and larger. All values are below $m$ and above $m-1$. Appending the integer $m$, which is attained by disjoint simple minimum trades, gives the lower bound $\omega^{m-1}+1$. Supremum over the integer cuts gives the full ordinal statement.
+
+For the assertion about closure, the closure of this lexicographic family contains $m$ in its $(m-1)$st derived set. One may see this directly by letting the final exponent tend to infinity for each fixed prefix, then the penultimate one, and so on. More formally, by downward induction on prefix length, each value $m-\sum_{j=1}^r2^{-d_j}$ is a limit of distinct values for prefixes of length $r+1$ and belongs to $C^{(m-1-r)}$; for $r=0$ the value is $m$. On the other hand $C\subseteq\mathcal S_2$ by closedness, so its derivative cannot contain any point below $m$ at that order. This proves the equality.
+\end{proof}
+The theorem identifies the order type even for simple trades, which need not realize every norm in $\mathcal S_2$. The ordinal conclusion does not require closedness of the trade spectra; their closedness and exact intrinsic derived sets are proved subsequently in Section~\ref{sec:tradeclosure}. Their numerical difference from the ambient norm spectrum is established in Theorem~\ref{thm:strict-spectrum}.
+
+\subsection{Sharp affine-rank bounds and a finite search theorem}
+The denominator condition for a trade is particularly simple: $\mu=z/2^h$ is $2^h$-granular, where $h=t+1$. In the binary case the logarithm of the generated subgroup is its linear dimension, and the logarithm of the affine direction group is the affine rank of the support. Theorem~\ref{r:thm:localrank} therefore yields the following structural refinement.
+\begin{corollary}[Rank and finite ground-set reduction]\label{r:cor:traderank}
+For every fixed real $M\ge1$ there is a constant $C_M$ such that every integral or simple $[t]$-trade of normalized volume at most $M$ has affine rank at most
+\begin{equation}\label{r:eq:traderank}
+                     \lfloor M\rfloor(t+1)+C_M.
+\end{equation}
+Consequently every such volume and every multiplicity profile is realized on at most $\lfloor M\rfloor(t+1)+\lceil C_M\rceil$ ground coordinates. Given an admissible coset-length bound for $M$, deciding whether a specified integer is a volume at fixed $t$ reduces to a finite search over this many coordinates. The leading coefficient $\lfloor M\rfloor$ is best possible, even for simple trades.
+
+More precisely, for each $x\in\mathcal S_2^+$ there are $\epsilon_x>0$ and $C_x'$ such that if $|\rho(z)-x|<\epsilon_x$, then
+\begin{equation}\label{r:eq:localtrade}
+                        \operatorname{afrk}(\supp z)\le r_2(x)(t+1)+C_x'.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply \eqref{r:eq:uniformrank} and \eqref{r:eq:localrank}, taking logarithms base two. To reduce ground-set size, if the affine span of the support has direction dimension $d$, select $d$ original coordinates whose restrictions form a basis of the dual of that direction space. The coordinate projection is one-to-one on the support. Its marginal sums vanish through order $t$ because they are original marginal sums, so the image is again a trade of the same strength, volume, multiplicities and affine rank. This projection principle is familiar for simple trades \cite[Lemma~24]{Ghorbani}; the bound \eqref{r:eq:traderank} is the new ingredient and applies also to integral trades. The number of possible integer coefficient arrays on the reduced cube at the given total mass is finite, so testing the moment equations is an exhaustive decision procedure. For integral upper bounds choose any integer ceiling of $M$ or use the explicit constants in the proof of Theorem~\ref{r:thm:localrank}; a computable threshold $M$ is understood when an algorithm is requested.
+
+For sharpness put $m=\lfloor M\rfloor$. Form $m$ simple minimum trades with independent private blocks of $h=t+1$ coordinates and distinct fixed selector words, for example the $m$ coordinate unit vectors in a separate block of $m$ bits. Each support has its own independent $h$-dimensional direction space. Their disjoint signed union has normalized volume $m$ and affine rank $mh+m-1$. Hence the maximum rank under the bound $M$ has limiting slope $m$. If constant block size is required but its value is unrestricted, the two-point encoding described at the end of Section~\ref{b:sec:simplower} preserves affine rank and gives a ground-set bound twice as large.
+\end{proof}
+For instance, at any fixed upper bound strictly below twice the minimum, affine rank is at most $t+O(1)$, while at twice the minimum it can be $2t+3$. The refined bound \eqref{r:eq:localtrade} is stronger than a fixed mass bound. A sequence whose affine ranks are at least $(r-1+\eta)(t+1)$ as $t\to\infty$ and whose normalized volumes converge to $x$ must have $x\in r\mathcal S_2^+$. This is a necessary condition even for repeated blocks; it is not an assertion that every ambient Fourier decomposition is realized by trades.
+
+\subsection{Additive limits within the trade spectra}
+The previous ordinal lower construction uses integer thresholds. We can in fact construct accumulation sequences at every sum of two positive trade values, with no assumption that the ambient Fourier-norm spectrum and the trade spectrum coincide.
+\begin{lemma}[Arbitrary trade overlap]\label{r:lem:tradeoverlap}
+For either class of trades, let $a,b$ be positive normalized values. There is an integer $e\ge1$ and a positive integer $c$ such that, for every integer $j\ge0$,
+\begin{equation}\label{r:eq:tradeoverlap}
+                   a+b-c\,2^{-e-j}
+\end{equation}
+is a normalized value in the same class. The values are attained by simple trades if the two originals are simple.
+\end{lemma}
+\begin{proof}
+Take trades realizing $a,b$, and raise both to the same strength $t_0$ by tensoring with full parity on sufficiently many new independent bits. Tensoring a strength-$t$ trade with full parity on $k$ bits produces a strength-$(t+k)$ trade: any incidence test of order at most $t+k$ either uses at most $t$ old coordinates or omits a parity bit. The volume is multiplied by $2^k$, so the normalized value is unchanged. Simplicity is preserved.
+
+Complement coordinates so that each support contains the zero record, which is a nonzero coefficient, and choose their global signs opposite at zero. Complementation preserves the moment equations, by expanding each factor $1-x_i$. At level $j$, raise both strengths by another $j$ using distinct private parity blocks. Place the two enlarged trades in disjoint coordinate blocks of one cube, extending each by zeros in the other's coordinates. They overlap at exactly the zero record. Their signed sum is still a trade of strength $t_0+j$; the absolute mass lost at zero is exactly $2u$, where $u$ is the smaller absolute multiplicity at zero. This positive integer is unchanged by parity padding. The normalized volume is $a+b-2u/2^{t_0+1+j}$. This proves the formula with $e=t_0+1$ and $c=2u$. If both are simple, the two zero records cancel and no other records overlap, so the result is simple. The sum is nonzero since each nonzero trade has at least two support points and the nonzero support points of the two embeddings are disjoint.
+\end{proof}
+\begin{corollary}[Derived-set bounds for actual trades]\label{r:cor:tradecb}
+For either $\mathcal U=\mathcal T$ or $\mathcal U=\mathcal T_{\rm simp}$, let $C=\overline{\mathcal U}$. Then $C$ is an additive submonoid of $\mathcal S_2$ and, for every integer $j\ge1$,
+\[
+                    (j+1)C^+\subseteq C^{(j)}\subseteq(j+1)\mathcal S_2^+.
+\]
+At any positive $x\in\mathcal U$ for which the longest additive decomposition into positive trade values has length $r_2(x)$, the maximum affine rank at exact normalized volume $x$ and strength $t$ is $r_2(x)(t+1)+O_x(1)$ for all sufficiently large $t$ (separately in the chosen class). This holds, in particular, at every positive integer, and at every realized isolated ambient norm.
+\end{corollary}
+\begin{proof}
+Disjoint unions at a common strength establish additive closure of $\mathcal U$. Its closure is additive and lies in $\mathcal S_2$ by Theorem~\ref{r:thm:spectrum}. All points of $C$ can be approximated by points of $\mathcal U$ at most as large as themselves, because the ambient spectrum has a right-hand gap at each point. For $a,b\in C^+$ choose positive trade values $a_n\le a,b_n\le b$ tending to them. Lemma~\ref{r:lem:tradeoverlap} allows a value strictly less than $a_n+b_n$ and within $1/n$ of it. These values tend from below to $a+b$ and have infinitely many distinct values. Hence $2C^+\subseteq C'$. Induction using the derivative-of-a-sum identity \eqref{r:eq:sumderive} and monotonicity proves the lower inclusion, and $C\subseteq\mathcal S_2$ proves the upper inclusion.
+
+For the rank claim write $x$ as a sum of $r_2(x)$ realized positive values. Pad each original trade to common strength $t$ with its own independent parity coordinates and combine disjointly, keeping separate original coordinate blocks and selector words. The original strengths are fixed. The affine direction space of the resulting support contains the direct sum of the private parity spaces, whose total dimension is $r_2(x)(t+1)-O_x(1)$. The upper bound follows from \eqref{r:eq:localtrade}. Integers decompose into minimum values, and an isolated positive norm cannot be a sum of two ambient positive norms, so the particular claims follow.
+\end{proof}
+These preliminary bounds are strengthened in Section~\ref{sec:tradeclosure}: the trade spectra themselves are closed, the lower derived-set inclusion is an equality, and the intrinsic additive rank gives the sharp affine-rank slope at every realized value. Equality with the entire ambient spectrum remains a separate question.

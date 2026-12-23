@@ -1,0 +1,242 @@
+\section{Exact leading constants up to norm two}\label{c:sec:constants}
+We now distinguish three budgets at the first accumulation point: a coefficient denominator, a bound on the group order, and an interval-covering resolution. The common counting exponent for $N>2$ is $2\omega(N)$, but the leading constants are different. The precise phase classification allows an exact computation of them.
+Put $\mathcal P=\{p:p\mid N\}$, $s=|\mathcal P|$, $P=\rad(N)$, and $\Lambda_N=\prod_{p\mid N}\log p$, using natural logarithms. Write $N=2^a m$ with $m$ odd, and let $\tau(m)$ be the number of positive divisors of $m$. Define
+\[
+ k_N=\begin{cases}
+ 2(\tau(N)-1),&a=0,\\
+ (2a+1)\tau(m)-3,&a\ge1.
+ \end{cases}                                                   \tag{1}
+\]
+For $N>2$ this is positive. Its interpretation is the number of genuinely complex phase families of two norm-one measures. Define their \emph{effective orders} by the following multiplicities for $d\ge3$:
+\[
+ b_d=1_{d\mid N}\big(1+1_{\{d\ {\rm odd}\ \text{or}\ 2d\mid N\}}\big)
+              +1_{\{d=4,\ 4\mid N\}}.                           \tag{2}
+\]
+The extra order-four family is the shifted order-two coset. List the positive multiplicities at $d_1<\cdots<d_u$. Define nonnegative integers $e_n$ by
+\[
+ e_1=1,\qquad e_{d_i-1}=b_{d_i}-1_{i=u},\qquad
+ e_n=0\text{ otherwise}.                                         \tag{3}
+\]
+In particular $\sum_n e_n=k_N$. For $n\ge1$ and $s\ge1$ put
+\begin{equation}\label{c:eq:Js}
+ J_s(n)=\frac{1}{2s((s-1)!)^2}\int_0^1
+       \frac{u^{s-1}}{(1+n(1-u))^{2s}}\,du.
+\end{equation}
+It is a rational number; for example $J_1(n)=1/[2(n+1)]$ and $J_2(n)=(2n+3)/[24(n+1)^2]$.
+
+\begin{theorem}[Leading constants for all fixed exponents]\label{c:thm:main}
+For each fixed $N>2$, put $s=\omega(N)$ and use the definitions above. Let $A_N(H)$ count the values in $\Sx_N\cap[0,2]$ realizable on some group of order at most $e^H$. For $h\to\infty$ and $H\to\infty$,
+\begin{align}
+ \#(\Sx_N[P^h]\cap[0,2])
+     &=\frac{k_N}{2}h^{2s}+O_N((1+h)^{2s-1}\log(2+h)),\label{c:eq:den}\\
+  A_N(H)
+     &=\frac{k_N}{2(2s)!\Lambda_N^2}H^{2s}
+                +O_N(H^{2s-1}\log(2+H)),\label{c:eq:order}\\
+ \cN_{e^{-H}}(\Sx_N\cap[0,2])
+     &=\frac{1}{\Lambda_N^2}\left(\sum_{n\ge1}e_nJ_s(n)\right)H^{2s}
+                +O_N(H^{2s-1}\log(2+H)).\label{c:eq:cover}
+\end{align}
+All three formulas hold with the same leading constants on $[2-\eta,2]$ for every fixed sufficiently small $\eta>0$. For the anisotropic denominator $D_h=\prod_{p\in\mathcal P}p^{\lfloor\lambda_ph\rfloor}$, where every $\lambda_p>0$ is fixed, the constant in \eqref{c:eq:den} is multiplied by $\prod_p\lambda_p^2$, with the same error order.
+\end{theorem}
+For instance, if $N=3$, the denominator coefficient is $1$, the order coefficient is $1/(2\log^2 3)$, and the metric coefficient is $5/(12\log^2 3)$. These are different even after specifying the logarithm base and the budget. In Table~\ref{c:tab:coefficients} the order and metric columns have been multiplied by $\Lambda_N^2$. They are rational. The last is a precision-sensitive phase count, not a count of all possible algebraic phases at all precisions.
+\begin{table}[ht]
+\centering
+\caption{Leading constants for the first spectral band. In the last two columns the common factor $\Lambda_N^{-2}$ is omitted.}\label{c:tab:coefficients}
+\begin{tabular}{rrrrl}
+\toprule
+$N$&$2s$&$k_N/2$&$k_N/(2(2s)!)$&$\sum_n e_nJ_s(n)$\\\midrule
+3&2&1&$1/2$&$5/12$\\
+4&2&1&$1/2$&$3/8$\\
+5&2&1&$1/2$&$7/20$\\
+6&4&$3/2$&$1/16$&$101/864$\\
+8&2&2&1&$5/8$\\
+9&2&2&1&$23/36$\\
+12&4&$7/2$&$7/48$&$335/1728$\\
+15&4&3&$1/8$&$1147/7200$\\
+27&2&3&$3/2$&$77/108$\\
+30&6&$9/2$&$1/160$&$74617/3888000$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The two-component classification near two}\label{c:sec:local}
+\begin{lemma}[Local exact splitting]\label{c:lem:local}
+There is a computable $\eta_N>0$ such that every integral-transform measure of norm in $[2-\eta_N,2)$ is a sum of two norm-one integral-transform measures. Also $\Sx_N\cap[0,2-\eta]$ is finite, with an effective bounded-order realization for every member, for every fixed rational $0<\eta<1$.
+\end{lemma}
+\begin{proof}
+Take $M=2$, let $L=L(2)$ and $q=\binom L2$. Let $E(R)$ denote the finite set of sums of at most $L$ cluster norms at internal distance at most $R$, as in Lemma~\ref{r:lem:cluster}. Choose increasing thresholds $R_0,\ldots,R_{q+1}$ with $R_0=1$ and $R_{j+1}>2R_j$. Let $\delta_j$ be the minimum of $1$ and the positive distances from $2$ to points of $E(R_j)$, using the minimum $1$ if no such point exists. Choose $R_{j+1}$ so large that $2q2^{-R_{j+1}}<\delta_j/4$. Some gap $(R_j,R_{j+1}]$ is empty of all pair distances. Distance at most $R_j$ then defines an equivalence relation, by the triangle inequality and the empty gap. Use its classes as clusters. Their norm sum $y$ is in $E(R_j)$ and lies between $\norm\mu$ and $\norm\mu+\delta_j/4$. If $\norm\mu\in[2-\eta_N,2]$ with $0<\eta_N<\min_j\delta_j/4$, necessarily $y=2$. Every nonzero cluster is itself integral-transform, so has norm at least one. A single nonzero cluster would give $\norm\mu=2$. Thus for $\norm\mu<2$ there are exactly two, both norm one.
+
+For the finiteness statement instead fix $R$ with $2q2^{-R}<\eta$. Form connected components using edges with distance at most $R$. Their internal distances are at most $(L-1)R$ and the sum of their norms is less than $2$ by \eqref{r:eq:cancel}. There is at most one nonzero component. The finite quotient described above supplies all possible norms. A group-order bound and finite enumeration are explicit once $L$ is specified.
+\end{proof}
+These arguments concern every realization at the specified norm, not just the existence of a particular convenient realization. Algebraic number comparison in the threshold construction is exact; one can choose a rational $\eta_N$. In particular, deleting any fixed initial segment bounded away from two changes our counts by at most a constant.
+
+\begin{lemma}[Norm-one measures]\label{c:lem:one}
+An integral-transform measure of norm one is of the form $\sigma\chi m_{a+U}$ with $2a\in U$. Here $m_{a+U}=1_{a+U}/|U|$ and $\sigma=\pm1$. Conversely every measure of this form has integral transform and norm one.
+\end{lemma}
+\begin{proof}
+A nonzero integral transform has a value of modulus one. Twist the measure by the corresponding character and a sign so that its total mass is one. Equality in the triangle inequality now makes it a nonnegative probability. A character has modulus-one expectation precisely when it is constant on the support, or equivalently annihilates the subgroup $U$ generated by all differences of support points. All other integral expectations are zero. Hence the transform is exactly that of uniform probability on $a+U$, for any support point $a$. Nonzero expectations must be real, so every character trivial on $U$ takes the value $\pm1$ at $a$, which is equivalent to $2a\in U$. Invert the transform and undo the twist. The converse follows from the character sum on a coset.
+\end{proof}
+
+\section{Complete phase families and their resource bounds}\label{c:sec:phase}
+Consider two norm-one measures with overlapping supports $a+U,b+V$. Their intersection is $y+W$ with $W=U\cap V$ and $2y\in W$. Relabel so that $A=[U:W]\le B=[V:W]$; both are positive $N$-smooth integers (all prime factors in $\mathcal P$). On the intersection the ratio of their phases is uniformly distributed on the roots of $\xi^\ell=\varepsilon$, where $\ell\mid N$ and $\varepsilon\in\{1,-1\}$. Indeed, the image of the relative character on $W$ is the group of $\ell$th roots. Its phase at $y$, including the relative sign, has square in that group. The shifted family $\varepsilon=-1$ is possible for odd $\ell$ by a sign, and for even $\ell$ precisely when $2\ell\mid N$. The latter necessity follows from the order of the phase at $y$.
+
+For $0\le z\le1$ set
+\[
+ F_{\ell,\varepsilon}(z)=\frac1\ell\sum_{\xi^\ell=\varepsilon}|1+z\xi|,\qquad
+ g_{\ell,\varepsilon}(z)=\frac{F_{\ell,\varepsilon}(z)-1}{z}
+\]
+with continuous extension at zero. Direct summation gives the norm $2-\Delta$, where
+\begin{equation}\label{c:eq:delta}
+ \Delta=B^{-1}\big(1-g_{\ell,\varepsilon}(A/B)\big).
+\end{equation}
+Disjoint supports give norm two. For $\ell=1,\varepsilon=1$ the loss is zero; for $\ell=1,\varepsilon=-1$ it is $2/B$; for $\ell=2,\varepsilon=1$ it is $1/B$. All remaining families are genuinely complex. Counting them gives (1): for odd $N$ two choices for each divisor greater than one; for $N=2^am$, $a\ge1$, there are $\tau(N)-2$ unshifted complex families and $a\tau(m)-1$ shifted ones. The only genuinely complex family of order less than three is $(2,-1)$, available when $4\mid N$.
+
+Conversely every permitted family and every such pair $A,B$ occurs. For unshifted phases and for odd shifted phases take a common cyclic subgroup of order $\ell$, two private groups of orders $A,B$ built from elementary abelian prime groups, and supporting subgroups equal to the common group plus the respective private one. Choose the character ratio primitive on the common cyclic subgroup and, for odd shifted phases, change the sign. For shifted even phases use $C_{2\ell}$ in place of the common group, take $W$ its index-two subgroup and translate both supports by a generator $y$; choose the relative character primitive on $C_{2\ell}$. Both translated supports satisfy Lemma~\ref{c:lem:one}. All constructions have exponent dividing $N$, coefficient denominators dividing $\operatorname{lcm}(\ell A,\ell B)$, and ambient group order at most $2\ell AB$.
+
+For any granular realization with distinct overlapping supports, each of their orders divides the denominator $D$. At a point of the larger support outside the smaller, $D$ times its coefficient is a root of unity times $D/|V|$. A rational algebraic integer is an integer; hence $|V|\mid D$. At an intersection point subtract the now granular larger coefficient to obtain $|U|\mid D$. Equal-sized distinct supports have points outside each other as well. Thus $A,B\mid D$, and more precisely $\ell A,\ell B\mid D$ since $\ell\mid|W|$. In the equal-support case $A=B=1$, so only finitely many norm values occur and they are all realized for $D$ divisible by $N$. For the order budget, $|U+V|=AB|W|\le|H_0|$. These necessities and the preceding constructions differ only by bounded resource factors, and for a prime-power denominator the precise divisibility $\ell B\mid D$ is sharp for $B>1$.
+
+By Lemma~\ref{c:lem:local}, formula \eqref{c:eq:delta}, restricted to sufficiently small positive losses, describes the entire spectrum near two, not merely a constructed subset. For every complex phase family, $\EE\xi=0$ and at least one phase is nonreal. Strict convexity of the modulus along those nonreal directions and Jensen's inequality give, for $0<z\le1$,
+\begin{equation}\label{c:eq:range}
+ 0<g(z)\le\frac{\sqrt{1+z^2}-1}{z}\le\sqrt2-1<\frac12.
+\end{equation}
+In particular $1/2<1-g(z)<1$. For real phases the positive losses are bounded by $2/B$ as well.
+
+\section{The phase-jet tree}\label{c:sec:jets}
+For a complex phase family of order at least three, $g(z)=z/4+O(z^2)$, because averaging kills $\xi$ and $\xi^2$. For $(2,-1)$, $F(z)=\sqrt{1+z^2}$ and $g(z)=z/2+O(z^3)$. Normalize the latter by replacing its numerator index $A$ with $C=2A$, and set $C=A$ for all other complex families. In the effective ratio $z=C/B$, write $G_\phi(z)=g_\phi(z)$ or $g_{2,-1}(z/2)$ respectively. Every normalized analytic germ has linear coefficient $1/4$. The adjustment only shifts a valuation by one; the boundary $C$ odd is immaterial in leading-order counts. We will work at small positive effective ratios, where all germs are analytic.
+
+The binomial series gives, for $|z|<1$,
+\begin{equation}\label{c:eq:binom}
+ F_{\ell,\varepsilon}(z)=\sum_{\substack{i,j\ge0\\\ell\mid(i-j)}}
+     \binom{1/2}{i}\binom{1/2}{j}\varepsilon^{(i-j)/\ell}z^{i+j}.
+\end{equation}
+The diagonal terms are common to all phase orders. The first off-diagonal term is at degree $\ell$, with coefficient $2\varepsilon\binom{1/2}{\ell}\ne0$. Thus for two orders at least three, the normalized germs first differ at degree $\min(\ell,\ell')-1$ when the orders differ, and at degree $\ell-1$ for opposite phases of one order. The shifted order-two germ is
+\[
+ G_{2,-1}(z)=z/4-z^3/64+O(z^5).
+\]
+The coefficient at degree three for order four unshifted is $-1/16$, for order four shifted is $3/32$, and for every order greater than four is $1/64$. These four coefficients are distinct. With order three, the shifted order-two germ differs already at degree two. Consequently it behaves in the jet filtration as one additional phase of effective order four.
+
+Two families are said to agree through degree $n$ if their Taylor coefficients in $G$ agree through that degree. At degree one there is one class. The first degree $d_i-1$ corresponding to a present effective order $d_i$ separates its $b_{d_i}$ individual phases from each other and from the remaining higher orders. At the last effective order there is no remaining higher class. Thus the number of classes at degree $n$ is exactly $\sum_{j\le n}e_j$, with (2)--(3). All germs are different. Let $n_*$ be the maximum of $3$ and $N-1$, a sufficient depth for the whole finite filtration. The metric count will depend on this filtration, not just on the final number $k_N$.
+
+\section{Separating smooth scales and proving the leading constants}\label{c:sec:proof}
+We use the following standard consequence of the lower bound for linear forms in logarithms of algebraic numbers (Matveev \cite{Matveev}). For a fixed finite set of primes $\mathcal P$ and fixed $c_0>0$, there are $c>0$ and $\kappa>0$ such that for unequal positive $\mathcal P$-smooth integers $a,b$ with all valuations at most $c_0 T+c_0$,
+\begin{equation}\label{c:eq:matveev}
+ \left|\frac{a}{b}-1\right|\ge c(1+T)^{-\kappa}.
+\end{equation}
+Indeed apply the theorem to the nonzero product difference with fixed algebraic bases the primes and integer exponents $v_p(a)-v_p(b)$. The heights are fixed, and the logarithm of the bound is $-O_{\mathcal P,c_0}(\log(2+T))$. The same statement holds for smooth rationals with bounded absolute valuations. Unique factorization guarantees nonzero product difference unless the valuations agree. This external input is used only for separating comparable smooth scales; it is not a statement about Fourier norms.
+
+For clarity, we record the basic consequence. Suppose $A\le B$, all valuations of the effective indices $C,B$ are $O(T)$, and $C/B\le T^{-K}$ for a sufficiently large fixed $K$. The positive loss is
+\begin{equation}\label{c:eq:eff}
+ B^{-1}\left(1-G_\phi(C/B)\right).
+\end{equation}
+Two distinct such triples $(B,C,\phi)$ give distinct values. If $B$ differs, the leading $1/B$ terms have relative separation at least $c(1+T)^{-\kappa}$ by \eqref{c:eq:matveev}, while both corrections are $O(T^{-K})$. If $B$ agrees and $C$ differs, the linear corrections have separation at least $c'\max(C,C')/B\cdot(1+T)^{-\kappa}$ before the common factor $1/B$; the quadratic errors are smaller. If both indices agree and phases differ, the first distinct jet coefficient gives a nonzero leading term, uniformly for this finite list of pairs at sufficiently small positive ratio. This proves injectivity. It proves no such claim in the discarded region of comparable sizes.
+
+\subsection{Denominator and group-order budgets}
+For $D=P^h$ the possible $A,B$ have every valuation in $[0,h]$. There are $Q=(h+1)^s$ smooth numbers in this box, and $Q(Q+1)/2$ unordered pairs with the smaller designated $A$. Thus the upper bound on the complex part of the count is $k_NQ(Q+1)/2$, and the real phase families add only $O_N(Q)$ values. The finitely many values away from two add a bounded number. For the lower bound use all valuation pairs in $[0,h-c_N]$, with a fixed $c_N\ge\max_p v_p(N)+2$, so every permitted phase fits the denominator by the construction in Section~\ref{c:sec:phase}. Use effective indices $C,B$ in place of $A,B$, require $v_2(C)\ge1$ if a shifted order-two family is present, and omit pairs with $\log(B/C)<K\log(2+h)$. For every retained pair all $k_N$ families are realizable and the corresponding losses tend uniformly to zero. The number of deleted pairs is $O_N(h^{2s-1}\log(2+h))$: for the thin strip, fix $2s-1$ valuation coordinates, and the remaining coordinate is confined to an interval of length $O_N(\log(2+h))$. The other deletions are boundary layers of fixed width. By \eqref{c:eq:eff} all remaining values are distinct. This proves \eqref{c:eq:den}. Rectangular valuation boxes with sides $\lfloor\lambda_ph\rfloor$ give the claimed anisotropic version by the same argument.
+
+For the order budget the upper region in the nonnegative $2s$ valuation coordinates is
+\[
+ \sum_p (v_p(A)+v_p(B))\log p\le H,\qquad A\le B.
+\]
+The first inequality defines a simplex of volume $H^{2s}/((2s)!\Lambda_N^2)$; the second takes half of it by symmetry, apart from its boundary. Lattice counting in a fixed dilated polytope differs from its volume by $O_N((1+H)^{2s-1})$: compare unit cubes at each lattice point with the inner and outer neighborhoods of its boundary. For a lower bound use $H-\log(2N)-O(1)$ instead of $H$ and remove the thin strip of logarithmic width as before. The group constructions fit the order budget, and \eqref{c:eq:eff} distinguishes the remaining values. This proves \eqref{c:eq:order}, including its error term.
+
+\subsection{Metric covering and resolution of jets}
+Put $\epsilon=e^{-H}$. All pairs with $B>4e^H$ have loss less than $\epsilon$, and one interval covers their values. The remaining valuation coordinates are $O_N(H+1)$, including the effective index $C$. The real-phase families have only $O_N((1+H)^s)$ values or covering intervals, so they are negligible at the claimed error order. We now count the complex families by effective index pairs. Omit the boundary layer where not all phases are available because $C$ is not divisible by two when necessary; it contains $O_N(H^{2s-1})$ pairs. Also omit pairs with
+\begin{equation}\label{c:eq:bad}
+ d:=\log(B/C)<K\log(2+H),\quad\text{or}\quad
+ |b+nd-H|\le K\log(2+H)\ \text{for some }1\le n\le n_*,
+\end{equation}
+where $b=\log B$. The total omitted count is $O_N(H^{2s-1}\log(2+H))$ by the same thin-strip lattice estimate. Effective pairs with $C>B$ are also in this boundary layer (since $A\le B$, $C\le2B$). For the upper bound, omitted values can be covered individually. For the lower bound omit them entirely. We may choose $K$ larger than the constants needed in \eqref{c:eq:matveev}.
+
+If $b+d>H+K\log(2+H)$, all losses at that pair differ from $1/B$ by $O(e^{-H}(2+H)^{-K})$. All such pairs with the same $B$ can be covered by a single interval of length $\epsilon$ for large $H$. There are only $O_N(H^s)$ distinct $B$ with $B\le4e^H$. This accounts for the unresolved linear correction. Otherwise $b+d<H-K\log(2+H)$. Call these retained pairs resolved. Define $n$ to be the largest integer at most $n_*$ for which $b+nd<H$. It exists and is at least one. At this pair the number of distinguishable phase classes is exactly $\sum_{j\le n}e_j$. Indeed, for two normalized germs whose first differing coefficient has degree $j$, their loss difference is asymptotic to a fixed nonzero multiple of
+\[
+ B^{-1}(C/B)^j=\exp(-b-jd).
+\]
+When $j\le n$ the difference exceeds $\epsilon$ by a factor tending to infinity; otherwise it is $o(\epsilon)$, uniformly by the margins in \eqref{c:eq:bad}. The family list is finite. Each equivalence class has diameter less than $\epsilon$ and distinct classes are separated by more than $\epsilon$.
+
+Moreover distinct resolved index pairs have disjoint $\epsilon$-separated choices of representatives. If their $B$'s differ, the leading scale difference is at least a constant times the larger of $B^{-1},(B')^{-1}$ times $(1+H)^{-\kappa}$ (apply \eqref{c:eq:matveev} with the larger denominator on top). The small-ratio corrections are negligible; the margin $b<H-K\log(2+H)$ makes this difference greater than $\epsilon$. If their $B$'s agree and $C$ differs, use the linear term and \eqref{c:eq:matveev}; the leading correction is at scale $e^{-b-d}$, and again the margin dominates all polynomial losses. Thus counting one interval per resolved phase class is both an upper and a lower bound, up to the discarded $O_N(H^{2s-1}\log(2+H))$ values. For large $H$ all retained losses are in the local interval of Lemma~\ref{c:lem:local}, because $B\ge (2+H)^K$. This also verifies their realizability; there is no imposed ambient group-order budget in the metric problem.
+
+Ignoring the thin boundary strips, the contribution of a jet increment $e_n$ is the number of nonnegative valuation pairs with
+\[
+ 0\le\log C\le\log B,\qquad \log B+n\log(B/C)<H.
+\]
+This is a dilation of a fixed real polytope. In the scaled variables $u=H^{-1}\log C$, $v=H^{-1}\log B$, the volume density of the corresponding two valuation vectors is
+\[
+ \frac{u^{s-1}v^{s-1}}{((s-1)!)^2\Lambda_N^2}\,du\,dv,
+\]
+by the elementary simplex volume formula. The integral over $0\le u\le v$ and $v+n(v-u)<1$ equals $J_s(n)/\Lambda_N^2$: substitute $u=vw$ and integrate $v$ from zero to $1/(1+n(1-w))$. Summing the lattice volumes for the increments proves \eqref{c:eq:cover}. For an explicit rational evaluation, substitute $t=1+n(1-u)$ in \eqref{c:eq:Js}, expand the numerator, and integrate powers of $t$:
+\[
+ J_s(n)=\frac{1}{2s((s-1)!)^2 n^s}
+ \sum_{j=0}^{s-1}(-1)^j\binom{s-1}{j}(n+1)^{s-1-j}
+     \frac{1-(n+1)^{-(2s-1-j)}}{2s-1-j}.
+\]
+This completes the proof of Theorem~\ref{c:thm:main}. For odd $p^a$, the metric coefficient simplifies to
+\[
+ \frac{1}{2\log^2 p}\left(\frac12+2\sum_{i=1}^{a-1}p^{-i}+p^{-a}\right),
+\]
+including the single order case $a=1$. In the binary case $N=2$ there are no complex families. The local spectrum is $2-2^{-j}$ with positive integral $j$ sufficiently large, by the real phase formulas. The denominator, order and metric counts up to two are respectively $h+O(1)$, $H/\log2+O(1)$ and $H/\log2+O(1)$. This separate case is not covered by the positive $k_N$ formula.
+
+\section{Exact enumeration for prime-power exponents}\label{c:sec:exact}
+The leading constants do not by themselves exclude finite or persistent collisions in the phase formulas. For a prime-power exponent we can determine the entire two-term count, not just its asymptotic density. Let $Q_N(h)$ count the norms of sums of at most two norm-one integral-transform measures whose \emph{sum} is $p^h$-granular, where $N=p^a>2$. Define $E_N$ to be the number of norms in $[0,2]$ that do not have any such two-term realization, with no denominator restriction. Lemma~\ref{c:lem:local} implies that $E_N$ is finite.
+
+\begin{theorem}[Eventual exact counting polynomials]\label{c:thm:poly}
+For $h\ge a$ the following two-term formulas are exact. For odd primes $p$,
+\begin{equation}\label{c:eq:oddpoly}
+ Q_{p^a}(h)=3+(1-1_{p=3})h+2\sum_{j=1}^a\binom{h-j+2}{2}.
+\end{equation}
+For $a\ge2$,
+\begin{equation}\label{c:eq:evenpoly}
+ Q_{2^a}(h)=h+2+\sum_{j=2}^a\binom{h-j+2}{2}
+                    +\sum_{j=1}^{a-1}\binom{h-j+2}{2}.
+\end{equation}
+For all sufficiently large $h$, the unrestricted count $\#(\Sx_N[p^h]\cap[0,2])$ equals $Q_N(h)+E_N$. In particular its quadratic and linear coefficients are respectively $a$ and $2a-a^2+1-1_{p=3}$ in the odd case, and $a-1$ and $-a^2+3a-1$ in the even case. The exceptional constant is effectively computable from a quantitative idempotent bound, but is not evaluated in general here.
+\end{theorem}
+
+\subsection{A moment representation and phase ordering}
+Write $a_n=|\binom{1/2}{n}|$ for $n\ge1$. The beta integral gives
+\[
+ a_n=\frac1\pi\int_0^1 t^{n-3/2}(1-t)^{1/2}\,dt.
+\]
+In the absolutely convergent Fourier series of $|1+ze^{i\theta}|$ ($0<z\le1$), write $c_n(z)$ for the coefficient at frequency $n$. Multiplying the two binomial series and inserting the integral for $a_{n+k}$ yields, for $n\ge1$,
+\[
+ c_n(z)=(-1)^{n-1}\int_0^1(zt)^n\,d\rho_z(t),\qquad
+ d\rho_z(t)=\frac{t^{-3/2}(1-t)^{1/2}(1-tz^2)^{1/2}}{\pi}\,dt.
+\]
+Indeed the $k=0$ term has sign $(-1)^{n-1}$; the $k\ge1$ terms have the opposite sign and sum to the correction $-\sum_{k\ge1}a_k(tz^2)^k$, producing the displayed square root. The density need not have finite total mass at zero; all displayed moments are finite. At $z=1$ convergence follows from absolute summability of the binomial coefficients. Put $r=zt$ and $\sigma=(-1)^\ell\varepsilon$. Averaging the Fourier series over a phase coset now gives
+\begin{equation}\label{c:eq:moment}
+ F_{\ell,\varepsilon}(z)=
+ \begin{cases}
+ c_0(z)+2\displaystyle\int_0^1\frac{r^\ell}{1+r^\ell}\,d\rho_z(t),&\sigma=-1,\\[6pt]
+ c_0(z)-2\displaystyle\int_0^1\frac{r^\ell}{1-r^\ell}\,d\rho_z(t),&\sigma=1.
+ \end{cases}
+\end{equation}
+On each side of $c_0$ the phase averages are strictly ordered by $\ell$, approaching $c_0$ from the appropriate side. In particular distinct complex phase cosets of orders at least three yield distinct values at every fixed positive ratio.
+
+\subsection{Odd prime powers}
+The complex orders are $p^j$, $1\le j\le a$, with both signs. For any of these phases and $0<z<1$, rationalizing the difference between $|1+z\xi|$ and $1+z\Re\xi$ gives
+\begin{equation}\label{c:eq:rationalized}
+ \frac{z}{4(1+z)}\le g_{\ell,\varepsilon}(z)\le\frac{z}{4(1-z)}.
+\end{equation}
+Here $\EE\Re\xi=0$, $\EE(\Im\xi)^2=1/2$, and the rationalizing denominator lies between $2(1-z)$ and $2(1+z)$. The lower bound is strict, extends to $z=1$, and the upper bound is strict for $z<1$, since nonreal phases occur. Thus every value of $g$ at ratio $z=p^{-d}$ exceeds every such value at ratio $z/p$: compare $p-z\ge1+z$ for $p\ge3$ and $z\le1$. Each individual $g$ is strictly increasing by strict convexity of $F$ on $[0,1]$. Together with \eqref{c:eq:moment}, this separates all choices of phase and ratio at fixed $B=p^k$. Different $k$ are separated by \eqref{c:eq:range}.
+
+Real phases contribute the values $2-2p^{-k}$, $1\le k\le h$, and $0,1,2$. They can coincide with a complex value only when $1-g=2p^{-j}$ lies strictly between $1/2$ and $1$, requiring $p=3$, $j=1$. For all the odd-order phases, \eqref{c:eq:moment} shows that the largest $F$ at $z=1$ occurs at $(3,1)$, and there it equals $4/3$. Strict increase of $g$ shows that the sole possible collision is $g_{3,1}(1)=1/3$. This gives $2-2\cdot3^{-(k+1)}$ for each $0\le k\le h-1$, precisely $h$ collisions. The allowed pairs at order $p^j$ are $0\le d\le k\le h-j$, by the denominator necessity and construction of Section~\ref{c:sec:phase}; the equal-support case is available because $h\ge a$. Each phase therefore contributes $\binom{h-j+2}{2}$ values before removing the collisions. This proves \eqref{c:eq:oddpoly}.
+
+\subsection{Powers of two}
+For $N=2^a$, the ordinary complex phases have orders $2^j\ge4$. Write $q(z)=g_{2,-1}(z)=z/(\sqrt{1+z^2}+1)$. Use the effective ratio $z=2^{-d}$, grouping all ordinary phases at $z$ together with the shifted order-two phase at $z/2$. We first separate the phases in a block. The minimum ordinary $g$ is $g_{4,1}(z)=q(z)/2$. All ordinary values are distinct by \eqref{c:eq:moment}. Moreover $q(z/2)>q(z)/2$, while $q(z/2)<z/4$. Every other ordinary phase has $g>z/4$: for shifted phases this follows from $c_0(z)\ge1+z^2/4+z^4/64$; for unshifted orders at least eight it suffices by \eqref{c:eq:moment} to prove the assertion at order eight. If $z\le1/2$, its negative correction to $c_0$ is at most $2a_8z^8/(1-z^8)<z^4/64$, using $a_8=429/32768$. At the only remaining dyadic ratio $z=1$, direct evaluation gives $F_{8,1}(1)=(1+\sqrt2+\sqrt{4+2\sqrt2})/4>5/4$. This separates the effective shifted phase from the ordinary ones.
+
+Next the largest ordinary value at ratio $v=z/2$ is at most $g_{4,-1}(v)$. Since
+\[
+ F_{4,-1}(v)=\sqrt{\frac{1+v^2+\sqrt{1+v^4}}2}
+             \le1+v^2/4+v^4/8,
+\]
+it is at most $9z/64$ after subtracting one and dividing by $v$. The shifted-order-two value $q(z/4)$ is at most $z/8$. Both are strictly less than $g_{4,1}(z)\ge z/[2(\sqrt2+1)]$. By monotonicity the blocks are pairwise disjoint. The extra shifted order-two phase at original ratio one lies above them all: strict Jensen gives $g_{4,-1}(1)<q(1)$. Different $k$ are separated by \eqref{c:eq:range} and real losses do not lie inside these open scale intervals. Thus there are no collisions among complex phases. The real losses $2/B$ and $1/B$ yield exactly the powers of two permitted by $h$, contributing $h+2$ distinct norms including $0,1,2$. The ordinary phase at $2^j$ contributes $\binom{h-j+2}{2}$ for $2\le j\le a$, and the shifted phase at $2^j$ contributes the same for $1\le j\le a-1$. This proves \eqref{c:eq:evenpoly}.
+
+\subsection{The finite exceptional part is real, not a rounding error}
+The two-term count is not always the entire spectrum below two. For a direct example on $C_3$, the integer-valued function taking the values $(-1,-1,1)$ has norm $5/3$. It is not in the two-term spectrum: the real losses are $2/3^k$, and the complex losses lie strictly between $1/(2\cdot3^k)$ and $1/3^k$. None equals $1/3$.
+
+Our companion computation enumerates all $3^9$ functions taking values in $\{-1,0,1\}$ on $\F_3^2$. It finds 23 distinct norms at most two, of which 15 have no two-term realization on any group of exponent three. This census covers every function of norm strictly less than two on that group, since every transform value has absolute value bounded by its norm. For reproducibility, the computation stores each Fourier coefficient in the basis $1,\zeta_3$, and evaluates its absolute value using $|u+v\zeta_3|=\sqrt{u^2-uv+v^2}$. Each norm is stored as an exact rational linear combination of square roots of distinct squarefree integers. These radicals are linearly independent over $\mathbb Q$ (use the characters of the Galois group of the multiquadratic extension). Comparisons with rational bounds use integer square-root intervals. Every strict sub-two norm in the census is at most $2-1/27$; consequently a hypothetical two-term representation must have $B\le54$, since its loss is at most $2/B$. Thus $B=3^k$ with $k\le3$, and all possible comparisons are finite and exact. Examples of exceptional norms are
+\[
+ \frac53,\quad\frac{17}{9},\quad 1+\frac29\sqrt7,\quad
+ \frac13+\frac23\sqrt3.
+\]
+This proves $E_3\ge15$, rather than merely providing numerical evidence of distinctness.
+
+Finally, the full set of exceptional norms is effectively computable. Choose rational $0<\eta<\eta_N$ in Lemma~\ref{c:lem:local}. All exceptional norms lie in $[0,2-\eta]$, because two itself has a two-term realization. The bounded-order assertion supplies a finite list of groups and transforms to enumerate there. Exact algebraic comparison with the finite list of two-term values with $B\le2/\eta$ identifies $E_N$. Every value in this bounded initial segment has some finite prime-power denominator budget, by Fourier inversion on a finite group of exponent dividing $p^a$. For sufficiently large $h$, the unrestricted and two-term counts therefore differ by exactly $E_N$. This finishes the proof of Theorem~\ref{c:thm:poly}. No efficient algorithm or practical bound on the exceptional enumeration is asserted.

@@ -1,0 +1,5 @@
+140 exact cyclotomic phase-region expansions and denominator-pruning comparisons (N=2,3,4,6).
+Four nontrivial large-support cancellation identities checked, including composite exponent.
+32 exact integer-norm realizations: full affine direction group C_N^(mh).
+Four arbitrary-trade overlap lifts verified by exact incidence equations.
+All extension checks passed. General claims depend on the written proofs.

@@ -1,0 +1,144 @@
+\section{Numerical separation of the integral-trade and Fourier spectra}
+\label{sec:numerical-separation}
+
+We now resolve the equality question negatively. The characteristic obstruction of Section~\ref{sec:characteristic-obstruction} did not by itself distinguish numerical values: the labels of intersection dimensions can be lost on taking the norm. We show how to recover the relevant labels from a specially separated family of scales. This gives a separation of full counting order, not just one missing number. Write $E(m)=2^m-m-1$ as above and $G_t=2^{-t}\Z$.
+
+\begin{theorem}[Strict containment and full-order separation]\label{thm:strict-spectrum}
+For every integer $m\ge7$ and every fixed $\eta>0$, there is a constant $c_{m,\eta}>0$ such that, for all sufficiently large integers $t$,
+\[
+ \#\big((\mathcal S_2\setminus\mathcal T)\cap(m-\eta,m)\cap G_t\big)
+ \ \ge\ c_{m,\eta}t^{E(m)}.
+\]
+The norms counted here may all be required to be isolated in $\mathcal S_2$. In particular $\mathcal T\subsetneq\mathcal S_2$. Since $\mathcal T$ is closed by Theorem~\ref{thm:trade-closed}, the same assertion holds with its closure in place of $\mathcal T$.
+\end{theorem}
+The equal-amplitude construction here gives the cutoff seven. Section~\ref{sec:sharp-separation} determines the optimal threshold for the unrestricted spectrum using unequal amplitudes. The proof uses only the binary results of the preceding sections; in particular it does not rely on the complex-phase counting theorems.
+
+\subsection{Matching separated dyadic scales}
+\begin{lemma}[Finite scale matching]\label{lem:scale-match}
+Fix $q\ge1$ and a finite set $\mathcal C$ of nonzero dyadic coefficients. There is a constant $K$ such that the following holds. Suppose
+\[
+ \sum_{j=1}^q a_j2^{-d_j}=\sum_{i=1}^p b_i2^{-e_i},\qquad p\le q,
+\]
+where the coefficients are in $\mathcal C$, the exponents are integers, and the $d_j$ have pairwise gaps greater than $K$. Then $p=q$, and after a bijection of terms, $a_j2^{-d_j}=b_j2^{-e_j}$ for all $j$. In particular $|d_j-e_j|$ is bounded by a constant depending only on $\mathcal C$.
+\end{lemma}
+\begin{proof}
+Write every nonzero coefficient uniquely as an odd signed integer times an integral power of two, absorbing the power into its exponent. The shifts are uniformly bounded. Let $C$ bound the absolute values of the resulting odd integers, and choose an integer $g$ with $2qC2^{-g}<1$. Sort the combined list of at most $2q$ terms, with the right side negated, by exponent. Divide it into runs at gaps greater than $g$. If a run has nonzero sum, its magnitude is at least $2^{-b}$, where $b$ is the last exponent in that run. The sum of all subsequent runs has magnitude at most $2qC2^{-b-g}<2^{-b}$. The first nonzero run would contradict the equality. Thus each run sums to zero. Choosing $K$ larger than $(2q-1)g$ plus twice the maximum shift makes every run contain at most one left-side term. Every such term needs a right-side term in its run. Equality of the number of terms then forces a two-term cancellation in each of the $q$ runs. Oddness gives equality of their normalized exponents and coefficients.
+\end{proof}
+
+For later use, near an integer $m$ the cluster expansion of Lemma~\ref{b:lem:expansion} can be chosen with at most $m$ nonzero clusters, a uniform finite coefficient set, and singleton sum exactly $m$. Indeed choose a bound on the coset length at $m$ and use the empty-interval thresholds, with initial separation so large that the total triangle loss is smaller than the right-hand gap above $m$ in $\mathcal S_2$. The singleton sum is in $\mathcal S_2$ and is consequently at most $m$. The possible sums are in a fixed finite set, so for norms sufficiently close to $m$ from below the sum must be $m$. For a trade first apply pruning and use the stronger thresholds in Corollary~\ref{cor:uniform-trade}; this makes the clusters actual trades at the original strength. These choices are uniform over all realizing measures and strengths. The same argument applies to a sum of two positive ambient norms tending to $m$: cluster each independently with total error below the right-hand gap. The combined singleton sum is again $m$, and the combined number of nonzero clusters is at most $m$.
+
+
+\subsection{Recovering the order of an interaction from its coefficient}
+Put $[k]=\{1,\ldots,k\}$ and let $\mathcal I_m$ consist of the nonsingleton subsets of $[m]$. For equal-size binary signed uniform measures, the mixed-difference coefficient on the intersection of $j$ supports is an average of
+\[
+ D_j(\sigma)=\sum_{J\subseteq[j]}(-1)^{j-|J|}\left|\sum_{i\in J}\sigma_i\right|,
+ \qquad \sigma_i\in\{-1,1\}.
+\]
+The signs on any nonempty affine intersection run uniformly over an affine subspace of the sign cube, with multiplicities equal. The same statement holds modulo common sign reversal, which leaves $D_j$ unchanged. Write $\operatorname{odd}(c)$ for the unique signed odd integer in the representation of a nonzero dyadic rational $c$ as that integer times a power of two.
+
+\begin{lemma}[Seven-level coefficient rigidity]\label{lem:coefficient-rigidity}
+For an interaction of $j$ equal-size norm-one measures, every nonzero coefficient $c$ satisfies
+\[
+ |\operatorname{odd}(c)|\le B_j=\frac12\binom{2j-2}{j-1}.
+\]
+With independent uniform signs the coefficient is
+\begin{equation}\label{eq:independent-sign-coeff}
+ c_j=(-1)^{j-1}2^{-(j-1)}\binom{2j-2}{j-1}.
+\end{equation}
+Suppose the multiset of nonsingleton coefficients of seven equal-size measures, after taking signed odd parts, consists of $\binom 7j$ copies of $\operatorname{odd}(c_j)$ for each $2\le j\le7$. Then an interaction of size $j$ has precisely the odd part $\operatorname{odd}(c_j)$. In particular, a matched numerical term of size $j$ in the independent-sign model must arise from an interaction of size $j$ in the competing model.
+\end{lemma}
+\begin{proof}
+If $k$ signs are negative, the mixed difference is zero for $k=0,j$, and otherwise equals $2(-1)^{j-1}\binom{j-2}{k-1}$. Indeed, with $T$ the unit shift, the product of the $j$ difference operators is $(-1)^kT^{-k}(T-1)^j$. The second forward difference of absolute value on the integers is twice the indicator of $-1$. Evaluating the remaining difference at $-k$ gives the displayed formula. Summing its absolute value over representatives with first sign positive gives $\binom{2j-2}{j-1}$ by Vandermonde's identity. A nonzero average over an affine set of relative sign patterns is a sum of even integers divided by a power of two; its odd part has magnitude at most half the sum of their absolute values, hence at most $B_j$. Averaging over all relative patterns gives \eqref{eq:independent-sign-coeff}.
+
+For clarity, the values are
+\[
+\begin{array}{c|rrrrrr}
+ j&2&3&4&5&6&7\\\hline
+ \operatorname{odd}(c_j)&-1&3&-5&35&-63&231\\
+ B_j&1&3&10&35&126&462
+\end{array}
+\]
+For every $3\le j\le7$, $|\operatorname{odd}(c_j)|>B_{j-1}$, and the $B_j$ increase. Starting with $j=7$, all $\binom 7j$ occurrences must come from interactions of size at least $j$. Descending induction, removing the already assigned larger interactions, forces exactly the $\binom 7j$ available size-$j$ interactions. This proves rigidity without any knowledge of the labels.
+\end{proof}
+
+\subsection{Recovering a small core from separated scales}
+For equal-dimensional $h$-spaces put $d(I)=h-\dim\bigcap_{i\in I}U_i$ on nonempty subsets, so $d$ is nonnegative, monotone and zero on singletons. Inside any shared label space, submodularity of codimension gives
+\begin{equation}\label{eq:overlap-subadd}
+ d(I\cup J)+d(I\cap J)\le d(I)+d(J)\qquad (I\cap J\ne\varnothing).
+\end{equation}
+Consequently the cost of any subset of a connected component of the graph of edges of cost at most $u$ is at most $(m-1)u$: extend a spanning tree one edge at a time, and then use monotonicity. If there are no costs in $(u,mu]$, the nonsingleton subsets of cost at most $u$ are exactly the nonsingleton subsets of its connected components. In particular their number is $\sum E(s)$ over the component sizes $s$ (put $E(1)=0$). For $k\ge3$, among partitions of $k+1$ vertices into parts of size at most $k-1$ this sum is at most $E(k-1)+E(2)<E(k)$, by the strictly increasing increments of $E$. Thus a threshold with exactly $E(k)$ low costs inside a component of size $k+1$ must split it into a $k$-component and a singleton. This elementary reconstruction will locate a seven-label subsystem even when more than seven clusters occur.
+
+\subsection{A stable obstruction over odd characteristic}
+Let $r_F(J)$ denote the rank of the vectors indexed by $J$ in the Fano matroid on the seven nonzero binary vectors in $\F_2^3$. For this proof label them $1,2,3,12,13,23,123$, using sums of the indicated basis vectors. The following stability form of its characteristic obstruction is useful. We give a proof rather than requiring a particular form of a characteristic-dependent linear rank inequality (for the general subject see \cite{DFZ,KY}).
+\begin{lemma}[Stable Fano obstruction]\label{lem:stable-fano}
+Suppose $A_i$ are seven subspaces over a field of characteristic different from two, and for all subsets $J$,
+\[
+ \left|\dim\sum_{i\in J}A_i-nr_F(J)\right|\le e.
+\]
+Then $n\le 8000 e$.
+\end{lemma}
+\begin{proof}
+We may work in the sum of the seven spaces. From $A_1,A_2,A_3$ choose $B_1=A_1$, a complement $B_2$ to $A_1\cap A_2$ in $A_2$, and a complement $B_3$ to $(A_1+A_2)\cap A_3$ in $A_3$. Their sum is direct and equals $A_1+A_2+A_3$. The dimension losses are at most $0,3e,3e$, respectively. Their sum has codimension at most $2e$ in the ambient sum. Intersect each of the other four spaces with this direct sum, losing at most $2e$ in each. Hence all ranks of the modified seven spaces differ from $nr_F$ by at most $e_1=15e$. Call the last four $D,E,F,G$ in order $12,13,23,123$.
+
+Intersect $D,E,F$ with $B_1+B_2,B_1+B_3,B_2+B_3$, respectively. Each intersection loses at most $2e_1$ dimensions, by the Fano line relations. Next remove their intersections with each of their two coordinate axes by taking a complement to the sum of those intersections. Each axis intersection has dimension at most $3e_1$, by the rank bounds for a pair of distinct Fano labels. The total loss in each of $D,E,F$ is at most $8e_1$. Thus each of these spaces is now the graph of a one-to-one linear correspondence between subspaces of its two coordinate axes. The new rank error is at most $e_2=25e_1$. Replace $F$ by $F\cap(D+E)$, losing at most $2e_2$ because $12,13,23$ form a Fano line. The rank error is now at most $e_3=3e_2$.
+
+Finally the Fano lines $(12,3,123),(13,2,123),(23,1,123)$ give
+\[
+ G'=G\cap(D+B_3)\cap(E+B_2)\cap(F+B_1),
+ \qquad \dim G'\ge n-7e_3.
+\]
+Here each intersection loses at most $2e_3$ by the appropriate pair and triple rank bounds. But $G'=0$. In fact write an element as $(a,b,c)$ in the three independent axes. Membership in the first two sums says $(a,b,0)\in D$ and $(a,0,c)\in E$. Membership in the third says $(0,b,c)\in F\subseteq D+E$. Injectivity of the projections of $D$ onto $B_2$ and $E$ onto $B_3$ makes its representation in $D+E$ necessarily $(a,b,0)+(a,0,c)$. Consequently $2a=0$, so $a=0$, and injectivity of the other projections gives $b=c=0$. We conclude $n\le7e_3=7875e<8000e$ when $e>0$; the zero-error case is also covered.
+\end{proof}
+
+
+\subsection{An anchor-free, full-dimensional missing family}
+Fix $m\ge7$, $q=E(m)$, and $R\ge100m+100$. Let $v_1,\ldots,v_7$ be the seven nonzero vectors in $\F_2^3$; for $j>7$ let $v_j=v_1$. Write $r(I)$ for the binary rank of these vectors on a nonempty label set $I$. For $8\le j\le m$ put $w_j=R^j$. Define
+\[
+ \lambda_I=r(I)-1+\sum_{\substack{j\in I\\j\ge8}}w_j\quad (I\in\mathcal I_m).
+\]
+Unlike an anchored construction, the first seven labels have no distinguishing weights. Their singleton dimensions are $2n$ and their pair and triple incidences carry the unmodified Fano data.
+
+For each positive integer $n$, let the base space for label $i$ be the kernel of the normal $v_i$ acting on $(\F_2^n)^3$ with values in $\F_2^n$. These spaces have dimensions $2n$, and their nonempty intersections have dimensions $n(3-r(I))$. For each extra label $j\ge8$ adjoin a common block of $nw_j$ free bits to all spaces, replacing that block in the $j$th space by a private copy. On any nonsingleton intersection its contribution is $nw_j$ if $j\notin I$ and zero otherwise. Adjoin a common marker block of $m$ bits, one for each label. We now have equal-dimensional spaces of dimension
+\[
+ h_0=m+n\left(2+\sum_{j\ge8}w_j\right)
+\]
+with nonsingleton costs $n\lambda_I$.
+
+To make a family of full counting order, choose independently integers $s_A$ for $A\in\mathcal I_m$ with $0\le s_A\le b_n=\lfloor n/(10^9q)\rfloor$, and put $H_0=qb_n$. Adjoin $s_A$ free bits shared by precisely the labels of $A$, and pad each space privately to common dimension $h=h_0+H_0$. The resulting spaces $U_i$ satisfy
+\begin{equation}\label{eq:tagged-profile}
+ d_I=n\lambda_I+H_0-\sum_{A\supseteq I}s_A,\qquad
+ 0\le d_I-n\lambda_I\le n/10^9.
+\end{equation}
+The signs of the norm-one measures $\mu_i$ on these spaces are the independent marker characters $(-1)^{u_i}$. Thus each measure has integral transform and, by the mixed-difference expansion, their sum has norm
+\begin{equation}\label{eq:missing-family}
+ x_{n,s}=m+\sum_{I\in\mathcal I_m}c_{|I|}2^{-d_I},
+\end{equation}
+where $c_j$ is given by \eqref{eq:independent-sign-coeff} for every $j$. These are $2^h$-granular integral-transform measures, so their norms lie in $\mathcal S_2\cap G_h$. Each norm is strictly less than $m$ since the common marker block permits both signs on a common point, causing strict triangle loss. All costs are at least $n$ and hence the values converge uniformly to $m$ from below.
+
+Fix a scale-matching gap $K$ for the union of the finite coefficient sets of the bounded cluster expansions near $m$, including all the $c_j$. Call a parameter vector good when every two distinct $d_I,d_J$ differ by more than $K$. This discards only $O_m(n^{q-1})$ choices: for each pair, the subset zeta rows in \eqref{eq:tagged-profile} are different, and by fixing all but a coordinate where they differ by $1$ or $-1$, at most $2K+1$ values of that coordinate are excluded. In particular there are $\Omega_m(n^q)$ good parameter vectors, even though the base costs on the Fano subsystem are mostly equal. We use only these vectors from now on.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strict-spectrum}]
+Suppose a trade realizes $x_{n,s}$ for a good vector at sufficiently large $n$. The uniform clustering reduction and Lemma~\ref{lem:scale-match} force exactly $m$ nonzero clusters with all $q$ interactions nonzero and singleton sum $m$. Every cluster is then a norm-one trade of the original strength. These are signed parity cubes of a common dimension $h'$ (which need not equal $h$). The full interaction is nonzero, so the affine supports have a common point, which can be taken as zero. Their direction profile $d'_I$ is as in \eqref{eq:overlap-subadd}. The matching of the terms gives a bijection of their dyadic values, in particular of signed odd parts of their coefficients, and matching of the unnormalized exponents with errors bounded by a constant independent of $n,s,h'$. Set $e=n/10^9+O_m(1)$ to be an upper bound on the difference between each matched cost and its original base cost $n\lambda_I$.
+
+If $m>7$, put $U_k=3+\sum_{8\le j\le k}w_j$ for $7\le k<m$. There are exactly $E(k)$ costs at most $nU_k$; all other costs are greater than $mnU_k$ for large $n$. Indeed the former are precisely those matched to subsets of the first $k$ labels, and any other base cost includes at least $w_{k+1}$. The graphs of edges with costs at most $nU_k$ are nested. Apply the connected-component argument after \eqref{eq:overlap-subadd}, first for $k=m-1$ and then inside the unique largest component for successively smaller $k$. We obtain a component of size seven. The nonsingleton costs within it are exactly those matched to the original first seven labels. If $m=7$ take all the labels. In either case the matching preserves the signed odd parts of all the core terms. Lemma~\ref{lem:coefficient-rigidity} therefore determines the interaction sizes within the core, even though its vertex labels were never individually tagged.
+
+We have proved that in this seven-label subsystem all 21 pair costs lie in $[n-e,n+e]$, exactly seven triple costs lie in that same interval, and every other triple or larger-subset cost lies in $[2n-e,2n+e]$. If two of the seven low triples shared a pair, \eqref{eq:overlap-subadd} would give the union of those triples cost at most $n+3e$, whereas any four-subset has cost at least $2n-e$. This is impossible for large $n$. The seven triples cover $7\cdot3=21$ distinct pairs; hence every pair is covered exactly once. They form a Steiner triple system on seven points, necessarily the Fano plane. For an elementary verification, label one line $123$ and an outside point $4$. The three lines from $4$ through the points of $123$ determine distinct remaining points $5,6,7$, giving lines $145,246,347$. Pair uniqueness then forces $167,257,356$. This describes the seven Fano incidences up to relabelling. Thus, writing $r_F$ for the resulting Fano rank function, we have
+\begin{equation}\label{eq:recovered-fano}
+ |d'_I-n(r_F(I)-1)|\le e\qquad(\varnothing\ne I\subseteq[7])
+\end{equation}
+after a relabelling of the core.
+
+Use Proposition~\ref{prop:allfields} to realize these minimum-trade direction intersections in characteristic zero. Quotient the seven spaces by their common intersection; call the resulting spaces $V_i$. Their dimensions are $d'_{[7]}=2n+O(e)$, and for every nonempty $I$ their intersection has dimension $d'_{[7]}-d'_I$, within $2e$ of $n(3-r_F(I))$. Fix two distinct labels $A,B$, let $L$ be the third point on their Fano line, and put $W=V_A+V_B$. We have $|\dim W-3n|\le2e$. If $D$ is outside that line, the two pair intersections $V_D\cap V_A$ and $V_D\cap V_B$ have dimensions at least $n-2e$ and meet in dimension at most $2e$. Their sum lies in $V_D\cap W$ and has dimension at least $2n-6e$, so trimming $V_D$ to $W$ loses at most $7e$. To trim $V_L$, choose a label $C$ off the line. Its intersection $V_L\cap V_C\cap W$ has dimension at least $n-9e$. The intersection $V_L\cap V_A\cap V_B$ has dimension at least $n-2e$ and lies in $W$; these two subspaces overlap in dimension at most $2e$, by the four-label bound. Their sum has dimension at least $2n-13e$, so trimming $V_L$ to $W$ loses at most $14e$. Every one of the seven spaces therefore loses at most $14e$, including $A,B$ which lose none. Trimming any intersection loses at most $14e$, because it is a subspace of any participating space and trimming is intersection with the same $W$.
+
+Let $A_i^*$ denote the annihilator of $V_i\cap W$ in $W^*$. By duality of intersections and sums and the preceding estimates,
+\[
+ \left|\dim\sum_{i\in I} A_i^*-nr_F(I)\right|\le18e.
+\]
+The stable Fano obstruction gives $n\le8000\cdot18e$, contradictory for all sufficiently large $n$. This is a numerical obstruction using only seven clusters rather than nine. No coefficient or sign restriction on the competing minimum trades beyond those used in the mixed-difference expansion was imposed.
+
+For isolation, if $x_{n,s}=y+z$ for positive ambient norms $y,z$, cluster the two norms separately using the combined reduction preceding Lemma~\ref{lem:coefficient-rigidity}. Their combined singleton sum is $m$ with at most $m$ nonzero clusters, each side having at least one. Their separate mixed-difference expansions have at most $E(c_1)+E(c_2)<E(m)$ terms for positive cluster counts $c_1+c_2\le m$. Scale matching contradicts this, and Theorem~\ref{r:thm:spectrum} proves isolation.
+
+Finally, for fixed $n$, two good parameter vectors giving the same norm must have their individual terms matched by Lemma~\ref{lem:scale-match}. For each fixed matching permutation, the second vector's exponents are then uniquely specified by the first vector and the fixed $c_j$, and the subset zeta transform in \eqref{eq:tagged-profile} is invertible (unit triangular in reverse inclusion order). Thus a norm can have at most $q!$ good parameter vectors. This is sufficient for $\Omega_m(n^q)$ distinct missing norms. Since $h=O_m(n)$ we may take $n$ proportional to $t$ with $h\le t$ for every sufficiently large $t$. The values lie on $G_t$ and in every fixed left neighborhood of $m$ as required. This proves the theorem.
+\end{proof}
+
+\paragraph{Consequences and scope.} The first missing norm exists, by well-ordering, and is strictly below seven. Section~\ref{sec:sharp-separation} sharpens this bound to the exact threshold four. For every $B\ge7$ the capped ambient and capped trade spectra differ as well: use the seven-component family, whose displayed granularity-scaled entries have absolute value at most seven. The counting-order discrepancy at all $m\ge7$ will imply strict inequalities between their unrestricted leading constants in the next section. The coefficient test is specific to the seven-level reconstruction; it does not identify the optimal separation threshold. Neither the fact that the Fano plane is a seven-point configuration nor the absence of a smaller characteristic obstruction from this construction proves equality in any smaller band.

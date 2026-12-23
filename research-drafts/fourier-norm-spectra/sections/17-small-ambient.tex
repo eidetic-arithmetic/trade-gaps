@@ -1,0 +1,123 @@
+\section{All binary Fourier norms below two}\label{sec:small-ambient}
+The five-dimensional computation in the preceding revision left open whether a Fourier norm below two could escape the dyadic staircase. We give a dimension-free answer. The odd-support reduction also occurs in the work on integral trades \cite{Krotov,Ghorbani,GrayStaircase}. Here the hypothesis is only integrality of the Fourier transform. The lifting step below uses precisely that weaker hypothesis.
+
+\begin{theorem}[The full small-norm spectrum]\label{thm:small-ambient}
+\[
+ \mathcal S_2\cap[0,2]=\mathcal T\cap[0,2]=\mathcal T_{\rm simp}\cap[0,2]
+   =\{0,2\}\cup\{2-2^{-j}:j=0,1,2,\ldots\}.
+\]
+Consequently the least missing unrestricted trade norm $x_*=\min(\mathcal S_2\setminus\mathcal T)$ satisfies $2<x_*<4$. For every model in Theorem~\ref{thm:threshold-plateaus}, the full-order centers in $[m,m+1)$ are exactly $m+1-2^{-j}$ for $j\ge0$.
+\end{theorem}
+
+Write $Wz(a)=\sum_x z(x)(-1)^{a\cdot x}$. For a measure of noninteger norm less than two write $\mu=z/D$, where $D=2^h$ is its least coefficient denominator, $h\ge1$, and $z$ is integer valued. Thus $U=\{x:z(x)\text{ odd}\}$ is nonempty, $D\mid Wz(a)$ at every frequency, and $\|z\|_1<2D$. The case of integer coefficients gives only zero and one below two. Passing to the affine span of a support preserves Walsh divisibility since every character on that span extends, up to a sign. We use the binary low-weight Reed--Muller theorem of Kasami and Tokura \cite{KasamiTokura}, in the affine forms discussed in \cite{Ghorbani}, also including the usual minimum-weight case. On an $r$-cube, the indicator of $U$ is a polynomial over $\F_2$ of degree at most $r-h$. Indeed each coordinate monomial of degree $k<h$ is $2^{-k}$ times an integer combination of characters, so its pairing with $z$ is even. In the multilinear normal form of $\mathbf1_U$, a maximal monomial of degree greater than $r-h$ would pair to one with its complementary monomial. Since $|U|<2D$, the classification gives:
+\begin{enumerate}
+\item $U$ is an affine $h$-flat;
+\item $U$ is the symmetric difference of two affine $h$-flats with nonempty intersection of dimension $h-i$, $i\ge2$;
+\item $U$ lies in an affine $(h+2)$-flat, on which its indicator is a quadratic polynomial of polar rank $2\nu\ge6$ and weight $2D-2^{1-\nu}D$.
+\end{enumerate}
+In the second case $|U|=2D-2^{1-i}D$. To transfer these weights to the absolute mass of a general signed integer table requires a separate argument.
+
+\begin{lemma}[Splitting multiplicities at a fixed denominator]\label{lem:odd-lift}
+In either of the first two cases there is an integer table on one more bit with the same mass, the same Walsh divisibility by $D$, a nonempty odd support, and maximum absolute entry at most $\lceil\|z\|_\infty/2\rceil$.
+\end{lemma}
+\begin{proof}
+In the first case take $b=\mathbf1_U$. In the second take $b=\mathbf1_P-\mathbf1_Q$ for the two affine flats. In either case $|b|=\mathbf1_U$ and every Walsh coefficient of $b$ is divisible by $D$, since the Walsh transform of an $h$-flat indicator takes values in $\{0,\pm D\}$. Use $(z+b)/2$ and $(z-b)/2$ as the new layers. They are integers, with total absolute mass $\sum_x\max(|z(x)|,|b(x)|)=\|z\|_1$. Their sum and difference are $z$ and $b$, so the Walsh transform on the augmented cube has the two required divisible slices. At every formerly odd site the two new entries sum to an odd number. The maximum bound follows pointwise.
+\end{proof}
+
+\begin{lemma}[Rigidity of the quadratic alternative]\label{lem:quadratic-ambient}
+In the third case, if $\|z\|_1<2D$, then $\|z\|_1/D=15/8$.
+\end{lemma}
+\begin{proof}
+Let $P$ be the affine $(h+2)$-flat containing $U$. If a nonzero entry lay outside $P$, some affine hyperplane disjoint from $P$ would contain it. The restriction of $z$ to that hyperplane has Walsh coefficients divisible by $D/2$ by the half-sum formula, and hence has mass at least $D/2$ by inversion. But $|U|\ge 7D/4$, so the total mass would exceed $2D$. Work inside $P$, put $r=h+2$, and set $f=Wz/D$. It takes values in $\{0,\pm1\}$, and inversion gives $z=Wf/4$.
+
+Split the coordinates as $(x,y)\in X\oplus Y$ with $X=\F_2^6$ a subspace on which the polar form of the quadratic is nonsingular. Such a space is given by three hyperbolic pairs for its alternating polar form. For every $y$, the polynomial on $X+y$ has either 28 or 36 ones. Indeed its sign sum has absolute value eight: on squaring the sum and grouping pairs by their difference, each nonzero difference gives the sum of a nonconstant linear sign and contributes zero. For $v\in X^*$ put
+\[
+ g_v(y)=\tfrac1{16}\sum_{x\in X}z(x,y)(-1)^{v\cdot x}
+       =\sum_{\eta\in Y^*}f(v,\eta)(-1)^{\eta\cdot y},\qquad
+ M_y=\tfrac1{16}\sum_x|z(x,y)|.
+\]
+The second identity follows from $z=Wf/4$. In particular $g_v(y)$ is an integer of parity independent of $y$, $|g_v(y)|\le M_y$, and $\EE_y M_y=\|z\|_1/D<2$. Six-dimensional inversion and Parseval give
+\[
+ 4z(x,y)=\sum_v g_v(y)(-1)^{v\cdot x},\qquad
+ \sum_x z(x,y)^2=4\sum_v g_v(y)^2 .
+\]
+Since $\sum_v g_v(y)$ is divisible by four, $\sum_v g_v(y)^2$ is even. Thus the left-hand sum of squares is divisible by eight.
+
+Write $L_y=16M_y$. It is even and at least the number of odd entries. Equality at 28 is impossible, since 28 unit entries have square sum 28. Thus $L_y\ge30$ for every $y$, and at least one slice has $L_y=30$. On this slice there are 28 odd entries. The extra two units of mass either increase a unit magnitude to three, giving square sum 36, or create one magnitude two at an even site, giving square sum 32. Only the latter is divisible by eight. Since $|g_v|<2$ on this slice, exactly eight $g_v$ are $\pm1$, and all others vanish. Call these eight indices $C$. Their parities now hold on \emph{every} slice. Hence $\sum_v g_v(y)^2\equiv0\pmod4$, so $\sum_x z(x,y)^2$ is divisible by sixteen on every slice.
+
+In particular $L_y=32$ is impossible. Such a slice would have 28 odd entries and four excess units of mass. Adding four units at one site, or two at each of two sites, gives only the possible square sums $36,40,44,52$. None is divisible by sixteen. This exclusion of the intervening mass forces rigidity in all remaining dimensions.
+
+For $v\in C$, the function $g_v$ is odd valued. Pointwise,
+\[
+ M_y\ \ge\ \frac{15}{8}+\frac{|g_v(y)|-1}{2}.
+\]
+For magnitude one use $L_y\ge30$; for odd magnitude at least three use $M_y\ge|g_v(y)|$. Averaging gives $\EE|g_v|<5/4$. This is precisely the Fourier algebra norm of the integer function $f(v,\cdot)$ on $Y^*$. The first binary gap (Lemma~\ref{lem:first-binary-gap}) forces norm one, so that function is a signed character on an affine flat and vanishes off it. The flat has odd cardinality since $g_v$ is odd; it is a singleton. For $v\notin C$ one instead has the pointwise bound
+\[
+ M_y\ \ge\ \frac{15}{8}+\frac{|g_v(y)|}{8}.
+\]
+For zero this is the minimum bound. For magnitude two, $M_y\ge2$ and $L_y\ne32$, so $M_y\ge34/16$. For even magnitudes at least four use $M_y\ge|g_v(y)|$. Averaging yields $\EE|g_v|<1$. A nonzero integer function has Fourier norm at least one, so these fibers of $f$ vanish identically.
+
+Thus $f$ has precisely eight signed support points, one above each $v\in C$. The affine span of $C$ has dimension six. Otherwise some nonzero direction in $X$ would translate the good slice $z(\cdot,y)$ to itself up to sign, making its parity invariant under that direction, contrary to nonsingularity. Also $\sum_{v\in C}v=0$: subtract the inversion formula at $x$ and at $0$ on the good slice, and divide by two to see that $\sum_{v:v\cdot x=1}g_v$ is even for every $x$. Since $C$ spans affinely in dimension six, this is its unique nontrivial affine relation.
+
+The eight lifted support points of $f$ therefore have affine dimension six or seven. On evaluating a random character at these points, include an independent common sign, which leaves the absolute sum unchanged. In dimension seven this gives eight independent uniform signs. In dimension six it gives precisely the sign vectors of a fixed product, because the unique affine relation involves all eight points; the signs of $f$ determine that product. By counting minus signs with binomial coefficients, the three possible expectations of the absolute sum are $35/16$ (independent), $15/8$ (positive product), and $5/2$ (negative product). This expectation equals the Fourier norm of $f$, namely $\|z\|_1/D$. The hypothesis leaves only $15/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small-ambient}]
+As long as an entry has magnitude greater than one, apply Lemma~\ref{lem:odd-lift} in the first two parity cases. The maximum decreases strictly, while the mass and denominator persist. Encountering the third case at any stage gives $15/8$ by Lemma~\ref{lem:quadratic-ambient}. Otherwise the process ends with a table of magnitudes zero and one, whose mass equals the weight of its odd support. The low-weight classification then gives the indicated staircase. Conversely the signed coordinate cubes in Proposition~\ref{n:prop:near2} attain every staircase value by simple trades, and disjoint cubes attain two. The inclusions of the three spectra give equality. Well-ordering and the four-label theorem give the bounds on $x_*$. The center formula follows on substitution in the definition of $J_m$. For a finite cap, every listed center has a longest decomposition into $m-1$ units and one staircase value, all realized by simple payloads. Each has a coefficient of magnitude one. The cap-marker lower bound after Theorem~\ref{thm:intrinsic-local-count} therefore also gives the full capped exponent at every listed center; the upper bound away from centers is Theorem~\ref{thm:threshold-plateaus} and its clustering argument.
+\end{proof}
+
+\subsection{Agreement near the next accumulation point}
+The next accumulation point above two is $5/2$, by the derived-set theorem and the first binary gap. Its entire left-hand neighborhood has a short description.
+
+\begin{lemma}[The norm-$3/2$ pieces]\label{lem:three-halves-shape}
+Up to common affine and character symmetries, a binary integral-transform measure of norm $3/2$ is supported on parallel cosets of a subspace $W$ of dimension $k$. On each occupied coset its magnitude is $|b_j|2^{-k-2}$, and its signs restrict to a common character on $W$ up to a coset sign. The three possible lists of absolute weights are
+\[
+ (3,1,1,1),\qquad(2,1,1,1,1),\qquad(1,1,1,1,1,1).
+\]
+\end{lemma}
+\begin{proof}
+Let $f$ be its integer transform. Its values are ternary. Its support cannot be affine: a character sign there has norm one and a sign violating a parallelogram has norm at least two. Choose an affine two-plane containing exactly three support points and normalize their signs to positive by modulation. Use coordinates $(z,y)\in\F_2^2\oplus Y$ with this plane at $y=0$, and put $B_i(y)=\sum_z(-1)^{i\cdot z}f(z,y)$. Partial Fourier transformation gives $\sum_i\|B_i\|_A=4\|f\|_A=6$. At zero their magnitudes are $3,1,1,1$, so each individual norm equals its indicated lower bound. The three nonconstant-frequency functions are therefore signed characters on affine supports. They have the same parity pointwise (all four partial sums do), hence the same support $S\ni0$. Off $S$, inversion makes $B_0$ a multiple of four, which must be zero since $|B_0|\le3$.
+
+On $S$ the three signs can all be made positive by multiplying by a signed character of $y$ and translating $z$ by an affine function of $y$. Indeed a sign exponent $a(y)+i\cdot b(y)$ on the three nonzero $i$ can have any three prescribed affine values: the three rows $(1,i)$ are independent over $\F_2$. Extend these affine functions to $Y$. Now $B_0\equiv1\pmod4$ on $S$, and $B_0=1-4\mathbf1_A$ there for a nonempty $A\subseteq S$ (its magnitude is three at the original fiber). Put $p=|A|/|S|$ and $u=\|\mathbf1_A\|_{A(S)}\ge1$. Extension by zero from $S$ preserves the Fourier norm, hence
+\[
+ 3=\|B_0\|_A=|1-4p|+4(u-p).
+\]
+If $p<1/4$ this requires $u=1/2+2p<1$, impossible. Thus $p\ge1/4$ and $u=1$, so $A$ is an affine flat of codimension $\ell=0,1,2$ in $S$. Inverting in $z$ gives $f(z,y)=\mathbf1_{z=0}\mathbf1_S(y)-\mathbf1_A(y)$. Translate $A$ to a linear flat in $S$. In frequency space the zero extension from $S$ supplies a common Haar factor on $W=S^\perp\le Y^*$. Modulo $W$, the two nonzero terms are the uniform measures on a coordinate two-flat and a complementary $\ell$-flat, subtracted, with common origin. In units of $1/4$ the origin has weight $1-2^{2-\ell}$, the three other points of the two-flat have weight one, and the $2^\ell-1$ other points of the second flat have weight $-2^{2-\ell}$. Undoing the symmetries preserves the asserted description.
+\end{proof}
+
+\begin{theorem}[The local spectrum at five halves]\label{thm:five-halves}
+For some $\delta>0$, the ambient spectrum and the integral trade spectrum agree on $(5/2-\delta,5/2]$. Their values there are exactly the members of
+\[
+ \{5/2\}\ \cup\ \{5/2-a2^{-j}:a\in\{1,3,5\},\ j\in\Z_{\ge0}\}
+\]
+in that interval. All these local values have trade realizations of multiplicity at most two. In particular there are only finitely many ambient norms missing from the integral trade spectrum in $[0,5/2]$.
+\end{theorem}
+\begin{proof}
+For a sufficiently small fixed left neighborhood, local clustering at $5/2$ forces the nonzero cluster norms to sum to $5/2$ (Section~\ref{b:sec:local}). A strictly smaller actual norm requires at least two clusters, and the minimum and first gap force precisely $1$ and $3/2$. The unit cluster is signed uniform on an affine flat $V$. Write $u=2^{-k-2}$ for the unit in Lemma~\ref{lem:three-halves-shape}, and $v=1/|V|$. Each occupied coset meeting $V$ meets it on a translate of the same space $K=W\cap\operatorname{dir}(V)$. The proportion of opposite signs is either one half on every met coset or is zero or one separately on each: the relative character on $K$ is common. The triangle loss from a met coset is twice this proportion times $|K|\min(v,|b_j|u)$. In units of $\min(u,v)$, the minimum is a positive integer no greater than $|b_j|$, since $v/u$ is a power of two. After factoring out a common power of two, the positive loss is thus an integer between one and six times that power of two. Its odd part belongs to $\{1,3,5\}$.
+
+For the converse let $h=j+1\ge5$. Use two minimum $h$-cubes with $h-2$ common free coordinates, two private free parameters on each, and opposite global parity signs. They cancel on their common flat, giving a simple trade of norm $3/2$. Add a third minimum $h$-cube which fixes the common coordinates to zero; use fresh private bits to fill its dimension in the constructions below. The two original cubes fix those fresh bits to zero. In the residual four parameters write $(x,y)$ for the first plane and $(z,w)$ for the second. Their punctured planes have three points each. To cancel just one point, the third cube frees only $x$ among these parameters and takes the opposite parity sign to the first cube. To cancel three, it frees all four and takes the same opposite sign: the first three points cancel and the other three reinforce.
+ 
+For five, encode the parameter $z$ of the second cube by two identical coordinates $z,z'$, both zero on the first cube. The third cube frees $x,y,z,z',w$ independently and again takes the opposite global sign to the first. On the second plane its parity is $w$, whereas the second cube uses $z+w$ with the same global sign as the third. Exactly the two points with $z=1$ cancel, in addition to all three first-plane points. In each case $a$ cancellations remove mass $2a/2^h$, and the norm is $5/2-a2^{-j}$. The first two cubes have a simple sum, so adding the third gives cap two. A disjoint unit cube attains $5/2$ itself.
+
+Finally there is no ambient accumulation point in $(2,5/2)$, since none of its points is a sum of two positive norms. The ambient spectrum has a right-hand gap at two. Remove this gap and the established neighborhood of $5/2$: the remaining compact interval in $(2,5/2)$ meets the ambient spectrum in only finitely many points. Together with Theorem~\ref{thm:small-ambient} this proves the last assertion.
+\end{proof}
+
+\begin{corollary}[First jump of the leading coefficient]\label{cor:five-halves-count}
+For every fixed $5/2\le M<11/4$, the ambient and unrestricted trade grid counts through $M$ are $4t+O_M(1)$, as is the count at actual strength $t$ with any cap $B\ge2$. For $2\le M<5/2$ the corresponding counts are $t+O_M(1)$.
+\end{corollary}
+\begin{proof}
+The staircase through two contributes $t+O(1)$ grid values, all realized at strength $t$. The three distinct positive odd parts at $5/2$ give $3t+O(1)$ further values on $G_t$. Their constructions have strength $j$ for exponent $j$, and parity padding raises them to any $t\ge j$ with the same cap. Outside a fixed neighborhood of $5/2$, the added intervals in $(2,M]$ contain only finitely many values: the next possible sum of two positive norms after $5/2$ is $1+7/4=11/4$, and there are right-hand gaps at both two and $5/2$. This proves both assertions.
+\end{proof}
+
+\begin{proposition}[The amplitude-one spectrum through five halves]\label{prop:cap-one-through-five-halves}
+One has $\mathcal S_{2,1}\cap[0,5/2]=\mathcal T_{\rm simp}\cap[0,5/2]$. In particular, any exceptional value for unrestricted trades through $5/2$ would require a coefficient of magnitude at least $2/2^h$ in every $2^h$-granular ambient realization.
+\end{proposition}
+\begin{proof}
+In the amplitude-one model write $\mu=z/D$ with $D=2^h$, $|z|\in\{0,1\}$. In the open interval $(2,5/2)$, $h\ge1$ and $U=\operatorname{supp}z$ is a binary $[h-1]$-unitrade by the parity-moment argument above. Its normalized weight is exactly $\rho=|U|/D$. The low-weight classification through $5/2$ and the simple-trade constructions in \cite[Sections 4--5]{Ghorbani} give the following consequence: every possible such unitrade weight in $[17/8,5/2)$ is attained as a simple trade volume in normalized units. Indeed the two realized families are $5/2-2^{-j}$ and $5/2-3\cdot2^{-j}$ in the ranges there. The additional family $2+2^{-j}$ overlaps them at $j=2,3$; its other interior values are below $17/8$.
+
+For $2<\rho<17/8$ the same classification gives $\rho=2+2^{-j}$, $j\ge4$, and affine support dimension $h+2$ (the quadratic case of the unitrade classification). Compress $z$ to that affine span. Parseval and Walsh divisibility imply
+\[
+ \sum_a (Wz(a)/D)^2=2^{h+2}|U|/D^2=4\rho.
+\]
+The left side is an integer, while $4(2+2^{-j})$ is not. Thus this interval contributes no amplitude-one norm. The endpoint $5/2$ is a disjoint sum of simple trades of norms $1$ and $3/2$, and Theorem~\ref{thm:small-ambient} handles the lower interval. The reverse inclusion follows from the Walsh divisibility of simple trades.
+\end{proof}

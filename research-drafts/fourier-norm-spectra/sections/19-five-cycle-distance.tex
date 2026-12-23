@@ -1,0 +1,111 @@
+\section{Distance from the five-cycle to neutral profiles}\label{sec:distance-five}
+Let $u_I=(\min(|I|,4)-1)/3$ for $|I|\ge2$, and let $\delta$ be its sup-norm distance from the five-label neutral body $A_0$. A label is \emph{active} at a coordinate if it pins that coordinate or puts it in a free group of size at least two. Let $A_0^{[4]}$ be the closed body obtained using neutral presentations with at most four active labels at each coordinate. This condition concerns the existence of a presentation. Symmetrization by direct sums over label permutations preserves either class. Convexity of the sup norm shows that each distance can be calculated on its permutation-invariant section.
+
+\begin{theorem}\label{thm:distance-five}
+\[
+ \frac1{135}\le \delta\le\frac1{107},\qquad
+ \operatorname{dist}_\infty(u,A_0^{[4]})=\frac1{107}.
+\]
+Indeed the symmetric profile with pair, triple, fourfold and fivefold coordinates
+\[
+ (110/321,\ 72/107,\ 106/107,\ 1)
+\]
+belongs to the closure even when each coordinate is active in at most two labels. The four-active-label inequality is $66d_2+41(1-d_4)\ge23$, where $d_j$ are averages of normalized codimensions. It is attained at the displayed profile. The unrestricted equality $\delta=1/107$ is open.
+\end{theorem}
+
+\subsection{A relation among pair intersections}
+In the proof use unnormalized dimensions, and write $d_j$ for the average codimension on $j$-sets, $k_j=h-d_j$. If necessary project onto original coordinates forming a basis of the dual of the sum of the five supports. This embeds that sum in $w$ coordinates with $w=\dim\sum U_i$. Every free group retains a representative, all parities persist, and deletion of columns cannot raise the active degree of any retained coordinate. In this representation put $A_i=U_i^\perp$, $a=w-h$, and $b=a-d_2$. Thus $b$ is the average pair-intersection dimension of the $A_i$. On a four-set $J$ the summation map $\bigoplus_{i\in J}A_i\to\F_2^w$ has mean nullity $r_4=3a-h+k_4$.
+
+Map $\bigoplus_{ij\subseteq J}(A_i\cap A_j)$ into this nullspace by putting an edge vector at its two endpoints. Let $Z_J$ be the kernel of this edge map and $Z$ its mean dimension over the five possible $J$. Rank--nullity gives
+\[
+                          6b-r_4\le Z.                       \tag{1}
+\]
+An element of $Z_J$ assigns a binary vector $z_{ij}$ to each edge of $K_J$, with each incident sum zero. Each $z_{ij}$ is supported on coordinates active in both endpoint labels. Its values sum to zero on each free block of either endpoint.
+
+\begin{lemma}\label{lem:five-cycle-charge}
+For arbitrary neutral presentations take $\beta=3/4$. If the active degree is at most four everywhere one can take $\beta=11/12$. In either case
+\[
+                      w+\beta Z\le \frac{15}4a+\frac52 k_4.       \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Order the coordinates by nondecreasing active degree, breaking ties arbitrarily. Filter $Z_J$ by requiring that all its coordinates before the current one vanish. The drop in dimension at a coordinate $v$ is the dimension of an ordinary binary cycle subspace $Y$ on the active labels of $J$ at $v$. Its sum over $v$ is $\dim Z_J$. At the last coordinate of a free block of colour $i$ the $i$-star of this cycle must vanish, since the vector sums on that block vanish separately for each edge $ij$. At a pin there is no last-coordinate restriction.
+
+Here are the local dimension bounds used to allocate this drop among colours. With $s=|J\cap S|$ and $S$ the active set at $v$, the drop is zero for $s<3$. For $s=3$ it is at most one third of the sum of the dimensions of the star projections of $Y$. For $s=4$ it is at most three eighths of their sum. To check the latter, the full three-dimensional binary cycle space of $K_4$ has four star projections of rank two. A one-dimensional subspace uses at least three vertices. For a two-dimensional subspace a star can lose rank only if the opposite triangle belongs to it; at most two of the four triangle vectors lie in a two-space, since any three are independent. Thus its star ranks sum to at least six.
+
+For an unrestricted active star the mean charge to that colour is at most $f(d)/d$, where $d=|S|$ and
+\[
+ f(1)=f(2)=0,\quad f(3)=2/5,\quad f(4)=7/5,\quad f(5)=3 .
+\]
+Indeed on a complete active graph the star has rank $s-2$ for $s\ge3$, the preceding fractions sum over the stars to the dimension of its full cycle space, and the five choices of $J$ are averaged. There is a useful improvement on a free two-vertex block of colour $i$. Its endpoints have active sets $S,S'$ with $S\cup S'=[5]$: otherwise the indicator of the block violates pair neutrality with a colour absent at both endpoints. The two $i$-star evaluations agree coordinatewise, so both are supported only on edges to other labels in $S\cap S'$. With $t=|S\cap S'|$, the star rank is at most $(|J\cap S\cap S'|-2)_+$ when $i\in J$. In particular an overlap of at most two makes its charge zero.
+
+Now charge each active incidence at degree $d$ the base amount $\min(1/d,1/2)$ plus $\beta$ times its mean star charge just bounded. There is no star charge on a last coordinate. A colour with $a$ independent constraints has a budget $3a/4$: allow $3/4$ per pin and $3(s-1)/4$ per free block of size $s\ge2$. We verify these budgets explicitly. For degrees $1,\ldots,5$ the base amounts are $(1/2,1/2,1/3,1/4,1/5)$, and the ordinary non-last star bounds are $(0,0,2/15,7/20,3/5)$. In both cases of the lemma each incidence costs at most $3/4$, which handles pins. For blocks of size at least three retain one last coordinate (of maximum degree) and two others. With last degree $d$, the three together cost at most
+\[
+ \min(1/d,1/2)+2\max_{1\le j\le d}\{\min(1/j,1/2)+\beta f(j)/j\}\ \le\ 3/2 .
+\]
+This follows by substitution from the two lists, using $d\le4$ for the larger $\beta$. The other $s-3$ coordinates use at most $3/4$ each.
+
+On a two-block with endpoint degrees summing to six or seven the active overlap has size at most two. The base charges alone suffice in these cases. The remaining types are $(3,5)$, $(4,4)$, $(4,5)$ and $(5,5)$. For $(3,5)$ the earlier endpoint costs at most $1/3+\beta(2/15)$, with $1/5$ at the other endpoint. For $(4,4)$ the overlap has size three; all three must be in $J$ to contribute, so its non-last charge is at most $(3/8)(2/5)=3/20$. The total is at most $1/2+3\beta/20$. The last two pairs only arise for $\beta=3/4$: the totals are at most $1/4+1/5+7\beta/20$ and $2/5+3\beta/5$. All these bounds are at most $3/4$ except the last, which is $17/20$, an excess of $1/10$.
+
+It remains to cover the $1/10$ excess on each two-block with two degree-five endpoints, called a marked pair in this paragraph only. Assign $1/20$ of this excess to each endpoint. Break the order ties between degree-five coordinates by a uniformly random permutation. At a degree-five vertex $v$ let $l$ be the number of colours on which it is not a last coordinate, counting pins among these colours. The cycle really lives on this set of $l$ labels, giving average drop at most $f(l)$, with $f(0)=0$. The star allocation at this vertex used $3l/5$: for a two-block with a lower-degree neighbour the vertex is last, and for a two-block with another degree-five vertex the active overlap is all five labels. Thus the spare budget at $v$, beyond the blockwise accounting just made, is at least
+\[
+ g(l)=\tfrac34(3l/5-f(l));\qquad
+ (g(0),\ldots,g(5))=(0,9/20,9/10,21/20,3/4,0).
+\]
+Let $p$ be the number of marked-pair incidences at $v$. We need average spare budget $p/20$.
+
+If a single mate $w$ occurs on at least four colours, $\{v,w\}$ is a free component of the intersection on those four. Such pairs are disjoint. The additional $5k_4/2$ budget beyond the isolated coordinates supplies at least $1/2$ per such pair, enough for all excess assigned to both endpoints. Hence suppose no mate occurs four times. For $1\le p\le3$ fix one mate $w$. Because we projected onto independent coordinate functionals on $\sum U_i$, some label distinguishes $v$ and $w$. If $v$ is pinned there, its non-last status differs from that of the marked pair with probability $1/2$. Otherwise its free block omits $w$. Among the $s\ge1$ highest-degree coordinates of this block is $v$, while $w$ is absent. The probability that $v$ is last on exactly one of the two blocks is $1/2+1/s-2/(s+1)\ge1/3$. This also covers the case where $w$ is pinned and $v$ is free. Consequently $1\le l\le4$ with probability at least $1/3$, yielding at least $3/20$ in expectation.
+
+If $p=4$ and at least three mates are distinct, $v$ lies between two mates in the random order with probability at least $1/2$; the resulting expected saving is at least $9/40>4/20$. With two distinct mates the multiplicities are $2+2$ or $3+1$. In the first case the middle position, of probability $1/3$, forces $l=2$ or $3$. In the second, each middle ordering has probability $1/6$, with $l\in\{1,2\}$ in one and $l\in\{3,4\}$ in the other, giving at least $(9/20+3/4)/6=1/5$. If $p=5$ and at least three mates are distinct, the two reversed orders have $l$ and $5-l$. Given a middle position their mean saving is at least $3/5$, hence the expectation is at least $3/10$. With only two mates the multiplicities are $3+2$, yielding $(g(2)+g(3))/6>1/4$. This exhausts the marked pairs. Averaging the dimension bound over tie orders is valid since $\dim Z_J$ is independent of that order.
+
+Finally a coordinate of degree at least two receives one full unit of base charge. If $n_0,n_1$ count degrees zero and one, the missing base charge is $n_0+n_1/2$. Such an isolated coordinate is free in all five fourfold intersections, or in the one omitting its active label, respectively. Therefore $5 k_4\ge5n_0+n_1$ and the missing charge is at most $5 k_4/2$. Summing the monochrome budgets proves (2).
+\end{proof}
+
+Combining (1) and (2) yields
+\[
+ (1+\beta)h\le (11/4-3\beta)a+6\beta d_2+(5/2+\beta)k_4.   \tag{3}
+\]
+For $\beta=11/12$ the unknown $a$ cancels, giving $66d_2+41k_4\ge23h$. For $\beta=3/4$ use
+\[
+ a\le7d_2-3d_3\le(11/2)d_2-(3/2)d_4 .
+\]
+Indeed, start with two label spaces. Each other space adds at most its dimension minus the dimension of the sum of its intersections with the first two. Average over the initial pair; the resulting span bound is $w\le5h-7k_2+3k_3$. Intersecting submodularity averaged on two triples sharing a pair gives $2d_3\ge d_2+d_4$. Substitution in (3) gives the universal inequality $87d_2+48k_4\ge30h$. At normalized distance $\varepsilon$ from $u$ we have $d_2/h\le1/3+\varepsilon$, $k_4/h\le\varepsilon$. The two inequalities now give $1/107$ and $1/135$, respectively. They persist under direct sums and limits.
+
+There is also a quantitative form of the remaining obstruction. If $n_5$ coordinates of the compressed presentation are active in all five labels, the larger coefficient $\beta=11/12$ still gives
+\[
+                     66d_2+41k_4\ge23h-6n_5.                   \tag{4}
+\]
+For completeness, use the original charge bounds before the random-order improvement. A block with two degree-five endpoints can overrun its budget by $1/5$, and one with degrees four and five by $1/48$. For blocks of size at least three with a degree-five last coordinate, every earlier degree-five vertex uses at most $3/4$; every earlier vertex of degree at most four uses at most $137/240$. If the block consists entirely of degree-five vertices its excess is at most $1/5$. If precisely one vertex has lower degree its excess is at most $1/5-(3/4-137/240)=1/48$; with at least two such vertices there is no excess. In every case with an excess, allocate it equally over the degree-five vertices of the block. This costs at most $1/10$ per degree-five incidence and at most $n_5/2$ in total. Pins stay within budget. Thus (2) holds with $n_5/2$ added to its right side. Equations (1)--(3) at the larger coefficient then give (4). In particular an improvement of $\eta>0$ on the upper endpoint requires $n_5/h\ge107\eta/6$ in every such finite witness. The sharp restricted lower bound extends to limits with $n_5=o(h)$.
+
+\subsection{Neutral constructions realizing the upper bound}
+We describe two finite graphs whose cyclic covers give the boundary point. Their vertices carry five label colours; edges join different colours. Some edges are marked to be duplicated, and there may be stubs incident to just one vertex. Each vertex is incident to exactly three coordinates, counting a marked edge twice and a stub once. For its colour, join these three coordinate bits in one free group. Every remaining bit is a free singleton on that colour. Thus every full parity is the sum of all coordinate bits and each coordinate is active in at most two colours.
+
+Before duplicating marked edges, orient the ordinary edges in any fixed order and give them distinct positive powers of two as voltages. Use cyclic covers with prime sheet count $N$ exceeding the sum of all voltages. Duplicate each marked edge \emph{after} lifting it, so its two copies meet precisely the same endpoints. Stubs lift singly at each sheet. A tree of base vertices and edges lifts to $N$ components. A component containing a cycle gives one because a simple cycle has nonzero voltage generating the sheet group, also for parallel edges. For a selected set of colours the exact dimension is the number of coordinate edges or stubs with no selected endpoint, plus the number of components on the selected vertices of the lifted graph. Indeed each selected vertex identifies all its incident bits and every shared edge joins the identifications of its two ends. Duplicating an edge does not change this component count. Symmetrize over label permutations by direct sum before normalizing.
+
+The first graph has twelve vertices $0,\ldots,11$, in the five consecutive colour classes of sizes $3,3,2,2,2$. Its two marked edges are $(4,1),(3,0)$. Its remaining edges are
+\[
+\begin{array}{rrrrrrr}
+(6,2)&(5,9)&(10,0)&(8,10)&(2,9)&(1,7)&(2,10)\\
+(6,11)&(4,8)&(6,3)&(11,5)&(9,11)&(8,7)&(7,5).
+\end{array}
+\]
+Every four-colour induced subgraph has one cycle in each of its components. This is checked directly from the displayed edges by counting vertices and edges in each connected component; the accompanying short checker performs the five counts. Every two- or three-colour subgraph is therefore a pseudoforest, with its number of tree components equal to its vertices minus its edges. There are 18 physical coordinates per sheet and twelve triple groups, giving average height $66/5$ per sheet. The unnormalized mean intersection dimension per sheet tends to
+\[
+ 18-24j/5+2\binom j2/10\quad (j=1,2,3,4).
+\]
+For this calculation start with 18 coordinates, subtract two constraints per selected vertex, and add one for each selected marked pair; equivalently use the component formula above. The full intersection has limiting dimension zero per sheet. The resulting normalized codimensions are $(23/66,15/22,1,1)$.
+
+For the second graph start with $K_4$ on four distinct colours and subdivide two opposite edges once each. Give both new vertices the fifth colour and put one stub at each. Deleting the fifth colour leaves a four-cycle; deleting an original colour leaves one connected unicyclic graph. There are ten coordinates, six vertices and no duplicated edges. The limiting unnormalized intersection dimensions are $10-12j/5$ for $1\le j\le4$, averaged over $j$-sets, and zero for $j=5$. For $j=4$ this is $2/5$, the contribution from the omitted stubs. The resulting normalized codimensions are $(6/19,12/19,18/19,1)$. The convex combination of the first and second profiles with respective weights $88/107$ and $19/107$ is the profile in Theorem~\ref{thm:distance-five}. Its pair displacement and fourfold displacement both have magnitude $1/107$; its triple displacement is $2/321$. This proves the upper bound and restricted optimality.
+
+\begin{corollary}[One finite inequality decides the remaining equality]\label{cor:cycle-finite-test}
+For any finite neutral presentation let $K_j=\sum_{|I|=j}\dim U_I$. Then $\delta=1/107$ holds if and only if every finite neutral presentation on five labels satisfies
+\[
+                       33K_2\le43K_1+41K_4 .                 \tag{5}
+\]
+Unequal singleton heights may be allowed in (5). Any one finite counterexample strictly improves the distance.
+\end{corollary}
+\begin{proof}
+After permutation averaging, $h=K_1/5$, $d_2=h-K_2/10$ and $k_4=K_4/5$ in common units. Thus (5) is precisely $66d_2+41k_4\ge23h$. Symmetrizing an unequal-height arrangement by direct sums gives equal heights and preserves the inequality or its violation. If (5) always holds, closure and Theorem~\ref{thm:distance-five} give equality.
+
+Conversely let a violating normalized symmetric profile be $q$. In the two coordinates $x=d_2$, $y=1-d_4$, both cover profiles lie on $66x+41y=23$, on opposite sides of $x-1/3=y$. Their mixture in the theorem lies strictly inside their segment. Give $q$ a small positive weight and adjust the other two weights so that $x-1/3=y$ continues to hold. The adjustment exists and tends to zero with the new weight, by the opposite strict signs at the endpoints. Now $66(x-1/3)+41y<1$ and hence both active errors are less than $1/107$. The triple and fivefold errors had strict slack, respectively $2/321$ and zero, and retain it by continuity. This gives a point of the full neutral body closer to $u$. The body is the closure of normalized direct-sum profiles, so a strict violation in the body would already occur on a finite presentation.
+\end{proof}

@@ -1,0 +1,4 @@
+Marker gadgets: all 9 ordered type pairs; 286 pairs and 715 triples of labels checked.
+All Walsh equations checked on 14 two-cube examples and the three-cube example: 18 coordinates, volume 1480, normalized 185/64.
+300 random exact binary coset decompositions; 676 cluster quotients, overlap and cancellation bounds checked.
+All checks passed. These finite checks do not prove the dimension-free spectrum theorem or certify historical priority.

@@ -1,0 +1,53 @@
+Exact rational Taylor jets and covering coefficients:
+3 phases 2 increments {1: 1, 2: 1} rational metric numerator 5/12
+4 phases 2 increments {1: 1, 3: 1} rational metric numerator 3/8
+5 phases 2 increments {1: 1, 4: 1} rational metric numerator 7/20
+6 phases 3 increments {1: 1, 2: 2} rational metric numerator 101/864
+8 phases 4 increments {1: 1, 3: 3} rational metric numerator 5/8
+9 phases 4 increments {1: 1, 2: 2, 8: 1} rational metric numerator 23/36
+10 phases 3 increments {1: 1, 4: 2} rational metric numerator 71/800
+12 phases 7 increments {1: 1, 2: 2, 3: 2, 5: 2} rational metric numerator 335/1728
+15 phases 6 increments {1: 1, 2: 2, 4: 2, 14: 1} rational metric numerator 1147/7200
+16 phases 6 increments {1: 1, 3: 3, 7: 2} rational metric numerator 3/4
+18 phases 6 increments {1: 1, 2: 2, 5: 1, 8: 2} rational metric numerator 589/3888
+27 phases 6 increments {1: 1, 2: 2, 8: 2, 26: 1} rational metric numerator 77/108
+30 phases 9 increments {1: 1, 2: 2, 4: 2, 5: 1, 9: 1, 14: 2} rational metric numerator 74617/3888000
+N=3,...,40: all jet and phase-count checks passed.
+
+Prime-power enumeration of two-term loss families at h=8:
+4 74
+8 123
+16 159
+32 184
+3 75
+9 131
+27 173
+5 83
+25 139
+7 83
+
+Exact ternary census: 3^9 transforms on F_3^2; norms <=2: 23
+Certified non-two-term values: 15
+  ((1, Fraction(1, 3)), (3, Fraction(2, 3)))  witness  (-1, -1, 0, -1, 0, 0, 0, 0, 0)
+  ((3, Fraction(8, 9)),)  witness  (-1, -1, 0, 0, 0, 0, 0, 1, 1)
+  ((1, Fraction(1, 1)), (7, Fraction(2, 9)))  witness  (-1, -1, 0, 0, 0, 0, 0, 0, 1)
+  ((1, Fraction(5, 3)),)  witness  (-1, -1, -1, -1, -1, -1, 1, 1, 1)
+  ((1, Fraction(7, 9)), (19, Fraction(2, 9)))  witness  (-1, -1, -1, 0, 0, 0, 0, 1, 1)
+  ((3, Fraction(4, 9)), (21, Fraction(2, 9)))  witness  (-1, -1, -1, 0, 0, 1, 0, 1, 1)
+  ((1, Fraction(11, 9)), (7, Fraction(2, 9)))  witness  (-1, -1, -1, -1, -1, 0, 0, 0, 0)
+  ((1, Fraction(2, 3)), (3, Fraction(2, 3)))  witness  (-1, -1, -1, -1, -1, 0, -1, 0, 0)
+  ((1, Fraction(2, 3)), (7, Fraction(4, 9)))  witness  (-1, -1, 0, -1, 0, 0, 0, 0, 1)
+  ((1, Fraction(1, 3)), (3, Fraction(8, 9)))  witness  (-1, -1, -1, -1, 0, 0, 0, 0, 1)
+  ((1, Fraction(17, 9)),)  witness  (-1, -1, -1, -1, -1, -1, -1, 0, 0)
+  ((1, Fraction(4, 3)), (7, Fraction(2, 9)))  witness  (-1, -1, 0, -1, 0, 0, 0, 1, 0)
+  ((3, Fraction(10, 9)),)  witness  (-1, -1, 0, -1, 0, 1, 0, 1, 1)
+  ((1, Fraction(5, 9)), (7, Fraction(2, 9)), (13, Fraction(2, 9)))  witness  (-1, -1, 0, -1, 0, 0, 0, 1, 1)
+  ((1, Fraction(7, 9)), (7, Fraction(4, 9)))  witness  (-1, -1, -1, -1, 0, 0, 1, 1, 1)
+
+Core compression finite checks:
+4 ->4; norm 3
+5 ->4; norm 3
+6 ->4; norm 3
+7 ->4; norm 3
+8 ->4; norm 3
+All checks passed.

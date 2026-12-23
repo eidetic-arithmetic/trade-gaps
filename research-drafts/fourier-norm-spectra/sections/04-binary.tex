@@ -1,0 +1,239 @@
+\section{Sharp counting laws in exponent two}
+For fixed $M\ge1$, let $V_{\rm int}(M,t)$ count distinct positive integers $a\le M2^t$ occurring as the volume of an integral $[t]$-trade, and let $V_{\rm simp}(M,t)$ count the simple ones. Define
+\[
+ E(m)=2^m-m-1,\qquad P(m)=\binom m2\quad(m\ge1).
+\]
+\begin{theorem}[Exact trade-counting exponents]\label{b:thm:main}
+For every fixed $M\ge1$, put $m=\lfloor M\rfloor$. As $t\to\infty$,
+\begin{align}
+ V_{\rm int}(M,t)&=\Theta_M\big((1+t)^{E(m)}\big),\label{b:eq:countint}\\
+ V_{\rm simp}(M,t)&=\Theta_M\big((1+t)^{P(m)}\big).\label{b:eq:countsimple}
+\end{align}
+For each fixed integer $m\ge2$, the same exponents hold for the counts in the open interval $((m-1)2^t,m2^t)$. All bounds are uniform over the ground set. They hold also if one requires a common block size, with that size free to vary.
+\end{theorem}
+For example, the exponent pairs for $m=2,3,4,5$ are $(1,1),(4,3),(11,6),(26,10)$. The difference does not arise from the minimum volume, which is identical in both cases, but from the order of interactions that can change the mass of a sum. For $m=1$ both counts are bounded above and below by positive constants. The open-band clause is not asserted for $m=1$.
+
+For this section write $\Spec=\mathcal S_2$, $r(x)=r_2(x)$, $G_h=2^{-h}\Z$ and $N_\epsilon(X)$ for the least number of real intervals of length $\epsilon$ that cover a bounded set $X$. Theorem~\ref{r:thm:spectrum} identifies $r(x)-1$ with the derived rank, and Theorem~\ref{r:thm:ranklimit} gives the corresponding geometric growth law. The next theorem identifies the exact arithmetic and metric counting exponents.
+\begin{theorem}[Exact spectrum-counting and covering exponents]\label{b:thm:ambient}
+For $M\ge1$ fixed and $m=\lfloor M\rfloor$,
+\begin{align}
+ \#(\Spec\cap[0,M]\cap G_h)&=\Theta_M((1+h)^{E(m)}),\\
+ N_\epsilon(\Spec\cap[0,M])&=\Theta_M((1+\log(1/\epsilon))^{E(m)}).
+\end{align}
+For each $x\in\Spec^+$ there exists $\eta_x>0$ such that, for every fixed $0<\eta\le\eta_x$,
+\begin{align}
+ \#(\Spec\cap[x-\eta,x]\cap G_h)&=\Theta_{x,\eta}((1+h)^{E(r(x))}),\label{b:eq:localgrid}\\
+ N_\epsilon(\Spec\cap[x-\eta,x])&=\Theta_{x,\eta}((1+\log(1/\epsilon))^{E(r(x))}).\label{b:eq:localcover}
+\end{align}
+The constants in the second estimates are for $\epsilon\downarrow0$. When $r(x)=1$, the local interval can be chosen to contain just $x$.
+\end{theorem}
+In particular the exponent of logarithmic covering growth near a value of derived rank $j$ is $2^{j+1}-j-2$. At the first accumulation point $2$ it is one; at the next integer $3$ it is four, not two. In contrast, for simple trades the global exponent at the same integer is only three.
+
+Use $\T_{\rm int}=\T$ for the integral normalized spectrum and $\T_{\rm simp}$ for the simple one, as defined in Section~\ref{r:sec:trades}; bars denote closure in $\R$.
+\begin{theorem}[Separation persists after taking limits]\label{b:thm:closure}
+For either trade class $X=\T_{\rm int}$ or $\T_{\rm simp}$, the grid counts and covering numbers of $\overline X\cap[0,M]$ have the orders in Theorem~\ref{b:thm:ambient}, with exponent $E(m)$ or $P(m)$ respectively. For every integer $m\ge3$, infinitely many members of $\T_{\rm int}\cap(m-1,m)$ do not belong to $\overline{\T_{\rm simp}}$. In fact, among the admissible integral volumes in this band at strength $t$, the fraction whose normalized value belongs to $\overline{\T_{\rm simp}}$ is $O_m((1+t)^{P(m)-E(m)})$.
+\end{theorem}
+The last conclusion concerns equality of normalized values across \emph{all} strengths, not merely nonexistence of a simple trade of the same volume and strength. Closedness of $\T_{\rm int}$ is established separately in Theorem~\ref{thm:trade-closed}; strict containment in $\Spec$ is proved in Theorem~\ref{thm:strict-spectrum}.
+
+\section{Binary cluster atoms}
+Fix $L$, and put $B_0=\binom L2$. Choose real thresholds $R_0,\ldots,R_{B_0+1}$ with $R_{j+1}>2R_j$ and $R_0>0$. Among the $B_0+1$ disjoint intervals $(R_j,R_{j+1}]$ there is one containing no pair distance of the decomposition. Then the relation $d(U_i,U_k)\le R_j$ is transitive, by the triangle inequality and the empty interval. It yields clusters with all within-cluster distances at most $R_j$ and all cross-cluster distances greater than $R_{j+1}$. These thresholds may grow as rapidly as desired, subject only to being fixed before the decomposition is considered.
+
+\begin{lemma}[Finite atom description]\label{b:lem:atoms}
+For a cluster of $s\le L$ terms with within-cluster distances at most $R$, there is a subspace $K_C$ such that $\mu_C$ is constant on its cosets. It is nonzero on at most $2^{sB}$ such cosets, where $B=(s-1)\lceil R\rceil+s$. Writing $k_C=\dim K_C$, each value on a nonzero coset has the form $2^{-k_C}a$, where $a$ belongs to a finite set of dyadic rationals depending only on $L,R$. The possible cluster norms also form a finite set, independently of $H$.
+\end{lemma}
+\begin{proof}
+Let $K_C$ be the intersection of the supporting $U_i$ and the kernels of their characters. For any supporting subspace $U_i$, the quotient by $\bigcap_{j\in C}U_j$ injects into the product of the quotients by $U_i\cap U_j$. Thus $\dim U_i-k_C\le(s-1)\lceil R\rceil+s=B$. Each term is constant on the cosets of $K_C$ and has value $2^{-k_C}$ times either zero or $\pm2^{-b}$ for $0\le b\le B$. Summing at most $s$ terms gives the asserted finite coefficient set. The sum of all supporting subspaces modulo $K_C$ has dimension at most $sB$, so the number of its cosets is bounded. The norm is the sum of the absolute scaled coefficients $|a|$ over the nonzero cosets. This too ranges over a finite set.
+\end{proof}
+
+In the sequel zero clusters may always be dropped. For a fixed upper bound $M$ and $m=\lfloor M\rfloor$, take $R_0$ large enough that $2B_0 2^{-R_0}<m+1-M$. Equation~\eqref{r:eq:cancel} then gives $\sum_C\norm{\mu_C}<m+1$. Each nonzero cluster has norm at least one because it has integral transform. Consequently at most $m$ nonzero clusters occur. The finite descriptions of Lemma~\ref{b:lem:atoms} can be bounded uniformly by using the largest of the finitely many thresholds.
+
+\section{One dyadic parameter per interaction}\label{b:sec:mixed}
+For a nonempty subset $I$ of labels and real or complex arguments $a_i$, define
+\[
+ D_I(a)=\sum_{J\subseteq I}(-1)^{|I|-|J|}\left|\sum_{i\in J}a_i\right|.
+\]
+The value for a singleton is $|a_i|$. For $|I|\ge2$, the mixed difference vanishes if any argument is zero. For every $i\in I$ it satisfies
+\begin{equation}\label{b:eq:lipschitz}
+ |D_I(a)|\le 2^{|I|-1}|a_i|.
+\end{equation}
+To see this, pair the subsets containing $i$ with those not containing it and use $||u+a_i|-|u||\le |a_i|$. M\"obius inversion on the subset lattice gives the identity
+\begin{equation}\label{b:eq:mobius}
+ \left|\sum_{i=1}^c a_i\right|=\sum_{\varnothing\ne I\subseteq[c]}D_I(a).
+\end{equation}
+The usefulness of the mixed differences is that the smallest amplitude controls the entire interaction, not just one contribution to it.
+
+\begin{lemma}[Exact finite-coefficient expansion]\label{b:lem:expansion}
+Suppose an integral-transform measure is written as a sum of $c$ nonzero clusters, all with atom descriptions of Lemma~\ref{b:lem:atoms} for fixed $L,R$. There are finite sets $A,F$ of real dyadic rationals, depending only on these bounds, such that its norm has the form
+\begin{equation}\label{b:eq:expansion}
+ f+\sum_{\substack{I\subseteq[c]\\|I|\ge2}}b_I2^{-e_I},\qquad f\in F,\ b_I\in A,\ e_I\in\Z_{\ge0}.
+\end{equation}
+The sets can be chosen uniformly for $c\le L$. In particular, there are at most $E(c)$ variable exponents.
+\end{lemma}
+\begin{proof}
+The singleton terms of \eqref{b:eq:mobius}, summed over $H$, give the sum of cluster norms, which ranges over a fixed finite set. For a nonsingleton $I$, apply the mixed difference only where all cluster values are nonzero. Partition that domain by choices of nonzero cosets, one for each cluster in $I$. Each nonempty intersection is a coset of $\bigcap_{i\in I}K_i$, of size $2^{k_I}$ with $k_I=\dim\bigcap_{i\in I}K_i$. This dimension is independent of the coset choices. On an intersection the cluster values are $a_i2^{-k_i}$ with $a_i$ in a fixed finite dyadic set, say with common denominator dividing $2^B$ and absolute value at most $A_0$. Put $k_*=\max_{i\in I}k_i$. Homogeneity yields
+\[
+ 2^{k_*}D_I(a_i2^{-k_i})=D_I(a_i2^{k_*-k_i}).
+\]
+The right side is a multiple of $2^{-B}$, since all $k_*-k_i$ are nonnegative integers. Its absolute value is at most $2^{|I|-1}A_0$ by \eqref{b:eq:lipschitz}, using a label attaining $k_*$. It therefore ranges over a finite set even if some scale ratios are arbitrarily large. Summing over the bounded number of nonempty atom intersections gives $b_I$ in another finite set. Multiplying by $2^{k_I-k_*}$ supplies the exponent $e_I=k_*-k_I\ge0$. All possible coefficients, including zero, can be pooled in one finite set. This proves the expansion.
+\end{proof}
+
+\begin{lemma}[Counting a fixed number of dyadic parameters]\label{b:lem:count}
+If a set of real numbers consists of values of the form $f+\sum_{i=1}^q b_i2^{-e_i}$, where $f,b_i$ range over fixed finite sets, $e_i$ are nonnegative integers and zero coefficients are allowed, then its dyadic-grid count on $G_h$ is $O((1+h)^q)$ and its covering number is $O((1+\log(1/\epsilon))^q)$. The same statements hold for its closure.
+\end{lemma}
+\begin{proof}
+Choose a bound $A$ on the coefficient magnitudes. If $q=0$ the conclusion is immediate. Otherwise replace terms of exponent greater than $H=h+\lceil\log_2(4q\max(1,A))\rceil$ by zero. The total error is less than $2^{-h}/4$. There are $O((1+H)^q)$ truncated expressions, each within the stated error of at most one grid point. For covering numbers take $H=\lceil\log_2(4q\max(1,A)/\epsilon)\rceil$ instead. To see the closure assertion, pass along a convergent sequence to a subsequence on which all finite choices are fixed and each exponent is either fixed or tends to infinity. Terms of the latter type tend to zero, so the limit has the same form with allowed zero coefficients.
+\end{proof}
+The case of negative exponents bounded below by a fixed constant is equivalent, by absorbing that constant into the coefficient set. Applied to \eqref{b:eq:expansion} and the $m$-cluster bound, the lemma proves the upper bounds of Theorem~\ref{b:thm:ambient} at $[0,M]$.
+
+\section{Simplicity eliminates higher interactions}\label{b:sec:simple}
+The normalized measure of a trade is $\mu=2^{-(t+1)}z$. Its transform is integral, since
+\[
+ \mathscr Fz(a)=\sum_{I\subseteq\supp a}(-2)^{|I|}\sum_u z(u)\prod_{i\in I}u_i
+\]
+is divisible by $2^{t+1}$ using \eqref{r:eq:trade}. Its norm is the normalized volume. For the simple case there is the stronger coefficient restriction $\mu(u)\in\{0,\pm2^{-h}\}$, where $h=t+1$. We show that a bounded-norm simple measure admits a suitable cluster decomposition with that same coefficient restriction on every cluster. This is not automatic from Theorem~\ref{r:thm:input}.
+
+\begin{lemma}[Two-sided size pruning]\label{b:lem:prune}
+Fix $L$ and let $\mu$ have a decomposition into at most $L$ coset terms. If $\mu(u)\in\{0,\pm2^{-h}\}$ for an integer $h\ge0$, one may delete some terms, leaving a decomposition in which every supporting subspace has dimension in $[h-C,h+C]$, with $C$ depending only on $L$.
+\end{lemma}
+\begin{proof}
+Choose a positive integer $b$ with $2^b>L^2+L+1$. Among the $L+1$ intervals $(h+jb,h+(j+1)b]$ for $0\le j\le L$, one contains no supporting dimension. Split into small terms of dimensions at most $h+jb$ and large terms of dimensions greater than $h+(j+1)b$. Outside the union of the small supporting spaces the large sum is equal to $\mu$ and has absolute value strictly less than $2^{-h}$, so it vanishes. That union has size at most $L2^{h+jb}$; the maximum absolute value of the large sum is at most $L2^{-h-(j+1)b}$. Its norm is therefore at most $L^2 2^{-b}<1$. Since it has integral transform it is identically zero. Retain just the small terms, with dimensions at most $h+Lb$.
+
+Now consider the $L+1$ intervals $[h-(j+1)b,h-jb)$ for $0\le j\le L$. Again choose one containing no supporting dimension. The terms of dimension less than $h-(j+1)b$ have a sum whose values are integer multiples of $2^{-h+(j+1)b}$. The remaining terms have dimensions at least $h-jb$. Subtracting their sum from $\mu$ bounds the absolute value of the small-dimension sum by $2^{-h}+L2^{-h+jb}<2^{-h+(j+1)b}$. It must vanish. Retain the rest, whose dimensions are at least $h-Lb$. This proves the assertion with $C=Lb$.
+\end{proof}
+
+\begin{lemma}[Simple clusters]\label{b:lem:simpleclusters}
+For fixed $M\ge1$, a measure of norm at most $M$ with values in $\{0,\pm2^{-h}\}$ has a decomposition into at most $m=\lfloor M\rfloor$ nonzero clusters as in Lemma~\ref{b:lem:atoms}, each itself taking values in $\{0,\pm2^{-h}\}$. All bounds on the atom descriptions are independent of $h,H$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{b:lem:prune} and choose clustering thresholds as before, but require also
+\[
+ R_{j+1}>2C+(L-1)\lceil R_j\rceil+L+\log_2 L+1.
+\]
+There is still an empty distance interval. For a cluster $C'$ in its associated partition, each atom is a coset of $K_{C'}$ and has size at least $2^{h-C-B_j}$, where $B_j=(L-1)\lceil R_j\rceil+L$ by the proof of Lemma~\ref{b:lem:atoms}. Fix any term of this cluster supported on $U_i$. For a term of another cluster supported on $U_\ell$, any nonempty intersection of an atom with $U_\ell$ has size $|K_{C'}\cap U_\ell|\le |U_i\cap U_\ell|<2^{h+C-R_{j+1}}$. Summing over at most $L$ outside terms, their supporting spaces cannot cover the atom, by the choice of threshold. At a point of that atom outside all outside supports the value of the cluster equals the value of $\mu$. Since the cluster is constant on the atom, its value belongs to $\{0,\pm2^{-h}\}$ everywhere. The $m$-cluster bound follows as before from \eqref{r:eq:cancel}.
+\end{proof}
+
+\begin{theorem}[Pair-only expansion]\label{b:thm:paironly}
+For fixed $M\ge1$, with $m=\lfloor M\rfloor$, all norms at most $M$ of integral-transform measures taking values in $\{0,\pm2^{-h}\}$ for any $h\ge0$ lie in a set of the form in Lemma~\ref{b:lem:count} with $q=P(m)$. In particular the same upper bound applies to the dyadic-grid counts and covering numbers of their closure.
+\end{theorem}
+\begin{proof}
+Use the clusters of Lemma~\ref{b:lem:simpleclusters}, writing $\mu_i=2^{-h}z_i$ and $\mu=2^{-h}z$. Both each $z_i$ and their sum $z$ take values in $\{0,\pm1\}$. Thus $|z|=z^2$ and $|z_i|=z_i^2$ pointwise. Expanding the square gives the exact norm formula
+\begin{equation}\label{b:eq:square}
+ \norm{\mu}=\sum_i\norm{\mu_i}+2^{1-h}\sum_{i<j}\sum_u z_i(u)z_j(u).
+\end{equation}
+For each pair $(i,j)$, the atom intersections are empty or cosets of $K_i\cap K_j$, each of size $2^{k_{ij}}$. Their signed contribution is $a_{ij}2^{k_{ij}}$, where $a_{ij}$ is an integer bounded in absolute value by the product of the bounded atom counts. Hence each pair gives one term $2a_{ij}2^{k_{ij}-h}$. Since $k_{ij}\le h+C$, its exponent is bounded above by the constant $C$. The singleton sum ranges over a fixed finite set by Lemma~\ref{b:lem:atoms}. Absorb the fixed power of two into the finite coefficient set, and use at most $P(m)$ pairs. Lemma~\ref{b:lem:count} gives the conclusion.
+\end{proof}
+Equation~\eqref{b:eq:square} explains the exponent difference: in the simple case the norm is a quadratic statistic on the separated clusters. Without simplicity there can be genuine contributions of every higher order from \eqref{b:eq:mobius}.
+
+\section{Independent intersection dimensions}\label{b:sec:parameters}
+We give a parameter lemma for constructing the sharp lower bounds. Fix $c\ge2$, and let $\mathcal A=\{A\subseteq[c]:|A|\ge2\}$, of cardinality $q=E(c)$. For nonnegative integer parameters $s_A$, put $q_I=\sum_{A\supseteq I}s_A$ for $I\in\mathcal A$.
+\begin{lemma}[Independent powers]\label{b:lem:parameters}
+For every fixed nonzero collection of real constants $b_I$ there are, for all sufficiently large $h$, at least $\Omega_c(h^q)$ choices of $s_A\in\Z_{\ge0}$ with $\sum_A s_A\le h/4$ for which
+\[
+ \sum_{I\in\mathcal A} b_I2^{q_I-h}
+\]
+takes distinct values. All these values have magnitude $O_{c,b}(2^{-3h/4})$.
+\end{lemma}
+\begin{proof}
+Order $\mathcal A$ and give its elements distinct weights $2^j$, $0\le j<q$. Fix a sufficiently small positive constant $\delta$ (for example $2^{-q-4}$). Let $s_A$ range independently in the integer interval from $\lfloor\delta h2^{j(A)}\rfloor$ to that integer plus $\lfloor\delta h/(4q)\rfloor$. This gives $\Theta_c(h^q)$ choices with total at most $h/4$. The possible $q_I$ lie in intervals centered at $\delta h\sum_{A\supseteq I}2^{j(A)}$, up to a shift of size $q$ from flooring and a width at most $\delta h/4$. The centers are distinct: their binary digit sets are the different families of supersets of $I$. These intervals are disjoint and separated by gaps of order $h$. The map $(s_A)\mapsto(q_I)$ is injective by descending inclusion (equivalently by M\"obius inversion). For two differing choices, take the highest interval in which $q_I$ differs. Its contribution to the difference has magnitude at least $|b_I|2^{\max(q_I,q_I')-h-1}$. The sum of all lower-interval differences is smaller for sufficiently large $h$, because the gaps tend to infinity and all the coefficients are fixed and nonzero. This proves distinctness. The magnitude estimate follows from the total bound on the $s_A$.
+\end{proof}
+
+\section{Sharp lower bound for integral trades}\label{b:sec:intlower}
+Let $h=t+1$. A parametrized signed $h$-cube means an injective parametrization by $h$ free bits in which each ground-set coordinate is a constant, a free bit, or its complement, and the sign is full parity of the free bits up to overall sign. Fixing at most $h-1$ ground-set bits leaves at least one parameter free, so every such signed cube is a simple $[t]$-trade of mass $2^h$. Sums of these cubes, with cancellation or repeated blocks, are integral trades.
+
+\begin{theorem}[All higher intersections occur independently]\label{b:thm:intlower}
+For each fixed integer $m\ge2$ and all sufficiently large $h$, there are $\Omega_m(h^{E(m)})$ distinct normalized volumes in $(m-1,m)$ at strength $h-1$. They are attained by sums of $m$ minimum signed cubes.
+\end{theorem}
+\begin{proof}
+Use $m$ marker pairs of coordinates $(x_j,y_j)$, $1\le j\le m$. On cube $i$, the two bits of marker pair $i$ are independently free, and all other marker pairs satisfy $x_j=y_j$ with their common bit free. Thus each cube uses $m+1$ independent marker parameters. For every $A\in\mathcal A$ add a fresh block of $s_A$ bits, free on cubes with labels in $A$ and fixed to zero on every other cube. Finally give cube $i$ a private block of $h-(m+1)-\sum_{A\ni i}s_A$ free bits, fixed to zero on every other cube. For the choices in Lemma~\ref{b:lem:parameters} and large $h$ these numbers are nonnegative. All cubes now have dimension $h$. Give each its full parity sign, and sum their signed indicator functions.
+
+For $I\in\mathcal A$, every point of the intersection of these cubes has all marker pairs diagonal, with $m$ independent common bits $u_j=x_j=y_j$. Precisely the shared blocks $A\supseteq I$ remain free, and all private bits are zero. Thus the intersection has size $2^{m+q_I}$. The sign of cube $i$ on this intersection is
+\[
+ (-1)^{\sum_{j\ne i}u_j}
+\]
+times a common sign (the parity of the shared free bits). Multiplying all signs by a common sign does not change $D_I$. Hence averaging $D_I$ over the marker bits is identical to averaging it over independent uniform signs for the labels in $I$.
+
+We compute that average. For $s=|I|\ge2$, if precisely $b$ arguments are negative, $0<b<s$, finite differences with unit steps give
+\begin{equation}\label{b:eq:signmixed}
+ D_I(\epsilon_i)=2(-1)^{s-1}\binom{s-2}{b-1}.
+\end{equation}
+Indeed, with $F(u)=|u|$ on the integers, $D_I=\Delta_+^{s-b}\Delta_-^bF(0)=(-1)^b\Delta_+^sF(-b)$. The second forward difference $\Delta_+^2F$ is two at $-1$ and zero at every other integer. Expanding the remaining $s-2$ differences proves \eqref{b:eq:signmixed}. If all signs agree, the mixed difference is zero. Consequently
+\[
+ \mathbb E_{\epsilon}D_I(\epsilon_i)=(-1)^{s-1}2^{1-s}\binom{2s-2}{s-1},
+\]
+by Vandermonde's identity $\sum_{b=1}^{s-1}\binom sb\binom{s-2}{b-1}=\binom{2s-2}{s-1}$. The coefficients are nonzero for every $s\ge2$.
+
+Apply \eqref{b:eq:mobius} to the sum of the $m$ signed cubes and divide its mass by $2^h$. The result is the exact formula
+\begin{equation}\label{b:eq:allintersections}
+ \rho=m+\sum_{\substack{I\subseteq[m]\\|I|\ge2}}
+ (-1)^{|I|-1}2^{m+1-|I|}\binom{2|I|-2}{|I|-1}2^{q_I-h}.
+\end{equation}
+The intersection parameters can therefore be chosen as in Lemma~\ref{b:lem:parameters}, giving the stated number of distinct values. The norm is strictly less than $m$: at a common point with mixed marker signs at least one pair cancels in the sum. The loss tends uniformly to zero by Lemma~\ref{b:lem:parameters}, so for large $h$ the norm is greater than $m-1$. The resulting signed sums are nonzero integral trades by \eqref{r:eq:trade} and linearity.
+\end{proof}
+For $m=3$ the formula is particularly transparent:
+\[
+ \rho=3-8\sum_{i<j}2^{s_{ij}+s_{123}-h}+12\,2^{s_{123}-h}.
+\]
+There are four independent parameters, including the triple overlap; it is exactly this fourth parameter that cannot be counted as an independent term in the simple upper bound. The construction allows repeated blocks rather than requiring that every pair cancel at every point. That distinction is necessary in this proof.
+
+\section{Sharp lower bound for simple trades}\label{b:sec:simplower}
+For simple trades we use the pairwise-cancellation construction, giving its details for completeness. Fix $m\ge2$, write $P=P(m)$, $b=2P$, and $a=b-(2m-3)$. The following marker types on three coordinates have two free bits and the indicated signs:
+\begin{center}
+\begin{tabular}{clc}\toprule
+Type&Coordinates&Sign\\\midrule
+A&$(u,u,v)$&$(-1)^{u+v}$\\
+B&$(u,v,v)$&$(-1)^{u+v}$\\
+C&$(u,v,1-u)$&$(-1)^{u+v}$\\\bottomrule
+\end{tabular}
+\end{center}
+Distinct types intersect in a one-dimensional affine cube, with constant relative sign: $+1$ for A--B, $-1$ for A--C, and $+1$ for B--C. All three types have empty common intersection. These assertions follow by substituting their displayed coordinates.
+
+\begin{theorem}[Independent simple pair cancellations]\label{b:thm:simplelower}
+For every fixed $m\ge2$ and sufficiently large $h$, there are $\Omega_m(h^{P(m)})$ distinct normalized volumes of simple $[h-1]$-trades in $(m-1,m)$.
+\end{theorem}
+\begin{proof}
+Give each unordered pair of cube labels a separate marker gadget of the displayed kind. In gadget $\{i,j\}$, $i<j$, use A for cube $i$, B for cube $j$, and C for all other cubes. Every cube has $b$ independent marker parameters. Each pair of labels has distinct types in exactly $2m-3$ gadgets (their own and those with one of the two labels), so their common marker support has dimension $a$. Any triple of labels has three different types in the three gadgets corresponding to its internal pairs; thus its common support is empty. Write $r_{ij}\in\{-1,1\}$ for the constant sign ratio of the two cubes on their marker intersection. For a triple the product of its three ratios is $-1$: the three gadgets where all types occur each contribute $-1$, while all others contribute $+1$. Setting the overall sign of cube 1 to $+1$ and that of cube $i>1$ to $-r_{1i}$ therefore makes every pair's relative sign $-1$. This works also for $m=2$.
+
+For each pair $\{i,j\}$ introduce $s_{ij}$ shared bits, free only on cubes $i,j$. Give cube $i$ a private block of $h-b-\sum_{j\ne i}s_{ij}$ bits. Take the $s_{ij}$ from $[0,S]$ with $S=\lfloor(h-b)/(m-1)\rfloor$, so all private block sizes are nonnegative. As above each cube is a minimum trade, and the additional bits have identical parity signs on pair intersections. No point lies on three cubes; every pair cancels on its intersection of size $2^{a+s_{ij}}$. The sum is therefore simple and its normalized volume is exactly
+\[
+ \rho=m-\sum_{i<j}2^{-(h-a-s_{ij}-1)}.
+\]
+Choose $P$ distinct values of $s_{ij}$ in $[0,S]$ for which the exponents $h-a-s_{ij}-1$ are positive. There are $\Theta_m(h)$ eligible integers (at most a bounded number need be dropped when $m=2$), and hence $\Omega_m(h^P)$ choices as unordered sets of exponents. Assign them in a fixed order to the pairs. Their sums are distinct by uniqueness of a finite binary expansion with distinct positive exponents, and each sum is strictly less than one. This proves the result.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{b:thm:main}.}
+At strength $t$, all normalized volumes are in $G_t$ and are members of $\Spec$; for simple trades their measures meet the hypotheses of Theorem~\ref{b:thm:paironly}. Lemma~\ref{b:lem:count} bounds the counts at $M$ with exponents $E(m)$ and $P(m)$. For $m\ge2$, Theorems~\ref{b:thm:intlower} and \ref{b:thm:simplelower} supply the matching lower bounds already in $(m-1,m)$. For $m=1$, minimum trades give a positive lower bound and both exponents are zero. For the common-block-size version, encode every original bit $u_i$ by two ground points $(i,0),(i,1)$, retaining exactly one point $(i,u_i)$ in the new block. Every new block has size $v$ and the encoding preserves multiplicities. A query on at most $t$ new points is either impossible or equivalent to a cell condition on at most $t$ old bits. The original moment equalities imply all such cell equalities by inclusion-exclusion, so the new blocks form a trade of the same strength and volume. The upper bounds continue to hold because classical uniform-block trades satisfy the lower-order moment conditions whenever block size is at least $t$. In the convention \eqref{r:eq:trade} all orders through $t$ are stipulated from the start. \qed
+
+\section{Sharp local exponents and ordinal rank}\label{b:sec:local}
+We first give the local upper bound, using the target-dependent clustering of Section~\ref{r:sec:rank}. Choose $M>x$ fixed, and fix a bound $L=L(M)$ from Theorem~\ref{r:thm:input}. At each threshold $R_j$, the possible cluster norms form a finite set by Lemma~\ref{b:lem:atoms}. Let $F_j$ be the finite set of sums of at most $L$ of those norms (including zero). Choose $\delta_j>0$ less than or equal to the distance from $x$ to every member of $F_j$ unequal to $x$; if there are none, use one. Once $R_j$ is chosen, enlarge $R_{j+1}$ so that $R_{j+1}>2R_j$ and $2\binom L2\,2^{-R_{j+1}}<\delta_j/4$. Repeat up to $j=\binom L2$. Choose $\eta_x>0$ smaller than $x$, $M-x$, and every $\delta_j/4$. For any realizing measure with norm within $\eta_x$ of $x$, the empty distance interval gives clusters with sum of norms $y\in F_j$ and
+\[
+ 0\le y-\norm{\mu}<\delta_j/4.
+\]
+Since $|y-x|<\delta_j/2$, necessarily $y=x$. The number of nonzero clusters is therefore at most $r(x)$, and the norm never exceeds $x$. Lemmas~\ref{b:lem:expansion} and \ref{b:lem:count} give the upper bounds in \eqref{b:eq:localgrid}--\eqref{b:eq:localcover}. Notice that the finite possible singleton sums are not being approximated; their exact value in this local argument is $x$.
+
+To establish the sharpness at every $x$, rather than just integers, we use fixed realizing measures as payloads of the same independent-intersection construction.
+\begin{theorem}[Local lower construction]\label{b:thm:locallower}
+Suppose $x=x_1+\cdots+x_r$ with $x_i\in\Spec^+$, $r\ge2$. For all sufficiently large $h$, there are $\Omega_x(h^{E(r)})$ distinct values in $\Spec\cap G_h$ strictly below $x$ and within $O_x(2^{-3h/4})$ of $x$ (with constants allowed to depend on the chosen decomposition).
+\end{theorem}
+\begin{proof}
+Choose finite realizing integral-transform measures $\nu_i$ of norms $x_i$ on separate binary spaces $V_i$. Translate each in its coefficient space and, if needed, negate it so that its value $\alpha_i$ at zero is positive; these operations preserve integral transform and norm. Fix integer offsets $D_i\ge0$, at least the denominator exponents of the coefficients of $\nu_i$, sufficiently separated that the integers $w_i=2^{D_i}\alpha_i$ satisfy $w_i>\sum_{j<i}w_j$ for every $i>1$. This is possible by choosing the offsets successively. For large $h$ put $d_i=h-D_i$.
+
+Use a common $r$-dimensional marker subspace with independent bits $u_i$; in addition introduce the shared blocks of sizes $s_A$ from Section~\ref{b:sec:parameters}, now on $r$ labels. Give each label a private block of dimension $d_i-r-\sum_{A\ni i}s_A$. All these dimensions are nonnegative for sufficiently large $h$. Let $W_i$ be the coordinate subspace consisting of the marker space, the shared blocks containing $i$, and its private block. Define the $i$th measure on $V_i\oplus W_i$ as $\nu_i\otimes \chi_i m_{W_i}$, where $\chi_i=(-1)^{u_i}$, embedded into the common ambient direct sum with all other coordinates zero. Tensoring and embedding preserve integral transform (by restriction of characters). The norm of each component is $x_i$, and all coefficients are multiples of $2^{-h}$ by the choice of $D_i$. Their sum is an allowed integral-transform measure.
+
+On an intersection of at least two component supports, all payload coordinates are forced to zero. The free coordinates are exactly the marker bits and the $q_I$ shared bits. The component values on this intersection are $2^{-h}w_i(-1)^{u_i}$. Their signs are independent under uniform averaging over marker bits. By the superincreasing inequalities, the largest weight in any nonempty subset dominates the sum of all smaller ones. Averaging the absolute value over the sign of that largest weight therefore gives exactly the largest weight. Taking the mixed finite difference of these expected values gives
+\[
+ \mathbb E D_I(w_i\epsilon_i)=(-1)^{|I|-1}\min_{i\in I}w_i.
+\]
+For a proof, order the elements of $I$ by weight. In the subset sum of the maximum function, all terms whose maximum is not the smallest element cancel in pairs according to inclusion of a lower-weight element. Only the singleton of minimum weight remains, with its displayed sign. The mass formula \eqref{b:eq:mobius} now gives
+\begin{equation}\label{b:eq:localformula}
+ \norm{\mu}=x+\sum_{\substack{I\subseteq[r]\\|I|\ge2}}
+ 2^r(-1)^{|I|-1}\min_{i\in I}w_i\,2^{q_I-h}.
+\end{equation}
+Every coefficient of the interaction powers is nonzero. Lemma~\ref{b:lem:parameters} proves distinctness and the stated closeness. The norm is strictly below $x$ by the triangle inequality with a strict loss at any shared marker point with opposing signs. It is on $G_h$ because all coefficients of $\mu$ are multiples of $2^{-h}$.
+\end{proof}
+
+For $r(x)=1$, the local upper argument says that every nearby norm equals the norm of a single cluster, namely $x$, and $x$ itself is on $G_h$ for large $h$. For $r(x)\ge2$, apply Theorem~\ref{b:thm:locallower} with a maximal additive decomposition of $x$. It gives the lower bound in \eqref{b:eq:localgrid} for any sufficiently small fixed $\eta>0$. The same grid values give a covering lower bound: choose $h=\lfloor\log_2(1/(2\epsilon))\rfloor$, so distinct values on $G_h$ have separation at least $2\epsilon$. Each interval of length $\epsilon$ contains at most one. The global lower bounds at $M$ follow by taking $x=m$, since $r(m)=m$ (use $m$ copies of one). This completes the proof of Theorem~\ref{b:thm:ambient}.
+
+\section{The two normalized spectra are quantitatively different}
+Let $X$ be either normalized trade spectrum. Fix $M\ge1$ with $m=\lfloor M\rfloor$. On $[0,M]$ the representations in Lemma~\ref{b:lem:expansion} or Theorem~\ref{b:thm:paironly} have respectively at most $E(m)$ or $P(m)$ variable dyadic parameters. The closure of the corresponding family retains that finite-parameter description by Lemma~\ref{b:lem:count}. To apply it to $\overline X\cap[0,M]$, take a fixed $M'>M$ with the same integer part $m$; every sequence converging to such a point is eventually below $M'$. Thus the asserted upper grid and covering counts hold for the full closure. The lower bounds follow from the explicit trade constructions at strength $h$; those normalized volumes lie in $G_h$ and any covering at comparable scale must use at least their number of intervals. For $m=1$ one is always attained.
+
+For every $m\ge3$ the difference $E(m)-P(m)>0$. The integral normalized values in the open band $(m-1,m)$ at strength $t$ include $\Omega_m((1+t)^{E(m)})$ distinct grid points. But the entire closure of the simple spectrum has only $O_m((1+t)^{P(m)})$ grid points in the band. Their ratio tends to zero with the rate in Theorem~\ref{b:thm:closure}. In particular, the difference of the two spectra is infinite even on that open band. If the difference were finite the count difference would be bounded, contradicting the exponents. This proves Theorem~\ref{b:thm:closure}.

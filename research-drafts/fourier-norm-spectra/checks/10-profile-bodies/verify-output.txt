@@ -1,0 +1,4 @@
+Scaled star and 13 cyclic covers: all intersection dimensions and relative signs verified.
+105 coloured-graph sections: all singleton heights, subset ranks and relative signs verified.
+25 simultaneous binary hyperplane tests: all 63 nonempty ranks drop by two.
+Six-colour double triangle and K4: all 126 intersection counts and all neutral pair tests verified.

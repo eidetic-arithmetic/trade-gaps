@@ -48,3 +48,10 @@ This uses Lean 4.19.0 without Mathlib and takes about a minute. The [README in t
 ## License
 
 The paper is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as at Zenodo.
+
+## Related research drafts
+
+- [Fourier Norm Spectra and the Arithmetic of Combinatorial Trades](research-drafts/fourier-norm-spectra/README.md) — a separate November 2026 research preprint, publicly archived December 23. Theorem 35.4 treats finite decisions for all normalized binary trade volumes under the stated effective Fourier-decomposition input, with or without multiplicity caps; Theorems 1.1 and 35.3 give exact derived-set laws. See the [PDF](research-drafts/fourier-norm-spectra/paper.pdf), original finite-check sources and outputs, and proof-status guide. The general claims of this archival draft are not formally verified by the separate original Lean proof above.
+- [Binary orthogonal array indices](research-drafts/binary-orthogonal-array-indices/README.md) — a separate research draft.
+
+The original paper and formal proof in `paper/` and `lean/` are preserved unchanged.

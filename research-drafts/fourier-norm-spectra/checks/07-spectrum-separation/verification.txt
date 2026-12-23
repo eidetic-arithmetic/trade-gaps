@@ -1,0 +1,8 @@
+16 exact independent-sign mixed-difference identities passed.
+m=3: all 6 monotone, overlap-subadditive tagged assignments passed the hierarchical label test.
+m=4: all 72 monotone, overlap-subadditive tagged assignments passed the hierarchical label test.
+Fano n=1: all 502 nonsingleton intersections verified.
+Fano n=2: all 502 nonsingleton intersections verified.
+8 full subset-zeta integer inversions passed (through 502 interactions).
+593 common-direction compression checks passed; 833 common indicator directions removed.
+122 exact two-bit relative-sign gadgets passed all intersection tests.

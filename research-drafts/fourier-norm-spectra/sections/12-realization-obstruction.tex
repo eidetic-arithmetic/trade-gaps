@@ -1,0 +1,32 @@
+\section{A structural obstruction in the realization problem}\label{sec:characteristic-obstruction}
+We record a limitation of a possible direct approach to proving $\mathcal T=\mathcal S_2$. The separation theorem makes it natural to ask whether arbitrary configurations of norm-one measures can be replaced by configurations of minimum trades without changing their intersection dimensions. This is false. The obstruction arises already from the dependence of a projective configuration on the field characteristic. It is an obstruction to a proposed method; the numerical counterexamples will be constructed in Section~\ref{sec:numerical-separation}.
+
+\begin{proposition}[Characteristic-independent direction profiles of minimum trades]\label{prop:allfields}
+Suppose $U_1,\ldots,U_m\le\F_2^v$ are the direction spaces of supports of minimum binary trades (their strengths need not be the same). Then for every field $K$ there are subspaces $U_1^K,\ldots,U_m^K\le K^v$ such that
+\[
+ \dim_K\bigcap_{i\in I}U_i^K=\dim_{\F_2}\bigcap_{i\in I}U_i
+ \qquad(\varnothing\ne I\subseteq[m]).
+\]
+\end{proposition}
+\begin{proof}
+The norm-one characterization at the end of Section~\ref{sec:integralconstant} shows that each direction space has a basis of indicators of disjoint coordinate groups, with all remaining coordinates zero. It is specified by equations $x_j=x_k$ within the groups and $x_j=0$ on the remaining coordinates. Impose the same equations over $K$. For a collection of spaces, draw a graph on the coordinate indices and one additional zero vertex: an equality adds an edge and a prescribed zero adds an edge to the zero vertex. In the intersection every connected component has one freely chosen coordinate value, except the component of the zero vertex. Thus its dimension is the number of components not containing the zero vertex. This is independent of the field.
+\end{proof}
+
+\begin{proposition}[A separated binary configuration with no minimum-trade profile]\label{prop:profileobstruction}
+For every $h\ge3$ there are eight binary $h$-dimensional linear subspaces, with all pairwise distances at least $h-2$, whose labelled intersection dimension profile cannot be that of eight minimum-trade support directions. In fact it cannot be realized by subspaces over any field of characteristic other than two.
+\end{proposition}
+\begin{proof}
+Let $E=\F_2^3$ and index seven planes $P_i\le E$ by the seven nonzero linear functionals, taking their kernels. Use mutually independent private spaces $Q_0,Q_1,\ldots,Q_7$, also independent of $E$, of dimensions $h-3,h-2,\ldots,h-2$. Take
+\[
+ U_0=E\oplus Q_0,\qquad U_i=P_i\oplus Q_i\quad(1\le i\le7).
+\]
+The intersections of $U_0$ with a single other space have dimension two; intersections of distinct nonanchor spaces have dimension one. All triple intersections of distinct nonanchor spaces have dimension one precisely when their three normal vectors form a projective line of the Fano plane, and dimension zero otherwise. Intersecting with the anchor $U_0$ does not change those dimensions.
+
+Suppose the profile is realized over a field $K$. Inside the anchor take $W_i=U_i^K\cap U_0^K$. They are two-dimensional, meet pairwise in lines, and have the same Fano triple-incidence pattern. Fix two of them, $W_A,W_B$. Every $W_C$ whose label does not lie on their Fano line has distinct pair intersection lines with $W_A,W_B$, hence lies in their three-dimensional sum. The third plane on that Fano line also lies in the sum: it contains $W_A\cap W_B$, and its intersection line with any $W_C$ off that Fano line is different from this common line. Those two lines span it. All seven $W_i$ thus lie in one three-space. Their annihilator lines there give seven projective points with precisely the Fano incidence pattern.
+
+For completeness, the impossibility in characteristic other than two follows directly from the seven lines. Choose three noncollinear projective labels and use them as coordinate vectors $e_1,e_2,e_3$. Rescale the basis so the labels on the lines joining $1,2$ and $1,3$ have coordinates $(1,1,0)$ and $(1,0,1)$. The point labelled $23$ lies on the line through those two points and on the line joining $2,3$, so its coordinates are $(0,1,-1)$ up to scale. The remaining point labelled $123$ lies on the lines through $12,3$ and $13,2$, forcing $(1,1,1)$. Its incidence with the line through $23,1$ would require $1=-1$. Hence the characteristic is two. The pair-distance assertion follows from the stated pair dimensions. Proposition~\ref{prop:allfields} gives the obstruction for minimum trades.
+\end{proof}
+
+In particular, even arbitrarily large separation does not suffice to preserve all binary subspace profiles by replacement with minimum trades. However, a numerical norm only records the sum of the signed interaction contributions, not their labels or dimensions separately. A different arrangement, or a different choice of cluster decomposition, may realize exactly the same numerical value. It would therefore be invalid to infer $\mathcal T\ne\mathcal S_2$ from Proposition~\ref{prop:profileobstruction}. The next section forces such incidence constraints from numerical values themselves, using separated dyadic scales and stable rank obstructions. The finite decision theorem in Section~\ref{sec:tradeclosure} provides a separate algorithmic approach to individual candidates.
+
+As a small numerical control, the accompanying program \texttt{census.cpp} enumerates all $3^{16}=43,046,721$ functions on $\F_2^4$ with values $-1,0,1$ (only these values are possible at a norm less than two). Their distinct norms below two are precisely $0,1,3/2,7/4,15/8$, all realized by simple trades. This census does not exclude a higher-dimensional counterexample, including one below two.

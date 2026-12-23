@@ -1,0 +1,9 @@
+Marker gadgets: all 9 ordered type pairs; 286 pairs and 715 triples of labels checked.
+All Walsh equations checked on 14 two-cube examples and the three-cube example: 18 coordinates, volume 1480, normalized 185/64.
+300 random exact binary coset decompositions; 676 cluster quotients, overlap and cancellation bounds checked.
+All checks passed. These finite checks do not prove the dimension-free spectrum theorem or certify historical priority.
+140 exact cyclotomic phase-region expansions and denominator-pruning comparisons (N=2,3,4,6).
+Four nontrivial large-support cancellation identities checked, including composite exponent.
+32 exact integer-norm realizations: full affine direction group C_N^(mh).
+Four arbitrary-trade overlap lifts verified by exact incidence equations.
+All extension checks passed. General claims depend on the written proofs.

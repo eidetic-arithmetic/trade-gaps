@@ -1,0 +1,105 @@
+\section{Separation of trade clusters and closedness}\label{sec:tradeclosure}
+The earlier compactness theorem applies to integral-transform measures. Its application to trades originally left a difficulty: low-weight transform values may vanish only after several clusters have been added. Here we prove that sufficiently separated clusters satisfy the low-weight equations individually. This is not a consequence of granularity alone. We use the coordinate structure of a trade, including the fact that its vanishing conditions concern the Hamming ball in the original dual coordinates.
+
+Throughout this section $H=\F_2^v$, and $e_1,\ldots,e_v$ are its coordinate functionals. For $a\in H^*$, $|a|$ means Hamming weight in this basis. Write $h=t+1$. A signed table $z=2^h\mu$ is an integral trade of strength $h-1$ precisely when it is integer-valued and $\mathscr F\mu(a)=0$ for $|a|<h$. We allow the zero table. A cap $B$ additionally requires $|z(x)|\le B$ for all $x$. A nonzero trade has normalized volume $\|\mu\|_1$; it is at least one by Fourier integrality.
+
+\begin{theorem}[Trade-cluster separation]\label{thm:separate-trades}
+Fix integers $L\ge1$, $C,D\ge0$. There is an effectively computable $G=G(L,C,D)$ with the following property. Suppose $\mu=\sum_{i=1}^c\mu_i$, $1\le c\le L$, is a trade measure at denominator $2^h$, and each nonzero $\mu_i$ is a sum of signed character-Haar terms, at most $L$ terms in total. For cluster $i$ let $V_i$ be the span of its supporting subspaces and $K_i$ a subspace contained in each of those supports on which every character of that cluster is trivial. Assume
+\[
+ r_i:=\dim V_i\le h+C,\qquad r_i-\dim K_i\le D,\qquad d(V_i,V_j)>G\quad(i\ne j).
+\]
+Then every $2^h\mu_i$ is an integral trade of strength $h-1$, with the same cap if $2^h\mu$ has a cap. Moreover $r_i\ge h-O_L(1)$, and $\max_x|2^h\mu(x)|\le L2^{D+O_L(1)}$.
+\end{theorem}
+\begin{proof}
+Set $f_i=\mathscr F\mu_i$. Since $\mu_i$ is supported on $V_i$ and is constant on $K_i$-cosets, $f_i(a)$ depends only on $a|_{V_i}$, and is zero unless $a|_{K_i}=0$. In particular it is nonzero on at most $2^D$ distinct restrictions to $V_i$. We give all constants in terms of the parameters, allowing them to be very large. Write $b_0$ for any positive integer with $L2^{-b_0}<1/4$ and put $k=Lb_0$. The required $G$ will be a maximum of the finitely many thresholds in the proof.
+
+\emph{Step 1: dimensions and a bounded deficiency in strength.} A coordinate basis $I$ for $V_i^*$ is a subset of the original coordinate functionals whose restrictions form a basis. For each $j\notin I$ there is a unique fundamental relation $g_j=e_j+\sum_{b\in I}v_{jb}e_b$ vanishing on $V_i$. These relations are a basis of $V_i^\perp$. The rank of their restrictions to $K_l$ equals
+\begin{equation}\label{eq:directional-rank}
+ \dim K_l-\dim(K_l\cap V_i)\ge r_l-\dim(V_i\cap V_l)-D.
+\end{equation}
+This follows by taking the annihilator of the image of the restriction map $V_i^\perp\to K_l^*$ inside $K_l$.
+
+First take $i$ with smallest $r_i$. For each $l\ne i$, the last bound is at least $d(V_i,V_l)-D$. Choose $G>D+b_0$ and select $b_0$ fundamental relations with independent restrictions to each $K_l$. Pool the selected relations (discard duplicates); there are at most $k$. Take a restriction where $f_i$ is nonzero, represented by $a_0$ supported on $I$. If $g$ is the sum of a uniformly random subset of the pool, $f_i(a_0+g)=f_i(a_0)\ne0$. For each $l\ne i$, the probability that $(a_0+g)|_{K_l}=0$ is at most $2^{-b_0}$. Some such $g$ therefore makes every other cluster zero. The weight is at most $r_i+k$. If $r_i<h-k$, this contradicts the vanishing of $\sum_l f_l$ on the ball of radius $h-1$. Hence every $r_i\ge h-k$.
+
+It follows from \eqref{eq:directional-rank} that for arbitrary distinct $i,l$ the rank is at least $d(V_i,V_l)-(C+k)-D$. Increase $G$ past $C+k+D+b_0$. Define
+\[
+ A_0=4(k+C+1)+k,\qquad A=C+A_0.
+\]
+Suppose $f_i$ is nonzero on some frequency of weight at most $h-A_0$. Represent the same restriction to $V_i$ by a minimum-weight frequency $a_0$. The coordinate functionals in its support are independent on $V_i$: otherwise a nonempty dependent subset could be deleted without changing the restriction. Extend them to a coordinate basis $I$. Form the pool of fundamental relations as before. On the $n_0=r_i-|a_0|\ge A_0-k$ basis coordinates initially zero, the expected number remaining zero after a random pool sum is at least $n_0/2$: each such bit is either unchanged or balanced. Since $n_0\ge4(k+C+1)$, the probability that at least $k+C+1$ of them remain zero is at least $1/3$ (use the upper bound $n_0$ on the random count and $k+C+1$ on its complement). At most $k$ coordinates outside $I$ can be nonzero. Thus on this event $|a_0+g|\le r_i-(k+C+1)+k<h$. The probability that any competing cluster is nonzero is less than $1/4$. A simultaneous choice again contradicts the trade equations. We have proved the useful intermediate assertion
+\begin{equation}\label{eq:deficiency}
+ f_i(a)\ne0\ \Longrightarrow\ |a|\ge h-A_0.
+\end{equation}
+No assumption that the $f_i$ themselves satisfy the original strength has been made.
+
+\emph{Step 2: coordinate groups outside a bounded core.} Fix $i$ and a coordinate basis $I$. By \eqref{eq:deficiency}, each of the at most $2^D$ nonzero transform restrictions represented in this basis has at most $A$ zero bits. Mark the union of their zero coordinates as a core. There are at most $2^D A$ of these. Let $P$ be the remaining basis indices, and take one nonzero transform frequency $a^*$ supported on $I$. It is one on all of $P$.
+
+For $j\notin I$, let $E_j\subseteq P$ be the support of the restriction to $P$ of the coefficient vector $(v_{jb})_{b\in I}$ above. Adding a sum of the fundamental relations indexed by $J\subseteq[v]\setminus I$ does not change the value of $f_i$. Its weight is at most $r_i-|\mathop{\triangle}_{j\in J} E_j|+|J|$. Consequently \eqref{eq:deficiency} implies
+\begin{equation}\label{eq:xorbound}
+ |\mathop{\triangle}_{j\in J} E_j|-|J|\le A
+ \qquad\text{for every }J.
+\end{equation}
+In particular $|E_j|\le A+1$. Greedily choose distinct outside coordinates whose sets add at least two previously uncovered elements of $P$, until none is possible. If $q$ are chosen, their union has size at least $2q$. On a random subset of the chosen sets, the expected size of the symmetric difference is half the union size, whereas the expected subset size is $q/2$. Applying \eqref{eq:xorbound} shows $q\le2A$. Mark the entire union as extra core. The core now has size at most
+\[
+ J_0=2^D A+2A(A+1).
+\]
+Every outside coordinate involves at most one unmarked basis coordinate.
+
+Let $W_i\le V_i$ be the subspace obtained by setting all marked basis coordinates to zero. In the original coordinates, every coordinate on $W_i$ is either zero or exactly one of its free basis bits. Hence $W_i$ is generated by indicator vectors of pairwise disjoint nonempty coordinate groups $G_{i,l}$. The number $p_i$ of those groups is $\dim W_i\ge h-Q$, where $Q=k+J_0$. Every nonzero $f_i(a)$ requires odd intersection of $\supp a$ with each of these groups, because all nonzero restrictions have value one on every unmarked dual basis index. Also $\dim(V_i/W_i)\le J_0$.
+
+\emph{Step 3: a low-weight frequency cannot have any active cluster.} Suppose $a$ of weight $w<h$ has at least one nonzero $f_i(a)$. Call such indices active. There must be at least two active indices, since their sum is zero. In every active cluster each free group contains a positive odd number of the selected coordinates $S=\supp a$. Since $w-p_i\le Q$, at most $2Q$ selected coordinates are either outside all groups or in a group containing more than one selected coordinate. Indeed, a group containing $s\ge3$ selected coordinates costs $s-1$ excess selections and $s\le2(s-1)$. Delete these exceptional selections for every active cluster to obtain a common good set $S_0$, with
+\[
+ |S_0|\ge h-(2L+1)Q.
+\]
+For each active index $i$ and $a'\in S_0$, denote by $G_{i,a'}$ the free group in which $a'$ is the sole selected coordinate. These groups are distinct as $a'$ varies.
+
+For active $i\ne j$ define $F_{ij}=\{a'\in S_0:G_{i,a'}\not\subseteq G_{j,a'}\}$. Choose integers $T_0=1$ and $T_{u+1}>J_0+LT_u+D+\log_2(2L)+1$ for $0\le u\le L$. Choose an integer $b_1>T_{L+1}$ and put $K_*=(L+2)b_1$. Draw an arrow $i\to j$ when $|F_{ij}|\le K_*$. If there were a directed cycle, for each selection outside the union of at most $L$ exceptional sets on its edges, all the groups along that cycle would be equal, by inclusion around the cycle. Their independent indicator vectors belong to the intersection of the spaces of any two successive vertices. Their distance would thus be at most $C+(2L+1)Q+LK_*$. Choose $G$ greater than this threshold. The directed graph is acyclic and has a sink $i$. Thus $|F_{ij}|>K_*$ for every other active $j$.
+
+For such a pair consider a substitution $e_{a'}+e_b$, where $a'\in F_{ij}$ and $b\in G_{i,a'}\setminus G_{j,a'}$. It exchanges the sole selected coordinate in its $i$-group for an unselected one. It vanishes on $W_i$. Restricted to $W_j$, it has a one in the distinct group indexed by $a'$ and, possibly, a second one in a different group. For a collection of $s$ such distinct origins these restrictions have rank at least $s/2$: view them as edges between groups, with a common extra vertex for a missing second group. The binary edge-incidence rank of a connected component is its number of vertices minus one, and deleting the extra vertex row preserves this rank in its component. Each component has at least two vertices and at least as many vertices as distinct origins. The claimed bound follows by summing ranks.
+
+Choose $b_1$ independent restrictions for each other active $j$, using distinct origins across the entire selection. This is possible by the rank bound and the definition of $K_*$, since fewer than $Lb_1$ origins have already been used. All selected swaps are disjoint in the original coordinates because they are in distinct $i$-groups. Let $E$ be their linear span. Every $g\in E$ satisfies $|a+g|=w$ and $g|_{W_i}=0$. The rank of restriction of $E$ to $V_i$ is at most $J_0$; to every other active $V_j$ it is at least $b_1$.
+
+Inactive indices must also be controlled: a swap could turn a formerly zero value into a nonzero one. For each inactive $j$ consider the rank of restriction of $E$ to $V_j$. Among the $L+1$ intervals $(T_u,T_{u+1}]$, some interval contains none of these ranks. Call inactive indices with ranks at most $T_u$ low, and the others high. Restrict $E$ to the common kernel of its maps to $V_i^*$ and to all the low inactive $V_j^*$. This costs codimension at most $J_0+LT_u$. Call the resulting subspace $E'$. The value of $f_i$ is unchanged by adding $E'$, and all low inactive values remain zero. Every other index has restriction rank on $E'$ greater than $D+\log_2(2L)$, by the threshold choices. A uniformly random $g\in E'$ gives a restriction of $a+g$ uniformly on an affine space of this dimension. Since $f_j$ is nonzero at at most $2^D$ restrictions, its probability of being nonzero is less than $1/(2L)$. Some $g$ makes all competing clusters zero. But $|a+g|=w<h$ and $f_i(a+g)=f_i(a)\ne0$, the required contradiction. This proves that every $f_i$ vanishes at all weights less than $h$.
+
+\emph{Step 4: granularity and cap.} An occupied $K_i$-coset of $\mu_i$ is contained in at least one supporting subgroup of cluster $i$. Every supporting subgroup $U$ of cluster $i$ has $d(U,V_i)\le D$. A term of a different cluster intersects this coset in at most $2^{h+C+2D-G}$ points, by the triangle inequality for $d$ and the upper bound on subgroup dimensions. The coset contains at least $2^{h-k-D}$ points. Increase $G$ so that $L2^{C+k+3D-G}<1$. Some point in the coset is uncovered by all other clusters. At that point $\mu_i=\mu$, and $\mu_i$ is constant on the coset. Therefore $2^h\mu_i$ has integer entries and inherits the cap. Finally each subgroup has dimension at least $h-k-D$, so every original term, after multiplication by $2^h$, has magnitude at most $2^{k+D}$. Summing at most $L$ terms gives the asserted bound. All choices of $G$ were finite and effective in $L,C,D$. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[Uniform finite decomposition at a fixed norm bound]\label{cor:uniform-trade}
+For every $M\ge1$ there are constants $L,C_*,B_*$ such that every trade of normalized volume at most $M$ and strength $h-1$ decomposes into at most $L$ actual trades of the same strength and affine rank at most $h+C_*$. Any prescribed multiplicity cap is inherited by the summands. The original trade itself has multiplicities at most $B_*$, regardless of strength or ground-set size. In particular
+\[
+ \mathcal T\cap[0,M]=\mathcal T_{B_*}\cap[0,M].
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{r:thm:input} and Lemma~\ref{r:lem:prune}, with $L=L(M)$ and $2^{B_0}>L^2$. All supporting dimensions are at most $h+LB_0$. For a cluster of internal distance at most $R$, its span has dimension at most $h+C(R)$, where $C(R)=LB_0+(L-1)R$. Its common kernel as in Lemma~\ref{r:lem:cluster} has codimension in its span at most $D(R)=L((L-1)R+L)$. Its span is within distance $D(R)$ of each term support. Set $q=\binom L2$, $R_0=1$, and choose $R_{j+1}>2R_j$ and $R_{j+1}>2D(R_j)+G(L,C(R_j),D(R_j))$, for $0\le j\le q$. There is an empty interval $(R_j,R_{j+1}]$ among the distances of all pairs of supports. Partition by distance at most $R_j$; the empty interval and triangle inequality ensure this is an equivalence relation. Omit zero clusters. Distinct cluster spans satisfy the hypothesis of Theorem~\ref{thm:separate-trades}. Apply it with $C=C(R_j)$, $D=D(R_j)$, and use $C_*=C(R_q)$ and $B_*=L2^{k+D(R_q)}$. The construction does not assert that the cluster norms sum exactly to the given norm; that additional property is needed below.
+\end{proof}
+
+\begin{theorem}[Closedness and exact derived sets of trade spectra]\label{thm:trade-closed}
+Let $\mathcal U=\mathcal T_B$ for any positive integer $B$, or $\mathcal U=\mathcal T$ without a cap. Include zero. Then $\mathcal U$ is closed and well-ordered, and
+\begin{equation}\label{eq:trade-derived}
+ \mathcal U^{(j)}=(j+1)\mathcal U^+\qquad(j\ge1).
+\end{equation}
+Its order type is $\omega^\omega$, and that of $\mathcal U\cap[0,m]$ is $\omega^{m-1}+1$ for integer $m\ge1$.
+\end{theorem}
+\begin{proof}
+Given a convergent sequence of trade norms, use the common length bound $L$, prune at their respective denominators, and pass to a subsequence with fixed term count and with each pair distance bounded or tending to infinity, as in Theorem~\ref{r:thm:compact}. The bounded-distance clusters have a fixed internal bound $R$. Their spans satisfy the bounds of the preceding corollary with $C(R)$ and $D(R)$, while cross-span distances tend to infinity. Omit zero clusters, passing to a subsequence with fixed nonzero cluster indices if necessary. Theorem~\ref{thm:separate-trades} makes every retained cluster an actual trade of the same class for all sufficiently large sequence indices. Lemma~\ref{r:lem:cluster} makes each cluster norm constant on a further subsequence. The limit is their sum by Lemma~\ref{r:lem:cancel}. Additive closure follows by parity padding to common strength and disjoint tagged embedding, which preserves any cap. This proves closedness. If the norms are distinct, at least two cluster norms are positive, since otherwise the total norm equals the unique positive constant (or zero). Thus $\mathcal U'\subseteq2\mathcal U^+$. The overlap construction of Lemma~\ref{r:lem:tradeoverlap} applies to every cap: at the sole intersection of the two supports the signs are opposite and their difference in absolute value is at most $B$. It yields the reverse inclusion. Equation \eqref{r:eq:sumderive} now gives \eqref{eq:trade-derived} inductively, using additivity and the minimum positive value one. Well-ordering is inherited from $\mathcal S_2$. The least point of the $j$th derived set is $j+1$, and the same argument as in Theorem~\ref{r:thm:spectrum} gives the stated ordinal types.
+\end{proof}
+
+\begin{theorem}[Finite decision at every binary norm]\label{thm:alltrade-decision}
+Given a nonnegative dyadic rational $x$ and a positive integer cap $B$ (or no cap), membership in the corresponding normalized trade spectrum is decidable. If $x\le M$ and $2^b x\in\Z$, there is a bound on both strength and ground-set size of a realizing trade, depending only on $M,b$ and not on the given cap.
+\end{theorem}
+\begin{proof}
+In the threshold recursion of Corollary~\ref{cor:uniform-trade}, additionally require $2q2^{-R_{j+1}}<2^{-\max(b,\beta_j)}$, where $\beta_j=(L-1)R_j+L$. This makes the norm equal to the sum of the cluster norms: by Lemmas~\ref{r:lem:cluster} and \ref{r:lem:cancel} their difference is less than the spacing of the dyadic grid containing both numbers. Hence each actual trade cluster has norm at most $M$ and affine-rank excess at most $C_*=C(R_q)$. Apply Theorem~\ref{c:thm:core} to each; its proof preserves any cap because it removes irrelevant coordinates of a parity-twisted polynomial without changing its absolute-value distribution. Each resulting norm is realized on at most $F(C_*,M)$ coordinates. Its strength is less than this bound. Pad to common strength by independent parity bits, then place at most $L$ such trades on disjoint coordinate blocks with distinct selector words. For instance, $2LF(C_*,M)+L$ coordinates suffice, including selectors. The resulting trade has norm exactly $x$ and retains the cap. Conversely any bounded table with the stipulated moment equations is a certificate. Enumerate the finitely many tables of total absolute mass at most $M2^h$ over the bounded cube sizes and strengths, testing all moment equations and the norm. The case $x=0$ is immediate.
+\end{proof}
+
+\begin{corollary}[Exact trade-intrinsic rank slope]\label{cor:intrinsic-rank}
+For a positive $x\in\mathcal U$, let $r_{\mathcal U}(x)$ be its maximum additive length in $\mathcal U^+$. Among realizations of norm $x$ and strength $t$, the maximum affine support rank is
+\[
+ r_{\mathcal U}(x)(t+1)+O_x(1)\qquad(t\longrightarrow\infty),
+\]
+with the constant allowed to depend on the chosen cap. By \eqref{eq:trade-derived}, the slope is exactly one plus the trade-intrinsic Cantor--Bendixson rank.
+\end{corollary}
+\begin{proof}
+The exact-norm threshold partition in Theorem~\ref{thm:alltrade-decision} has at most $r_{\mathcal U}(x)$ nonzero clusters. Their spans have dimension at most $h+C_*$ each, which gives the upper bound. For the lower bound realize a longest additive decomposition and pad each summand to common strength with private independent parity coordinates. Disjoint tagged embedding preserves the class and norm. Its affine direction space contains the direct sum of all private parity spaces, of dimension $r_{\mathcal U}(x)h-O_x(1)$. This works at every sufficiently large $h$.
+\end{proof}
+
+These conclusions separate two questions previously conflated by the lack of a closedness proof. The set of realized trade norms is now a closed additive submonoid, with its own exact derived-set formula and effective membership. The equality question compares two closed spectra. Corollary~\ref{c:cor:semi} shows that any failure occurs already at an isolated ambient norm. The finite bounds are not practical for a comprehensive exhaustive comparison; Theorem~\ref{thm:strict-spectrum} resolves the question instead by an analytic construction of isolated counterexamples.

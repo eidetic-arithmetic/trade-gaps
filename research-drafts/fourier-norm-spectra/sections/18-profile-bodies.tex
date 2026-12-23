@@ -1,0 +1,312 @@
+\section{Four-label profile bodies and the obstruction to a uniform classification}\label{sec:profile-frontier}
+
+Let $E$ be the label set. A profile has coordinates $d_I$ for $|I|\ge2$, and we extend it by $d_i=0$. Write $A^{\rm bin}_m$ for the common ambient body $A_\theta$ proved type-independent in Section~\ref{sec:general-binary-constants}. A partition arrangement is called neutral when every relative parity image is zero. Taking arbitrarily many copies of an equal-dimensional neutral arrangement and one copy of a fixed template puts its normalized profile in every $A_R$ with that number of labels. The same observation applies to limits of neutral profiles.
+
+\subsection{The complete four-label body}
+\begin{theorem}\label{thm:four-profile}
+For $|E|=4$ and every realized signature $R$,
+$A_R=A^{\rm bin}_4$. Their common body consists precisely of the points satisfying monotonicity on nonempty sets, $d_E\le1$, intersecting submodularity
+\[
+ d_S+d_T\ge d_{S\cup T}+d_{S\cap T}\qquad(S\cap T\ne\varnothing),
+\]
+and the six Ingleton inequalities
+\[
+ d_{ij}+d_{ik}+d_{il}+d_{jk}+d_{jl}
+ \ \ge\ d_i+d_j+d_{kl}+d_{ijk}+d_{ijl}
+ \qquad (\{i,j,k,l\}=E).
+\]
+In the eleven labelled nonsingleton coordinates its Lebesgue volume is
+\[
+ \boxed{\displaystyle \operatorname{vol}_{11}(A_R)=\frac{67}{42\,577\,920}.}
+\]
+The polytope has 77 vertices and 29 facets.
+\end{theorem}
+
+Necessity holds because annihilators of the supports have rank $c+d_I$ on nonempty $I$. The common additive constant cancels in each displayed inequality. We give a constructive sufficiency proof. It also describes the few intersection patterns responsible for this entire polytope.
+
+Allow unequal singleton dimensions temporarily and write $k_I$ for the desired intersection dimensions in common units. Put $v_J(I)=\mathbf1_{I\subseteq J}$ for nonempty $I,J\subseteq E$. These fifteen profiles are realized by one coordinate free just on $J$. They are neutral on every intersection. Define four more profiles $S_i$ and one profile $T$ by
+\[
+ S_i=\sum_{j\ne i}v_{ij}-v_i,\qquad
+ T=\sum_{\{i,j\}\subset E}v_{ij}-\sum_{i\in E}v_i .
+\]
+Thus $S_i$ has center dimension two, leaf dimensions one, and dimension one on center--leaf pairs only. The profile $T$ has singleton dimensions two, all pair dimensions one, and zero on larger sets.
+
+\begin{lemma}\label{lem:neutral-generators}
+The closed cone of neutral partition intersection dimensions contains all $S_i$ and $T$.
+\end{lemma}
+\begin{proof}
+For $3S_i$ take six coordinates split into pairs $B_0,B_1,B_2$ indexed cyclically. The center frees all six singly. Leaf $a$ has as free groups the two singletons of $B_a$ and the triple consisting of both coordinates of $B_{a+2}$ and the first coordinate of $B_{a+1}$. It pins the remaining coordinate to zero. Any two leaves are complementary three-spaces. Indeed after taking their four singleton vectors, their triple vectors project to a singleton and the full pair in the remaining two coordinates, which form a basis. Every free group has odd size, so every parity is the restriction of the sum of the six coordinates.
+
+For $T$ let $N\ge1$ and form a graph with vertices $(i,a)$ for $i=1,\ldots,4$ and $a\in\Z/N$. For each $i<j$ join $(i,a)$ to $(j,a+1)$. The $6N$ edges are the coordinates. At label $i$ identify the three incident bits at each vertex $(i,a)$, leaving all other edges free singly. Again every free group has odd size. One label has $4N$ free bits. For two labels, matching the selected vertices across their common edges gives $N$ five-edge groups, and the edges between the two unselected colours supply another $N$ singleton groups. For three selected colours $i<j<l$, the walk $i,j,l,i$ increases the sheet index by one. Their induced graph is connected, and every edge meets a selected colour. Hence all bits agree. This remains true with all four labels. Dividing the intersection dimensions by $2N$ gives singleton and pair entries exactly $2$ and $1$, and all remaining entries $1/(2N)$. Let $N$ tend to infinity.
+\end{proof}
+
+\begin{proof}[Constructive sufficiency in Theorem~\ref{thm:four-profile}]
+Given a proposed $d$, set $k_I=1-d_I$ for all nonempty $I$ and write $k=\sum_J b_J v_J$ by subset M\"obius inversion. We will use weights $x_i$ on the four $S_i$ and $y$ on $T$ and ask that every residual coordinate-atom weight be nonnegative. The weights at sizes three and four are already nonnegative by monotonicity and the cap. At pairs, intersecting submodularity gives
+\[
+ b_{ij}= k_{ij}-k_{ijk}-k_{ijl}+k_E\ge0 .
+\]
+At singletons the same inequality gives
+\[
+ b_i+b_{ij}=k_i-k_{ik}-k_{il}+k_{ikl}\ge0 .
+\]
+Finally Ingleton in the displayed orientation is exactly
+$b_i+b_j+b_{ij}+b_{kl}\ge0$ for complementary pairs. In fact
+\[
+ b_i+b_j+b_{ij}+b_{ab}\ge0
+ \qquad\text{for every pair }ab .
+\]
+If $ab$ meets $ij$, assign these two pair terms to their different endpoints in $ij$ and use the preceding singleton bounds; this includes $ab=ij$.
+
+Take $t_i=-b_i$ and
+\[
+ y=\max\bigl(0,\max_{ij}(t_i+t_j-b_{ij})\bigr),\qquad
+ x_i=\max(0,t_i-y).
+\]
+The preceding inequalities give $y\le\min_{ab}b_{ab}$ and
+$b_{ij}\ge\max(t_i,t_j)$. Since
+\[
+ x_i+x_j+y=\max(y,t_i,t_j,t_i+t_j-y)\le b_{ij},
+\]
+all residual pair coefficients are nonnegative. The residual singleton coefficients $b_i+x_i+y$ are nonnegative by construction. This proves the asserted nonnegative decomposition. Approximate its real coefficients by nonnegative rational weights, use the neutral realizations in Lemma~\ref{lem:neutral-generators}, and clear denominators by direct sums. The singleton dimensions tend to one in the chosen units. Add private singleton coordinates to bring each to the largest dimension. This costs a vanishing fraction of the scale and preserves neutrality and every nonsingleton intersection. Normalizing now gives $d\in A_0$, hence $d\in A_R$ for every realized $R$.
+\end{proof}
+
+\paragraph{Exact volume certificate.}
+Omit the cap and grade its pointed eleven-dimensional cone by $d_E$. Monotonicity implies every nonzero ray has positive grade. The rational-arithmetic calculation in \texttt{checks/10-profile-bodies/volume4.py} obtains 28 facets and 76 rays for this cone. Cutting at grade one adds the cap facet and gives a vertex on each ray in addition to the origin. In a triangulation into simplicial cones, let $u_1,\ldots,u_{11}$ be primitive integral column generators of a cell. Its contribution to eleven factorial times the ordinary volume is
+\[
+ \frac{|\det(u_1,\ldots,u_{11})|}{\prod_i (u_i)_E}.
+\]
+The checker enumerates the cells with Normaliz, recomputes their determinants by integer elimination and sums these fractions. It obtains $1005/16$. Homogenizing the compact polytope with a separate height and computing its multiplicity gives the same rational. Division by $11!$ gives the displayed volume. This is a labelled profile volume. The fourth-band trade counting coefficient further identifies sorted exponents having identical signed odd-part words. It is rational and computable by the finite chamber-union algorithm of Section~\ref{sec:local-effective-frontier}, since the four-label body is now explicit and the realized trade sign data are decidable by Lemma~\ref{lem:sign-signatures}. The numerical volume above precedes that identification.
+
+\subsection{A rational vertex with no finite neutral realization}
+\begin{theorem}\label{thm:unattained-tetrahedron}
+Let $d^*$ have $d^*_{ij}=1/2$ on every pair and $d^*_I=1$ for $|I|\ge3$. It is a vertex of the four-label polytope. It is realized by finite binary supports, but no finite partition arrangement of zero relative signature realizes it. If $4\mid h$, its minimum $\ell_\infty$ distance to a height-$h$ neutral trade profile is exactly $1/h$.
+\end{theorem}
+\begin{proof}
+The associated intersection vector is $T/2$. For $T$ the M\"obius coefficients are $-1$ at singletons, $1$ at pairs and zero elsewhere. In any nonnegative representation by the twenty generators above, the pair constraints force $y\le1$, while the singleton and pair constraints together force $y\ge1$ (for any $i,j$, $x_i,x_j\ge1-y$ and $x_i+x_j+y\le1$). All the other weights then vanish. Every point in the body has the nonnegative decomposition proved above, so a convex decomposition of $d^*$ would give a decomposition of $T/2$ on this single ray. The singleton normalization makes both endpoints equal. Finite binary witnesses are the kernels of $x_1,x_2,x_3,x_1+x_2+x_3$ in $\F_2^3$.
+
+Suppose an exact neutral partition witness exists. Its common height is $2n$, its pairs meet in dimension $n$, and its triples meet in zero. The first two supports span a space $W$ of dimension $3n$. Each of the other two is the direct sum of its intersections with the first two, hence lies in $W$. There is a functional $f$ on $W$ agreeing with every full parity $p_i$. Indeed $p_1$ and $p_2$ agree on their intersection and therefore glue; on either remaining support the two intersections generating it determine its parity. Project the original coordinates to a basis of $W^*$ chosen among coordinate evaluations. This identifies $W$ with $\F_2^{3n}$ and preserves every free group and its parity.
+
+Adjoin a root to the $3n$ coordinates. Represent the constraints of each label $i$ by a forest $F_i$ on these $v=3n+1$ vertices, taking a tree on each free group and on the pinned group together with the root. The forest has $n$ edges and $2n+1$ components. Any three forests together are connected since the corresponding triple intersection is zero. In particular each vertex is incident to edges of at least two colours.
+
+Write $\lambda_v$ for the coordinate coefficients of $f$ and give the root the unique coefficient for which the sum on all vertices is one modulo two. Every free component of $F_i$ has coefficient sum one, by the definition of full parity. There are $2n$ such components, so the root component also has sum one. Put $P=\{v:\lambda_v=0\}$ and $p=|P|$. For every component $C$ of any $F_i$ we therefore have
+\[
+ |P\cap C|\equiv |C|-1=|E(C)|\pmod2.
+\]
+In particular a point of $P$ can never be isolated in any colour. Counting incidences of vertices with colours containing an edge at them thus gives at least $2(v-p)+4p=6n+2+2p$ incidences.
+
+For the opposite bound, a nontrivial component with $e$ edges has $e+1$ vertices. For even $e$ this is at most $3e/2$. For odd $e$ it is at most $(3e+1)/2$, and the component contains a point of $P$. There are at most $p$ such odd components in each colour. Summing over components gives at most $(3n+p)/2$ incident vertices per colour, or $6n+2p$ in all. The two bounds contradict each other.
+
+For $4\mid h$ both the target and all height-$h$ profiles lie on the grid $h^{-1}\Z^{11}$. Exact realization has just been excluded, so their distance is at least $1/h$. The cyclic cover of Lemma~\ref{lem:neutral-generators} at $N=h/4$ attains that distance.
+\end{proof}
+
+\subsection{Rank cones as exposed faces in every band}
+Let $[k]$ have one additional label $0$. Write $\mathcal G_k$ for the closed cone generated by the rank functions $g(I)$ of unions of edge colours $I$ in finite graphs, using one colour per edge and allowing parallel edges. Thus $g(I)$ is the number of vertices minus the number of components, including isolated vertices. A distinguished root lets one write an edge as a binary incidence row with the root coordinate omitted. Write $\mathcal R_k^{(2)}$ for the closed binary subspace rank cone from Section~\ref{sec:local-effective-frontier}. A superscript $\le1$ cuts either cone at total rank at most one.
+
+Define $\pi(d)(I)=d_{\{0\}\cup I}$ for $I\ne\varnothing$, with rank zero on the empty set. Define a linear section $s$ by
+\[
+ s(r)_{\{0\}\cup I}=r(I)\quad(I\ne\varnothing),\qquad
+ s(r)_I=r(I)\quad(I\subseteq[k],\ |I|\ge2).
+\]
+\begin{theorem}\label{thm:anchored-retract}
+For every realized $R$ and $\theta$ on $k+1$ labels,
+\[
+ \pi(A_R)=\mathcal G_k^{\le1},\qquad
+ \pi(A_\theta)=(\mathcal R_k^{(2)})^{\le1}.
+\]
+In each case $s$ maps the entire right side back into the body. Its image is the exposed face given by $d_{0I}=d_I$ for $|I|\ge2$, where $0I=\{0\}\cup I$.
+\end{theorem}
+\begin{proof}
+In the ambient model choose equal-dimensional supports. On the $h$-dimensional anchor $U_0$, the annihilators of $U_0\cap U_i$ have normalized joint ranks $d_{0I}$. In a partition anchor use one coordinate per free group. Each other label imposes coordinate identifications or zero constraints on those $h$ bits. These are edge rows, with zero constraints represented by an edge to the root. Their union has the claimed graphic rank. Direct sums and closure preserve these upper inclusions.
+
+For the ambient section start with subspaces $V_i\subseteq W^*$ and $H=\dim W\ge\dim\sum V_i$. On the common core $W$ take $L_i=V_i^\perp$. Make the anchor a copy of $W$ and give label $i$ exactly $a_i=H-\dim L_i$ private dimensions in addition to $L_i$. Every nonsingleton intersection is a copy of the intersection of its participating core kernels. Thus its codimensions are $s(r/H)$, where $r$ is the given unnormalized rank. Trivial characters suffice.
+
+For a graphic rank $g$, identify one vertex in each full-graph component to the common root. This preserves every subset rank, since the spans of edge rows from the initially disjoint components remain independent after deletion of the root coordinate. Add isolated vertices as needed, giving $H\ge g([k])$ nonroot vertices. Now $W=\F_2^H$. On the core, $L_i$ identifies coordinates within monochrome components and pins the root component. Let $e_i$ count its free groups of even size. Then $e_i\le a_i=g(i)$: each such group of size $b$ consumes $b-1\ge1$ independent constraints.
+
+For each even group $B$ of label $i$ choose a representative coordinate $b$. Add a coordinate $q_{i,B}$ which is a new independent free bit on label $i$ and copies coordinate $b$ on the anchor and every other label. Give $i$ also $a_i-e_i$ ordinary private bits, zero on all other labels. All spaces remain partition spaces of dimension $H$. On a nonsingleton intersection the new coordinates are uniquely fixed by its core values, even when the owner label is present, since another label fixes its copy. Conversely every point of the corresponding core intersection extends. The full parity on the anchor is the sum of the original $H$ bits. On label $i$, evaluated on such an intersection, the ordinary private bits vanish. Each even free group contributes its value twice, once from its own free bit and once from $q_{i,B}$; each odd group contributes once. This is exactly the sum of the original core bits as well. Copies owned by other labels are attached to existing groups and do not add parity terms. This realizes $s(g/H)$ with zero relative signature.
+
+For either cone, approximate a conic combination by rational weights with common denominator $D$ and realize the resulting integer sum by direct sum. If necessary enlarge the ambient height to the maximum of $D$ and the realized total rank. For a limit of total rank at most one, these heights divided by $D$ tend to one (take a sequence of rational approximations with vanishing error). The section constructions and a fixed signature template therefore give the lower inclusions throughout the closed slices. Finally each $d_{0I}-d_I$ is nonnegative. The zero set of the sum of these differences is exposed, and its coordinates are exactly $s(\pi(d))$.
+\end{proof}
+
+\subsection{A fixed rank test for the whole body in any band}
+For $|E|=m$, set
+\[
+ Q_m(d)(\varnothing)=0,\qquad Q_m(d)(I)=m-1+d_I\quad(I\ne\varnothing).
+\]
+There is no free offset parameter in this test. For the trade version take a finite rooted graph, with edges labelled by colours in $E$. For a set $I$ retain only its colours. For a component $C$ of the retained graph disjoint from the root and $i\in I$, let $n_i(C)$ be the number of components of the colour-$i$ graph within $C$, counting isolated vertices. Say that the graph satisfies $R$ if, for all such $I,C$ with $|I|\ge2$,
+\[
+ (n_i(C)\bmod 2)_{i\in I}\pmod{\langle\mathbf1_I\rangle}\ \in R_I .
+\]
+Let $\mathcal G_{m,R}$ be the closed cone of union ranks of the finite graphs satisfying these component tests.
+
+\begin{proposition}\label{prop:whole-rank-slice}
+In the cube $0\le d_I\le1$, membership in $A_\theta$ is equivalent to $Q_m(d)\in\mathcal R_m^{(2)}$. Membership in $A_R$ is equivalent to $Q_m(d)\in\mathcal G_{m,R}$. For the maximal signature $R_I=\F_2^I/\langle\mathbf1_I\rangle$ the latter cone is the ordinary coloured-graphic rank cone $\mathcal G_m$.
+\end{proposition}
+\begin{proof}
+Start with $m$ equal $h$-spaces. In the ambient model their sum has dimension at most $mh$, so embedding in dimension $mh$ gives annihilator ranks $hQ_m(d)$. For trades, project onto a subset of the original coordinates forming a basis of the dual of the sum. This projection is injective on the whole sum and hence preserves all intersections. On each support every free group retains some coordinate, so its full parity is preserved as well. Pad with identically zero coordinates up to $mh$. Express each support by a spanning tree of identifications in each free group and edges to the root for pinned coordinates, using that support's label as edge colour. Union ranks are the desired annihilator ranks. The indicator vector of a free component $C$ on intersection $I$ has parity $n_i(C)\bmod2$ on label $i$, since exactly those monochrome free groups in $C$ are turned on. Those indicators form a basis of the intersection. This proves necessity and explains the component test.
+
+Conversely, approximate $Q_m(d)$ by joint ranks divided by integers $D$ using rational approximations and direct sums. In the graphic case take rooted sums, which preserve the component tests and add ranks. Embed the resultant dual linear representation in dimension $H=\max(mD,r(E))$, where $r$ is the unscaled rank. In the graphic case obtain the same dimension by identifying one vertex from each full-graph component disjoint from the root with the root, then adjoining isolated vertices. The identifications preserve every union rank by the one-vertex gluing formula. For each union of colours, they pin certain formerly free components; surviving free components keep the same monochrome counts. Each isolated vertex contributes diagonal parity. Thus the component tests persist. In both cases $H/D\to m$. The annihilator spaces have dimensions $H-r(i)=D+o(D)$, and all their intersections have dimensions $D(1-d_I)+o(D)$. Equalize singleton dimensions by private bits and normalize. In the graphic model the resulting actual relative images are contained in $R$, so appending a fixed template of exact signature $R$ after arbitrarily many copies gives membership in $A_R$. This proves both converses.
+\end{proof}
+
+In particular the six-label ambient body has an explicitly characterized 31-dimensional face: apply the five-variable inequalities of \cite{DFZfive} to the $31$ anchor coordinates and impose the section equalities. Its dimension is 31 because the ranks of one shared line on any nonempty subset of the five labels span the rank-function space, by Boolean inversion. In every band $m\ge4$ the face given by $d_{1i}=0$ for $i>4$ is the entire four-label body with label 1 repeated. Indeed replacing one equal-height space by a second changes the dimension of its intersection with any other fixed intersection by at most their pair codimension. The assertion follows on passing to limits; conversely duplicate the first label of the neutral four-label realizations and adjoin the desired template. This also evaluates the volume of those faces in their inherited independent integer coordinates.
+
+\begin{corollary}\label{cor:five-trade-face}
+For each five-label trade signature the exposed face of Theorem~\ref{thm:anchored-retract} is the full normalized four-variable binary rank cone. In its fifteen independent rank coordinates its volume is
+\[
+ \frac{137}{10\,461\,394\,944\,000}.
+\]
+\end{corollary}
+\begin{proof}
+Every one of the 35 extreme four-variable linear-rank rays is a finite coloured-graphic ray. Here are graph representatives up to permutations. A single edge present in any nonempty set of colours gives the rank-one cases (use parallel copies). Take the three edges of a triangle as distinct colours, with the fourth colour empty, a parallel copy of the first, or copies of the first two edges. The uniform rank-two case on four colours is represented at scale two on $\Z/5$: colour $a$ has the edges $\{a-1,a+1\},\{a-2,a+2\}$. Two colours together give a spanning path, since the two reflections generate a translation by a nonzero residue. For the uniform rank-three case take a four-cycle with separate edge colours. Finally use root edges to three distinct vertices as individual colours, and put a two-edge path among the three nonroot vertices in the fourth colour. This gives ten permutation classes, including the four rank-one classes. The checker \texttt{rankface.py} verifies that their primitive rank vectors and permutations exhaust the extreme rays of the Shannon--Ingleton cone: it enumerates the cone from the four elemental monotonicity rows, the 24 elemental submodularity rows and the six Ingleton rows, and compares the two integer vector sets exactly. Thus $\mathcal G_4=\mathcal R_4^{(2)}$; in particular the reverse inclusion here already holds with finite generators. Apply the anchored-face theorem. Grading by total rank, the checker sums the determinants of 376 simplicial cells with the grade denominators as above, obtaining normalized volume $137/8$. Division by $15!$ gives the result.
+\end{proof}
+
+\begin{corollary}\label{cor:all-profile-volumes}
+For either labelled body $A$ in any band $m\ge5$, put $q=2^m-m-1$ and $V_4=67/42\,577\,920$. Then
+\[
+ \frac{1}{q!}\ \le\ \operatorname{vol}_q A\ \le\
+ \frac{1}{q}\, V_4^{m(m-1)/12}.
+\]
+\end{corollary}
+\begin{proof}
+The body contains the origin, $\mathbf1$, and $\mathbf1-v_J$ for every proper $J$ of size at least two, by the neutral shared and private bit constructions of Section~\ref{sec:general-binary-constants}. These form an integral simplex of determinant one, since subtracting the $\mathbf1$ column leaves the subset zeta basis up to signs. For the upper bound fix $d_E=t$. All other coordinates lie in $[0,t]$. After division by $t>0$, every four-label subprofile satisfies the homogeneous inequalities of Theorem~\ref{thm:four-profile} and the unit cap, hence belongs to the four-label body. For independent uniform coordinates on the other $q-1$ indices, each such constraint has probability $V_4$. Any coordinate occurs in at most $D=\binom{m-2}{2}$ of the constraints, the maximum being attained by a pair. The product integral of the constraint indicators is at most the product of their $L^D$ norms. This form of generalized H\"older follows by integrating one coordinate at a time, applying H\"older with exponent $D$ to the factors depending on it and adding constant factors equal to one as needed. Thus the slice volume is at most $t^{q-1}V_4^{\binom m4/D}$. Integration from zero to one proves the bound.
+\end{proof}
+
+\subsection{Same-band equivalence for ambient polyhedrality}
+The equal-height condition and the loss of the singleton coordinates might appear to remove some of the difficulty of the linear-rank cone. At fixed $m$ these two problems have exactly the same polyhedrality status. No additional label is needed.
+
+Let $e(I)=1$ for $I\ne\varnothing$ and $e(\varnothing)=0$. Let $\Gamma_m^{\le1}$ denote the rational polytope of monotone submodular set functions $r$ with $r(\varnothing)=0$, $r(E)\le1$. For $m\ge2$ and $r\in\Gamma_m^{\le1}$ put $b=m-1$ and
+\[
+ p(I)=r(I)+\sum_{i\in I}(1-r(i)),\qquad
+ F_m(r)_I=\frac{p(I)-1}{b}\quad(|I|\ge2).
+\]
+The singleton values of $p$ are one. Monotonicity and subadditivity give $1\le p(I)\le |I|$ on nonempty sets.
+
+\begin{lemma}[Cancelling a constant on all nonempty ranks]\label{lem:rank-cancellation}
+If $p$ is a polymatroid and $c\ge0$, then $p+c e\in\mathcal R_m^{(2)}$ if and only if $p\in\mathcal R_m^{(2)}$.
+\end{lemma}
+\begin{proof}
+Adding a common summand proves the reverse implication by scaling and taking limits. Suppose the normalized ranks of spaces $A_i$ at integer scales $D\to\infty$ approach $p+ce$. For $i\ne j$ we have
+\[
+ D^{-1}\dim(A_i\cap A_j)\to c+p(i)+p(j)-p(ij)\ge c.
+\]
+If $c>0$, choose integers $t$ with $t/D\to c$ lying sufficiently far below both $\lfloor cD\rfloor$ and the smallest of these pair dimensions. For example subtract $2+\lceil\log_2\binom m2\rceil$ from their minimum. For large $D$ there is a linear map $L$ from the whole ambient space to $\F_2^t$ surjective on every pair intersection. Indeed a random map fails on an $s$-space with probability at most $(2^t-1)2^{-s}$, by testing nonzero linear functionals of the target. Sum over pairs. For $c=0$ use $L=0$.
+
+Put $H=\ker L$. For every nonempty $I$,
+\[
+ \sum_{i\in I}(A_i\cap H)=\Big(\sum_{i\in I}A_i\Big)\cap H.
+\]
+To add a new space $B=A_j$ to a previous nonempty sum $A$, its intersection $A\cap B$ contains a pair intersection, so maps onto the target. For $a+b\in H$ choose $z\in A\cap B$ with $Lz=La$; then $a-z$ and $b+z$ both lie in $H$. This proves the formula inductively. Every nonempty sum maps onto the target, including a singleton since $m\ge2$. Thus all nonempty ranks drop by exactly $t$. Normalization gives $p$ in the closed binary cone.
+\end{proof}
+
+\begin{theorem}\label{thm:same-band-equivalence}
+For every fixed $m\ge2$,
+\[
+ (\mathcal R_m^{(2)})^{\le1}
+   =\{r\in\Gamma_m^{\le1}:F_m(r)\in A_m^{\rm bin}\}.
+\]
+Consequently $A_m^{\rm bin}$ is a polytope if and only if $\mathcal R_m^{(2)}$ is polyhedral. The equivalence holds also with rational polyhedrality on both sides.
+\end{theorem}
+\begin{proof}
+The modular summands $a_i=1-r(i)$ can be added privately, so $r\in\mathcal R_m^{(2)}$ implies $p\in\mathcal R_m^{(2)}$. Conversely suppose spaces have normalized ranks tending to $p$ at scales $D$. The private dimension of label $i$, the dimension of its image modulo the sum of all other spaces, divided by $D$ tends to
+\[
+ p(E)-p(E\setminus i)=a_i+r(E)-r(E\setminus i)\ge a_i .
+\]
+Remove from $A_i$ a private complementary summand of dimension the minimum of its private dimension and $\lfloor D a_i\rfloor$, retaining its full intersection with the sum of the others. These removals subtract their dimensions additively from every participating sum: projecting any relation onto the quotient by all spaces other than $A_i$ forces its removed $i$ component to vanish. This holds simultaneously for all labels. Normalized ranks now tend to $r$.
+
+Finally $b Q_m(F_m(r))=p+(b^2-1)e$. Apply Lemma~\ref{lem:rank-cancellation}, conic scaling and Proposition~\ref{prop:whole-rank-slice} to obtain the displayed equivalence. Its right side is an affine preimage intersected with a rational polytope. The bounded slice generates the whole rank cone. In the other direction Proposition~\ref{prop:whole-rank-slice} presents the body as the intersection of a cube with an affine preimage of that cone. Both operations preserve polyhedrality and rational polyhedrality.
+\end{proof}
+
+\subsection{Exact symmetric sections and a trade obstruction}
+Write the coordinates of a permutation-invariant profile as $d_I=z_{|I|}$ with $z_1=0$.
+\begin{theorem}\label{thm:symmetric-section}
+For every $m\ge2$ the symmetric section of the ambient body is the $(m-1)$-simplex
+\[
+ z_2-z_1\ge z_3-z_2\ge\cdots\ge z_m-z_{m-1}\ge0,\qquad z_m\le1.
+\]
+Its volume in $(z_2,\ldots,z_m)$ is $1/((m-1)!)^2$. Its nonzero vertices are
+\[
+ z^{(r)}_j=\frac{\min(j,r)-1}{r-1},\qquad 2\le r\le m.
+\]
+For $r\ge3$, the vertex $z^{(r)}$ is excluded from every trade body if $r(m-r+1)>2m$. If $r(m-r+1)=2m$, it has no exact finite trade realization of any signature.
+\end{theorem}
+\begin{proof}
+Monotonicity and intersecting submodularity force the displayed inequalities, using two $j$-sets meeting in $j-1\ge1$ labels. Successive increments have Jacobian one, and ordering them cuts the ordinary unit simplex into $(m-1)!$ equal-volume chambers. The vertices listed are obtained by taking the first $r-1$ increments equal and the rest zero, or taking all increments zero. For the nonzero vertices use $m$ distinct field elements in a finite binary extension and their Vandermonde columns of height $r$. The corresponding hyperplane intersections have extension-field dimensions $r-\min(j,r)$. Restrict scalars to $\F_2$ and normalize. Common identical supports give the origin.
+
+For the trade obstruction, suppose a sequence of finite arrangements tends to this vertex and write $n=h/(r-1)\to\infty$, repeating arrangements if necessary. Each $s$-fold intersection has dimension $(r-\min(s,r))n+o(n)$. The dimension of the span $W$ of all supports is $rn+o(n)$. Indeed the first two have sum of that dimension. For each remaining support $U_j$, the sum of $U_j\cap U_1$ and $U_j\cap U_2$ inside it has dimension $2(r-2)n-(r-3)n+o(n)=(r-1)n+o(n)$, using $r\ge3$. Thus adjoining the other finitely many supports adds $o(n)$ dimensions. In an exact realization the same equations hold with all error terms zero.
+
+Project onto a basis of $W^*$ among original coordinates and adjoin the root. On the resulting $v=rn+1+o(n)$ vertices, colour $i$ needs a forest with $n+o(n)$ edges. The total number of incidences between vertices and colours with a nonisolated edge there is at most $2mn+o(n)$. For each $r$-set of colours the union has $1+o(n)$ components, because its intersection has dimension $o(n)$. A vertex incident with fewer than $m-r+1$ colours is isolated in some such union. Consequently all but $o(n)$ vertices are incident with at least $m-r+1$ colours. This gives $r(m-r+1)\le2m$. In an exact realization every $r$-colour union is connected, so every vertex has at least $m-r+1$ incidences. The required bound becomes $(rn+1)(m-r+1)\le2mn$, impossible also in the equality case.
+\end{proof}
+
+\begin{theorem}[Which symmetric vertices survive the trade constraints]\label{thm:symmetric-trade-vertices}
+At maximal relative signature all the ambient symmetric vertices $z^{(r)}$ belong to the trade body through six labels. At $m\ge7$ precisely $r=2,m-1,m$ belong. At zero relative signature all belong through four labels, precisely $r=2,3,m$ belong for $m=5,6$, and precisely $r=2,m$ belong for $m\ge7$. The origin belongs in all cases.
+
+In particular the permutation-invariant sections for the maximal signature in bands five and six are the full ambient simplices with respective volumes $1/576$ and $1/14\,400$. The neutral bodies are strictly smaller. Five is the first band where two realized trade signatures have different closed bodies.
+\end{theorem}
+\begin{proof}
+At every band $r=2$ is realized neutrally by private directions, and $r=m$ by the $m$ coordinate hyperplanes. For $r=m-1\ge2$, use a cycle on $m$ vertices with one edge of each colour and pin one vertex as root. The annihilator of each edge row is a partition direction. These edge rows have rank $\min(j,m-1)$ on every $j$-set. This gives the desired profile, which belongs to the maximal body by adjoining a maximal template after scaling. For $m\ge7$ and $3\le r\le m-2$ the preceding obstruction applies since $r(m-r+1)\ge3(m-2)>2m$.
+
+Two graph covers give the remaining positive cases. For $(r,m)=(3,6)$ use a triangle with each edge doubled, and for $(4,6)$ use $K_4$. Give the six edges distinct colours, orient them arbitrarily and give them distinct voltages $1,2,4,8,16,32$. On the $rN$ coordinate vertices $(v,a)$ for $a\in\Z/N$, an oriented base edge $uv$ of voltage $w$ gives the matching $(u,a)(v,a+w)$ of its colour. Here $N$ runs through primes larger than 63. A label identifies bits along its matching and leaves the rest free. A tree component of any base subgraph gives $N$ components upstairs; a component containing a cycle gives one. Indeed a simple cycle has nonzero signed voltage of absolute value at most 63, generating the sheet group. Any $j\le r$ edges in the respective base graph form a pseudoforest (each component has at most one cycle), so that exactly $r-j$ components are trees, counting isolated vertices. Every subset with $j\ge r$ leaves no tree component: at $r$ it is a connected unicyclic graph, and adding edges preserves connectivity. Thus singleton height is $(r-1)N$ and all intersection dimensions are $(r-\min(j,r))N+O(1)$. This settles both vertices in the maximal body. Restricting the doubled triangle to any five colours gives the rank-three vertex there as well.
+
+The doubled triangle is neutral. For two nonparallel base edges, each component upstairs is a path on three vertices with one matched pair of each participating colour. For parallel edges the two matchings on their common two sheets give an alternating cycle, on which the two parities agree; the unused sheet is free singly for both. Agreement for every pair implies agreement on every larger intersection.
+
+For the remaining neutral exclusions we prove the necessary bound
+\[
+ r\ \le\ m\max\left(\frac{3}{2k},\frac1k+\frac1{\max(k,r)}\right),
+ \qquad k=m-r+1,\quad r\ge3.                           \tag{*}
+\]
+Use the forests in the proof of Theorem~\ref{thm:symmetric-section}. All but $o(n)$ vertices are active in at least $k$ colours, where active means incident with a forest edge of that colour. At an active vertex of colour-degree $a$, charge $1/a$ to each of its active colours. The total charge is $rn+o(n)$. Consider a component in a single-colour forest on $s\ge3$ vertices. Away from exceptional vertices its charge is at most $s/k\le 3(s-1)/(2k)$. Exceptional-vertex charges contribute $o(n)$ in total.
+
+A two-vertex component $\{x,y\}$ disjoint from the root must meet active vertices of every other colour. Otherwise its indicator lies on the pair intersection and has parity one for the component colour and zero for the other colour, which frees the two bits separately. Consequently the two endpoint degrees $a,b$ satisfy $a+b\ge m+1$. Away from exceptional vertices $a,b\ge k$, whence
+\[
+ 1/a+1/b\le 1/k+1/\max(k,m+1-k).
+\]
+For $2k\ge m+1$ use $2/k$; otherwise the maximum is attained at $k,m+1-k$ by convexity on the line of minimum sum. Two-vertex components that meet an exceptional vertex or the root contribute $o(n)$ in total. There are $n+o(n)$ forest edges per colour, and each component of size $s$ consumes $s-1$ of them. The per-edge charge bounds give $(*)$.
+
+For $r=m-1$ and $m\ge5$ its right side is $3m/4<m-1$. For $(m,r)=(6,4)$ it is $7/2<4$. Together with the preceding incidence exclusion and the four-label theorem these cases exhaust the list. In the five-label case the cycle vertex would require four units of total vertex charge per scale, while the neutral bound allows only $15/4$. Since one closed body contains that vertex and the other excludes it, the bodies differ. Through four labels they agree by Theorem~\ref{thm:four-profile} and restriction (or by duplicating labels in its neutral constructions).
+\end{proof}
+
+The six-label rank-three vertex is consequently another explicit limiting profile. Its approximants can have zero signature, while no finite trade of any signature realizes it. The six-label rank-four vertex belongs to the maximal body and is outside the neutral body, and likewise has no exact finite trade realization. The seven-label rank-three obstruction in Theorem~\ref{thm:symmetric-section} applies even though the uniform matroid has linear representations over every characteristic after scaling.
+
+\begin{corollary}[A quantitative five-label gap]\label{cor:five-profile-gap}
+The five-cycle profile $u=z^{(4)}$ at $m=5$ has $\ell_\infty$ distance at least $1/522$ from $A_0$. For every $m\ge5$ the maximal-signature body has strictly larger labelled volume than the neutral body.
+\end{corollary}
+\begin{proof}
+For a finite neutral profile at height $h=3n$, let $e=h\|d-u\|_\infty$. Pair dimensions differ from $2n$ by at most $e$, triple dimensions from $n$ by at most $e$, and fourfold dimensions are at most $e$. The span of the first two spaces has dimension between $4n-e$ and $4n+e$. Each of the remaining three spaces contributes at most $3e$ further dimensions, by adding its two intersections with the first two. Thus the whole span has dimension $w$ between $4n-e$ and $4n+10e$. Each monochrome forest has $w-3n\le n+10e$ edges. Each four-colour graph has at most $1+e$ components, so at most $5(1+e)$ vertices in the rooted graph of order $w+1$ are active in fewer than two colours.
+
+Charge only vertices active in at least two colours, one unit per such vertex divided across its colours. In a component of size $s\ge3$ this charge is at most $s/2\le3(s-1)/4$. On a two-vertex component away from the root the charge is at most $3/4$ by the endpoint bound in $(*)$; if only one endpoint is charged its contribution is at most $1/2$. A two-vertex component at the root can exceed the allowance by at most $1/4$ in each colour. Hence
+\[
+ 4n-e+1-5(1+e)\le\tfrac{15}{4}(n+10e)+\tfrac54,
+ \qquad n\le174e+21 .
+\]
+Repeating this particular arrangement arbitrarily many times removes the additive constant. Since $h=3n$, the normalized gap follows, and passes to the closure. Repeating labels in the five-cycle gives a point of the maximal body in every larger band. Restriction of any neutral arrangement to the first five labels is neutral, so this point retains the gap. The maximal body contains the neutral body by the template argument. Both have full dimension. A full-dimensional compact convex body with a point outside a closed convex subset has a positive-volume part outside that subset: move the point slightly toward an interior ball. This proves strictness.
+\end{proof}
+
+\subsection{An undecidable rational membership problem}
+\begin{theorem}\label{thm:profile-undecidable}
+With the band $m$ as part of the input, rational membership in $A^{\rm bin}_m$ is not recursively enumerable. The same holds for trade bodies with the single prescribed rule $R=0$ at every band, and indeed for any computably specified sequence of realizable signatures. Consequently no algorithm outputs an exact rational half-space or vertex description for all bands of either family.
+\end{theorem}
+
+The field and the restriction to graphic rows both matter in transferring undecidability. We supply the transfer. The group and partial Dowling geometry results used below are Theorems 2.11, 9.5, 9.11 and 9.17 of K\"uhne and Yashfe \cite{KY} (arXiv version 3).
+
+\begin{lemma}\label{lem:dowling-sandwich}
+There is a fixed finitely presented group with undecidable word problem and an effective map taking a word $w$ to a finite list of rank-three matroids. If $w=1$, none of their rank functions belongs to the closed binary rank cone on its ground set. If $w\ne1$, at least one belongs to the closed coloured-graphic rank cone.
+\end{lemma}
+\begin{proof}
+Take the finitely presented torsion-free sofic group of \cite[Theorem 2.11]{KY}. Adjoin a generator for $w$ and triangularize the presentation effectively, then form the extended subordinate set of partial Dowling geometries with that generator distinguished, as in \cite[Lemma 9.14, Definition 9.15 and Theorems 9.16--9.17]{KY}. The list is finite and effective. If $w=1$, their converse, Theorem 9.17, excludes an almost-multilinear realization over any field. For a matroid, membership in the closed binary cone is exactly this limiting rank condition over $\F_2$: approximate conic weights by rationals with a common denominator and use direct sums.
+
+Suppose $w\ne1$. In the existence argument identify the generator symbols representing the same group element and complete the triangular relations by the triples genuinely equal to the identity. This choice lies in the effective list; computing the true equivalences is unnecessary. To obtain graphic ranks we strengthen the affirmative construction to permutation matrices over $\F_2$. Choose a sofic approximation on successively larger finite sets with errors tending to zero. Each word $u$ in the finitely many generator comparisons and triple tests evaluates to a permutation $\sigma_u$ of $N$ points. If $u=1$, it fixes $N-o(N)$ points. Otherwise $u^j\ne1$ for all $j\ge1$ by torsion-freeness. For any fixed $L$ every $\sigma_u^j$, $1\le j\le L$, fixes $o(N)$ points. This follows by including the relevant products and powers in the finite approximation. The points in cycles of length at most $L$ are contained in the union of those fixed sets. Longer cycles contribute at most $N/(L+1)$ cycles. Taking first the limit superior in $N$ and then $L\to\infty$ gives $o(N)$ cycles. Over every field the nullity of $1-P_\sigma$ for a permutation matrix is the number of cycles, since its kernel consists of the orbit-constant vectors. Thus the normalized rank distances in the three hypotheses of \cite[Theorem 9.11]{KY} tend to the required zero or one over $\F_2$. The actual completed presentation fixes a single matroid along the sequence.
+
+In the explicit construction in the proof of their Theorem 9.11 the three basis maps are the projections from $(\F_2^N)^3$, and every other map is $x\mapsto x_j-P_\sigma x_i$. The rows of a basis map are root edges, and the other rows are edges of a matching between two sheets of $N$ vertices each. Give all rows of each map the same colour. Stacking the maps of a set of labels computes exactly its coloured-graph rank. By their approximate representation theorem (Theorem 9.5 and its joint-rank criterion, Lemmas 9.9--9.10), these ranks divided by $N$ tend to the rank of the selected matroid on every subset. This proves the graphic assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile-undecidable}]
+For each matroid $M$ of Lemma~\ref{lem:dowling-sandwich} query the rational point $s(r_M/3)$ from Theorem~\ref{thm:anchored-retract}. If $w=1$, none belongs even to the ambient body. If $w\ne1$, at least one belongs to every trade body on its labels as well as to the ambient body. If positive membership could be semidecided, run the finite list of tests concurrently: some test would halt exactly for the nontrivial words. The trivial words of a finitely presented group are recursively enumerable by enumerating proofs from its relators. Together the two procedures would decide its word problem. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:nonattained-profile}
+In some finite band there is a rational profile in every trade and ambient body on those labels which no finite equal-height binary arrangement realizes. Such examples exist at every larger band. Consequently in these bands the bodies cannot be convex hulls of finitely many genuine normalized profiles.
+\end{corollary}
+\begin{proof}
+Exact finite binary realizability of the equal-height query points is recursively enumerable by listing finite binary matrices and checking ranks. If every nontrivial word in the reduction had even one exactly realizable query, this would again semidecide nontriviality. Hence some nontrivial word has none, whereas one of its queries lies in all the stated bodies. Repeating a label preserves membership for this witness: the graphic construction gives neutral approximants, to which one can append any fixed template. Restricting an exact realization to the old labels would give a forbidden realization. Finally a rational point in a convex hull of finitely many rational profiles admits rational convex coefficients. Clearing heights and denominators gives a finite equal-height binary direct sum.
+\end{proof}
+
+This result concerns exact membership as the number of labels varies. A rational polytope may have a vertex which occurs only as a limit of actual profiles. Thus the argument leaves open polyhedrality of individual higher-band bodies, including the full six-label ambient and five-label trade bodies, and does not determine their volumes.

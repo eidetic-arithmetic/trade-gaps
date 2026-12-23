@@ -1,0 +1,7 @@
+Equal and reversed differences and sign surpluses verified through 12 labels.
+Direct four-label Walsh test (cap-three marker=False): 11 bits, height 7, mass ratio 109/32, peak 4, 6 negative and 5 positive terms.
+Direct four-label Walsh test (cap-three marker=True): 5 bits, height 4, mass ratio 19/8, peak 3, 6 negative and 5 positive terms.
+Quadratic slice: exact square sums, eight-sign moments, and all 256 circuit signings verified.
+Parity lift: all 4608 signed-flat pairs preserved mass and divisibility.
+All three overlap constructions at five halves verified for heights 5 through 10.
+All 1792 norm-three-halves ternary tables on the three-cube matched the weight profiles.

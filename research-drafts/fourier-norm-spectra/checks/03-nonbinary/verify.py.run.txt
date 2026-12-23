@@ -1,0 +1,11 @@
+Exact Taylor coefficient checks: 288
+Direct finite group intersection identities: 9
+Independent scale box primes=(3,), phase=3: 64 distinct values; min log10 separation=-502.585
+Independent scale box primes=(2,), phase=4: 64 distinct values; min log10 separation=-317.286
+Independent scale box primes=(5,), phase=5: 64 distinct values; min log10 separation=-736.112
+Independent scale box primes=(2, 3), phase=3: 4096 distinct values; min log10 separation=-348.776
+Odd prime-power phase count example: 1860 distinct losses
+Uniform phase expansion checked for p=3, a=2
+Uniform phase expansion checked for p=5, a=2
+Uniform phase expansion checked for p=7, a=1
+All finite checks passed.

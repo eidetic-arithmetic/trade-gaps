@@ -1,0 +1,16 @@
+Directional rank identities: 4489
+Greedy XOR core checks: 500
+Distinct-origin swap rank checks: 4000
+Restricted-rank checks: 500
+Exact dyadic triple sign checks: 672
+Relative phase cosets: 11
+Exact third-band parity cube constructions: 16
+t= 16, one-family lattice count=       448, ratio=0.00683594, limit=0.01041667
+t= 32, one-family lattice count=      8960, ratio=0.00854492, limit=0.01041667
+t= 64, one-family lattice count=    158720, ratio=0.00946045, limit=0.01041667
+t=128, one-family lattice count=   2666496, ratio=0.00993347, limit=0.01041667
+t=256, one-family lattice count=  43696128, ratio=0.01017380, limit=0.01041667
+Separated signed-binary profiles, t=24: 0
+Separated signed-binary profiles, t=40: 2400
+Separated signed-binary profiles, t=64: 67760
+All finite checks passed.

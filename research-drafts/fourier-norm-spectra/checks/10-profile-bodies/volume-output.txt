@@ -1,0 +1,4 @@
+dimension 11 facets 28 rays 76
+normalized volume 1005/16 ordinary volume 67/42577920
+1624 simplex determinants checked; exact sum 1005/16
+height-one compact section gives the same exact volume

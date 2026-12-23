@@ -1,0 +1,12 @@
+size 2: 3 affine relative-sign spaces; max odd part 1; bound 1; independent -1
+size 3: 11 affine relative-sign spaces; max odd part 3; bound 3; independent 3
+size 4: 51 affine relative-sign spaces; max odd part 5; bound 10; independent -5
+size 5: 307 affine relative-sign spaces; max odd part 35; bound 35; independent 35
+size 6: 2451 affine relative-sign spaces; max odd part 63; bound 126; independent -63
+size 7: 26387 affine relative-sign spaces; max odd part 231; bound 462; independent 231
+Coefficient rigidity: 29210 affine sign spaces checked
+Weighted mixed differences: 732 exact positive-weight tests
+Fano core: all 5040 label permutations recover 21 pairs from seven triples
+Full family m=7: 120 invertible parameters; hierarchical gap checks passed
+Full family m=8: 247 invertible parameters; hierarchical gap checks passed
+Full family m=9: 502 invertible parameters; hierarchical gap checks passed

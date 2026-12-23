@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,mathrsfs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Fourier norm spectra and trade volumes}
+\fancyhead[R]{\small Research preprint}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\SN}{\mathcal S_N}
+\newcommand{\Spec}{\mathcal S}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Sp}{\mathcal S_N^+}
+\newcommand{\Sspec}{\mathcal S}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\Tspec}{\mathcal T}
+\newcommand{\Tx}{\mathcal T}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\gr}{\operatorname{rad}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\hypersetup{pdfauthor={Jason Gray},pdftitle={Fourier Norm Spectra and the Arithmetic of Combinatorial Trades}}
+\title{Fourier Norm Spectra and the Arithmetic of Combinatorial Trades\\[5pt]\large Ordinal structure, support geometry, exact counting exponents, and leading constants}
+\author{Jason Gray\thanks{The mathematical investigation, proofs, computational checks, and manuscript preparation were carried out by Astra (OpenAI) at the direction of Jason Gray.}}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study Fourier algebra norms of integer functions on finite abelian groups of bounded exponent and normalized volumes of integral binary trades. The norm spectrum is closed and well-ordered of type $\omega^\omega$. Its derived sets are the successive sums of positive norms. A separation theorem shows that sufficiently separated Fourier clusters of a trade are themselves trades of the original strength. It gives closedness, intrinsic additive ranks, sharp affine-rank growth and finite membership tests for trade volumes.
+
+The ambient binary Fourier spectrum and the integral trade spectrum first differ at full counting order near the integer four. For every $m\ge4$, every fixed left neighborhood of $m$ contains $\Omega(t^{2^m-m-1})$ isolated ambient norms on the grid $2^{-t}\Z$ that no trade realizes. A doubled amplitude reverses the sign of a fourfold interaction; equal-amplitude minimum trades obey an alternating sign rule. A separate equal-amplitude obstruction at seven labels detects Fano incidence. Through two, the ambient, integral and simple spectra agree exactly on the dyadic staircase. A multiplicity-splitting construction and a six-dimensional Walsh calculation prove this in every dimension. Near $5/2$ the ambient and integral spectra again agree, with three possible odd parts of the deficit.
+
+For $m=\lfloor M\rfloor$, the binary counting exponent through $M$ is $2^m-m-1$, or $\sum_{j=2}^{\min(2B,m)}\binom mj$ at multiplicity cap $B$. At norm three the leading coefficients are $1/6,1/96,1/48$ for caps one, two, and at least three. At every integer band we give convex-volume expressions for the unrestricted leading coefficients and identify the ambient and trade budgets that yield them. The fourth- and fifth-band ambient coefficients and the fourth-band trade coefficient are rational and effectively computable. Every four-label trade profile body equals the ambient polytope, whose labelled volume is $67/42{,}577{,}920$. One of its vertices has no finite neutral trade realization, with sharp approximation error $1/h$ when $4\mid h$. Trade signatures first give different closed bodies at five labels. The distance of the five-cycle from the neutral body lies between $1/135$ and $1/107$, with the upper endpoint sharp for presentations having at most four active labels at each coordinate. We classify the symmetric ambient vertices surviving the neutral and maximal signatures at every band. At fixed band the ambient polyhedrality problem is equivalent to polyhedrality of the full binary linear-rank cone on the same labels. Across unbounded bands, rational profile membership is not recursively enumerable in either model. We determine the local exponents for simple and integral trades and the full-order jump locations. For fixed exponent $N>2$ the global exponent is $\omega(N)(2^m-2)$. Cyclotomic phase expansions give the first nonbinary leading constants and eventual exact quadratic enumeration for prime powers.
+\end{abstract}
+\noindent\textbf{Keywords:} Fourier algebra norm; quantitative idempotent theorem; combinatorial trades; Cantor--Bendixson rank; cyclotomic phases; sparse dyadic expressions.\\
+\textbf{MSC 2020:} 43A25, 43A35, 05B05, 06A05.
+\clearpage
+\tableofcontents
+\clearpage
+\input{sections/01-introduction}
+\input{sections/02-foundations}
+\input{sections/03-trades}
+\input{sections/04-binary}
+\input{sections/05-multiplicity}
+\input{sections/06-nonbinary}
+\input{sections/07-constants}
+\input{sections/08-realization}
+\input{sections/09-third-band}
+\input{sections/10-trade-closure}
+\input{sections/11-integral-constants}
+\input{sections/12-realization-obstruction}
+\input{sections/13-spectrum-separation}
+\input{sections/14-general-constants}
+\input{sections/15-local-and-effective-constants}
+\input{sections/16-sharp-separation}
+\input{sections/17-small-ambient}
+\input{sections/18-profile-bodies}
+\input{sections/19-five-cycle-distance}
+\input{sections/09b-scope}
+\input{sections/10-bibliography}
+\end{document}

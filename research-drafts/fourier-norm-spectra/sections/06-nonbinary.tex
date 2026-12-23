@@ -1,0 +1,153 @@
+\section{Sharp counting laws beyond exponent two}\label{n:sec:cluster}
+For $N>2$ put $s=\omega(N)$, $P=\operatorname{rad}(N)=\prod_{p\mid N}p$. Denote by $\SN[D]$ the norms of $D$-granular measures, as defined in Section~\ref{r:sec:rank}. The notation $\cN_\epsilon$ is synonymous with $N_\epsilon$ above. Unlike the binary grid restriction, the denominator budget is imposed on the coefficients of a realization, not on the algebraic value of its norm.
+\begin{theorem}[Exact global laws]\label{n:thm:global}
+Let $N>2$, $M\geq1$ be fixed, and put $m=\lfloor M\rfloor$ and $Q_N(m)=s(2^m-2)$. Then, as $\epsilon\downarrow0$ and $h\to\infty$ respectively,
+\begin{align}
+ \cN_\epsilon(\SN\cap[0,M])&=\Theta_{N,M}\big((1+\log(1/\epsilon))^{Q_N(m)}\big),\label{n:eq:globalcover}\\
+ \#(\SN[P^h]\cap[0,M])&=\Theta_{N,M}\big((1+h)^{Q_N(m)}\big).\label{n:eq:globalgran}
+\end{align}
+The same exponent holds for the number of norms having a realization on a group of order at most $e^h$. If $m\geq2$, the lower bounds hold already in $(m-1,m)$. Replacing $P^h$ by $N^h$ in \eqref{n:eq:globalgran} does not change the exponent.
+\end{theorem}
+
+\begin{theorem}[Exact local laws]\label{n:thm:local}
+Let $N>2$, $x\in\Sp$ and $r=r_N(x)$. For some $\eta_x>0$ and each fixed $0<\eta\leq\eta_x$, the two estimates of Theorem \ref{n:thm:global} hold on $[x-\eta,x]$ with exponent $Q_N(r)=s(2^r-2)$, and constants allowed to depend on $x,\eta,N$. If $r=1$, the interval can be chosen to consist of $x$ alone in $\SN$.
+\end{theorem}
+
+The exponents are compared in Table \ref{n:tab:powers}. The new parameter count has two parts: $s(2^r-r-1)$ from intersections of two or more components and $s(r-1)$ from their relative sizes. The latter disappear in exponent two. The input remains Theorem~\ref{r:thm:input}; only the construction and counting arguments are at issue here.
+
+\begin{table}[ht]
+\centering
+\caption{Exact logarithmic covering exponents near an integer $m$. The denominator counts have the same exponents in their respective models.}\label{n:tab:powers}
+\begin{tabular}{r|rrr}
+\toprule
+$m$ & $N=2$ & $N=p^a>2$ & $N=6$ \\ \midrule
+1&0&0&0\\
+2&1&2&4\\
+3&4&6&12\\
+4&11&14&28\\
+5&26&30&60\\
+6&57&62&124\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Finite internal data]\label{n:lem:atoms}
+A cluster of at most $L$ terms with all distances at most $R$ has a subgroup $K_C$ such that its measure is constant on cosets of $K_C$, supported on a bounded number of such cosets, and has values $b/|K_C|$ there, where $b$ ranges over a finite set depending only on $N,L,R$. Its norm therefore ranges over a finite set of spectral values.
+\end{lemma}
+\begin{proof}
+Intersect the supports and the kernels of all their characters to obtain $K_C$. For any support $U_i$, the index of the intersection of the supports in $U_i$ is at most $2^{(L-1)R}$; imposing the character kernels multiplies this by at most $N^L$. Each term is constant on cosets of $K_C$, and the possible coefficients after multiplication by $|K_C|$ are $0$ or $\pm\zeta_N^j/[U_i:K_C]$. The number of occupied cosets is bounded by the sum of the indices, as are all finite choices. Pushing forward to the quotient by $K_C$ preserves the norm and the integral transform (or just note that the original cluster is integral-transform).\end{proof}
+
+Choose thresholds $R_0,\ldots,R_{L^2+1}$ with $R_{j+1}>2R_j$. Some interval $(R_j,R_{j+1}]$ contains no pair distance. Within-distance-$R_j$ is then an equivalence relation, and distinct clusters have distances greater than $R_{j+1}$. Zero clusters are dropped. For the global case choose $R_0$ so large that $2L^2 2^{-R_0}<\lfloor M\rfloor+1-M$. The sum of the cluster norms is less than $m+1$, so at most $m$ clusters are nonzero. Their internal data are bounded independently of the realizing group.
+
+For the local case choose $M>x$, and after choosing $R_j$ let $F_j$ be the finite set of possible sums of at most $L$ cluster norms with that internal bound. Choose $\delta_j>0$ so that all unequal elements of $F_j$ are at distance at least $\delta_j$ from $x$. If there are none, use one. Choose $R_{j+1}$ with $2L^2 2^{-R_{j+1}}<\delta_j/4$, and take $\eta_x>0$ smaller than $x,M-x$ and all $\delta_j/4$. For a measure with norm within $\eta_x$ of $x$, the sum of cluster norms is in $F_j$ and within $\delta_j/2$ of $x$, so it equals $x$. In particular there are at most $r_N(x)$ nonzero clusters, and the norm cannot exceed $x$.
+
+\section{The upper bounds: sizes and intersections}\label{n:sec:upper}
+Recall the mixed difference $D_I$ and its bound \eqref{b:eq:lipschitz}, valid also for complex arguments. Let $c$ be the number of nonzero clusters, $K_i$ their common subgroups from Lemma \ref{n:lem:atoms}, and $K_I=\bigcap_{i\in I}K_i$. On a nonempty intersection of one atom coset from each cluster, all the values are constant and the intersection is a coset of $K_I$. With $l$ a label of largest subgroup order in $I$, the contribution of that intersection to the norm is
+\begin{equation}\label{n:eq:term}
+ \frac{|K_I|}{|K_l|}D_I\big(b_i |K_l|/|K_i|:i\in I\big).
+\end{equation}
+The sum over the bounded list of occupied atom intersections gives the $I$-interaction. All lists of coefficients $b_i$ used in this formula range over a finite repertoire. The singleton sum is likewise in a fixed finite set (and is exactly $x$ in the local problem). The magnitude of each $I$-interaction is bounded by $C|K_I|/|K_l|$ for a uniform $C$, since the argument corresponding to $l$ is bounded. Thus only the size ratios and the intersection indices are needed once the finite choices are specified.
+
+Write $k_i(p)=v_p(|K_i|)$. Each subgroup order is $N$-smooth (all prime factors divide $N$). For a denominator budget $D=P^h$, prune before clustering. Then $|K_i|\leq C_M P^h$. The relative vectors $k_i-k_1$, $2\leq i\leq c$, take at most $O_{N,M}((1+h)^{s(c-1)})$ possible values. They determine all size ratios and the maximal label in each $I$. For every nonsingleton $I$, the vector of valuations of $[K_l:K_I]$ has nonnegative entries of size $O_{N,M}(1+h)$. Equation \eqref{n:eq:term} consequently takes at most
+\begin{equation}\label{n:eq:count}
+ O_{N,M}((1+h)^{s(c-1)+s(2^c-c-1)})=O_{N,M}((1+h)^{s(2^c-2)})
+\end{equation}
+distinct values after all interactions are summed. This is an upper bound on the number of actual norms, not a bound requiring irrational values to fall on a grid. It remains true locally with constants from the local cluster construction.
+
+For metric covering no denominator restriction is necessary. Put $T=C'/\epsilon$, with $C'$ chosen so large that omitting every interaction with $[K_l:K_I]>T$ changes the norm by less than $\epsilon/4$. For each retained interaction, all $[K_i:K_I]\leq T$, so $|k_i(p)-k_j(p)|\leq\log_p T$ for any two labels in that interaction. Form a graph on the $c$ labels joining labels in a common retained interaction. In each connected component, choose a root. Relative valuation vectors from the root are bounded in absolute value by $c\log_p T$; across all components there are at most $c-1$ relative vectors. No ratios between distinct connected components are used. For each retained $I$ the index $[K_l:K_I]\leq T$ has $s$ bounded valuation parameters. The choices of retained subsets, graph components and coefficient lists are finite. Consequently the number of possible truncated sums is at most $O_{N,M}((1+\log(1/\epsilon))^{s(2^c-2)})$. Intervals of length $\epsilon$ centered at those sums cover the norms. This proves both upper bounds in Theorems \ref{n:thm:global} and \ref{n:thm:local}. For a group of order at most $e^h$, its order divides $P^{\lceil h/\log 2\rceil}$, which supplies the denominator budget by Fourier inversion. The $N^h$ budget is sandwiched between $P^h$ and $P^{ah}$, with $a=\max_{p\mid N}v_p(N)$; hence it has the same upper exponent.
+
+The prime-by-prime argument is important for composite $N$: two arbitrarily large smooth integers can have comparable real magnitudes while their prime valuations are far apart. We bound valuation differences only after a common intersection index has been shown to be small. A direct truncation of numerical ratios would not justify \eqref{n:eq:count}.
+
+\section{Complex interactions have independent scale information}\label{n:sec:interaction}
+Fix $N>2$ and choose $\ell\mid N$ with $\ell\geq3$. Let $\xi$ be uniform on the $\ell$th roots of unity. For fixed complex $u,v$ with $|v|/|u|$ small, Taylor expansion of $|1+z|$ at $z=0$ gives
+\begin{equation}\label{n:eq:taylor}
+ \EE|u+v\xi|=|u|+\frac{|v|^2}{4|u|}+O_\ell\big(|v|^3/|u|^2\big),
+\end{equation}
+uniformly in the phases, since $\EE\xi=\EE\xi^2=0$. In particular the quadratic coefficient is nonzero. The first-order correction vanishes after averaging.
+
+For independent such phases $\xi_i$ and a finite list of nonzero amplitudes $w_i$ ordered with strong successive separation, write $l=\max I$ and assume magnitudes decrease with label, so $w_l$ is the smallest in $I$. Pair subsets in the mixed difference according to inclusion of $l$. The empty subset contributes $(-1)^{|I|-1}|w_l|$. Every nonempty subset of $I\setminus\{l\}$ has a sum whose modulus is at least half its largest magnitude if the successive ratios are sufficiently small. Apply \eqref{n:eq:taylor} after conditioning on those phases. It follows that
+\begin{equation}\label{n:eq:mixedapprox}
+ \EE D_I(w_i\xi_i:i\in I)=(-1)^{|I|-1}|w_l|+O_c\left(\frac{|w_l|^2}{\min_{i\in I\setminus\{l\}}|w_i|}\right).
+\end{equation}
+Zero amplitudes make the mixed difference zero and may simply be omitted from the domain of this assertion. For a pair $(i,i+1)$ there is a more precise expansion
+\begin{equation}\label{n:eq:pairapprox}
+ \EE D_{\{i,i+1\}}=-|w_{i+1}|+\frac{|w_{i+1}|^2}{4|w_i|}+O\left(\frac{|w_{i+1}|^3}{|w_i|^2}\right).
+\end{equation}
+These estimates hold for all fixed payload values, with constants uniform when their nonzero values range over finite sets.
+
+\section{Sharp lower bounds at arbitrary spectral values}\label{n:sec:lower}
+Let $x=x_1+\cdots+x_r$ with $x_i\in\Sp$, $r\geq2$. Take fixed realizing measures $\nu_i$ on finite abelian groups $V_i$. To arrange common nonzero points without translating complex Fourier coefficients (which need not preserve integrality), use the common product $V=\bigoplus_i V_i$. On $V$ lift $\nu_i$ by taking its tensor product with normalized Haar on every other $V_j$. Denote the resulting measure by $b_i$. Its norm is $x_i$ and its transform is integral. For every set of labels $I$ there are points of $V$ where all $b_i$, $i\in I$, are nonzero; the choices of their coordinates are independent. Introduce a common marker group $(C_\ell)^r$, with independent marker characters $\xi_i$. They will supply the phase averaging of Section \ref{n:sec:interaction}.
+
+For each $p\mid N$, make independent coordinate blocks over $\mathbb F_p$ as follows. For each subset $A\subseteq[r]$ of size at least two use a shared block of dimension $s_{A,p}$, included in the subgroup $W_i$ precisely when $i\in A$. Give each label an additional private block, with dimension chosen so that the $p$-part of $W_i$ has dimension $k_{i,p}$. All private dimensions will be nonnegative. Put
+\[
+ q_{I,p}=\sum_{A\supseteq I}s_{A,p},\qquad
+ w_i=|W_i|=\prod_{p\mid N}p^{k_{i,p}},\qquad
+ Q_I=\left|\bigcap_{i\in I}W_i\right|=\prod_{p\mid N}p^{q_{I,p}}
+\]
+for $|I|\geq2$. On the subgroup consisting of the common product $V$, markers, and $W_i$ define $\mu_i$ to be the product of $b_i$, character-Haar on the marker group (using character $i$), and Haar on $W_i$. Embed all the measures into the common direct sum of the blocks. Every $\mu_i$ is integral-transform of norm $x_i$. The sum $\mu$ is an allowed realization of exponent dividing $N$.
+
+If the $k_{i,p}$ are nondecreasing in $i$ for every prime, and increase rapidly at a designated prime, let $l=\max I$, and define
+\[
+ e_{I,p}=k_{l,p}-q_{I,p},\quad d_{i,p}=k_{i+1,p}-k_{i,p},\quad R(v)=\prod_{p\mid N}p^{-v_p}.
+\]
+The mixed-difference identity, after summing over $V$, the markers and the common variable blocks, gives the exact expression
+\begin{equation}\label{n:eq:mainidentity}
+ \norm\mu=x+\sum_{I\subseteq[r],\ |I|\geq2} R(e_I)\,C_I(d),
+\end{equation}
+where $C_I(d)$ depends only on the relative sizes $d$ and on the fixed payload and marker data. Indeed each common point contributes the mixed difference with arguments $b_i(v)\xi_i/w_i$, and the common variable block has $Q_I$ points. Homogeneity normalizes by $w_l$, giving \eqref{n:eq:mainidentity}. By \eqref{n:eq:mixedapprox}, when all successive ratios $w_i/w_{i+1}$ tend to zero,
+\begin{equation}\label{n:eq:coeffapprox}
+ C_I(d)=(-1)^{|I|-1}A_I+O\big(\max_i R(d_i)\big),\qquad
+ A_I=\sum_{v:\,b_i(v)\ne0\ (i\in I)}|b_l(v)|>0.
+\end{equation}
+For a consecutive pair $I_i=\{i,i+1\}$ the stronger exact asymptotic follows from \eqref{n:eq:pairapprox}:
+\begin{equation}\label{n:eq:edge}
+ C_{I_i}(d)=-A_{I_i}+B_i R(d_i)+O(R(d_i)^2),\qquad
+ B_i=\frac14\sum_{v:\,b_i(v)b_{i+1}(v)\ne0}\frac{|b_{i+1}(v)|^2}{|b_i(v)|}>0.
+\end{equation}
+In fact $C_{I_i}$ is a function of $d_i$ alone. These pair interactions detect a relative size through their second term, while all interactions detect their own intersection index through their leading term. In exponent two the average of $|u\pm v|$ is exactly $|u|$ for $|u|\geq|v|$ and the analogous second term is absent.
+
+\subsection{Parameter choices and separation}
+Independent parameters alone do not guarantee independent norm values. We give an explicit separation argument. Let $H$ be a large positive integer (a scale parameter, not a group) and let $\mathcal A=\{A\subseteq[r]:|A|\geq2\}$, $q=|\mathcal A|$. Choose a prime $p_0\mid N$. Assign distinct powers of two $t_A$ to the members of $\mathcal A$, assigning the largest $r-1$ powers to the consecutive pairs $I_i$. Then
+\[
+ T_I=\sum_{A\supseteq I}t_A
+\]
+are distinct integers, and the $T_{I_i}$ are all larger than every $T_I$ for nonconsecutive-pair $I$ (a subset other than one of those pairs cannot be contained in a consecutive pair). Fix an integer $B>\sum_A t_A+2$, and $\delta=1/(100r)$. Independently choose integers
+\[
+ a_{A,p},\ b_{i,p}\in[0,\lfloor\eta H\rfloor],
+\]
+where $\eta>0$ is a sufficiently small constant to be chosen, for every $p\mid N$, every $A\in\mathcal A$, and every $1\leq i<r$. Set
+\begin{align*}
+ s_{A,p_0}&=t_A H+a_{A,p_0},&s_{A,p}&=a_{A,p}&&(p\ne p_0),\\
+ k_{1,p_0}&=BH,&k_{1,p}&=H&&(p\ne p_0),\\
+ d_{i,p_0}&=\lfloor\delta H\rfloor+b_{i,p_0},&d_{i,p}&=b_{i,p}&&(p\ne p_0),
+\end{align*}
+and define subsequent $k_i$ by summing the $d_i$ from $k_1$. All private dimensions are nonnegative for small $\eta$, since $k_{i,p}\geq\sum_{A\ni i}s_{A,p}$. All subgroup orders and ambient group order have logarithms $O_{N,r,x}(H)$. Coefficient denominators divide $P^{C_0H+C_0}$ for some fixed integer $C_0$, since the payload denominators are fixed smooth integers and all block dimensions are $O(H)$. In particular the construction fits both budgets of Theorem \ref{n:thm:global} after rescaling $H$ by a fixed constant.
+
+Set
+\[
+ L_I=\big(B+(l-1)\delta-T_I\big)\log p_0+\sum_{p\ne p_0}\log p,\qquad l=\max I.
+\]
+These are positive constants. They differ pairwise by at least $(1-(r-1)\delta)\log p_0$, and all consecutive pairs have smaller $L_I$ than any other interaction. Uniformly in the choices,
+\begin{align}
+ \log R(e_I)&=-L_I H+O(\eta H+1),\label{n:eq:scales}\\
+ \log R(d_i)&=-\delta H\log p_0+O(\eta H+1).
+\end{align}
+The implicit constants depend on $N,r$ but not $H$ or $\eta$. They can be bounded uniformly for $0<\eta<1$. We also need separation within each scale, not merely between scales. For vectors of nonnegative exponents in a box of side widths $O(\eta H+1)$, factor their reciprocals by the componentwise minimum exponent vector in that box. The remaining reciprocals have integer denominators at most $\exp(O(\eta H+1))$. Two unequal ones differ by at least the reciprocal product of those denominators, by integrality. Distinct exponent vectors give unequal rationals by unique factorization. Together with \eqref{n:eq:scales} this shows that, for unequal $e_I,e'_I$ and unequal $d_i,d'_i$ respectively,
+\begin{align}
+ |R(e_I)-R(e'_I)|&\geq\exp(-L_I H-O(\eta H+1)),\label{n:eq:sep1}\\
+ |R(d_i)-R(d'_i)|&\geq\exp(-\delta H\log p_0-O(\eta H+1)).\label{n:eq:sep2}
+\end{align}
+Choose $\eta$ so small that every constant multiplying $\eta$ in these estimates and in their sums below is less than $\delta\log p_0/10$. This is possible because there are finitely many estimates for fixed $N,r$. Equivalently, all comparisons can be made with a single sufficiently large uniform constant and $\eta$ less than $\delta\log p_0$ divided by ten times that constant.
+
+Consider two choices of parameters. Order interactions by increasing $L_I$, so consecutive pairs come first. If a consecutive pair is the first one for which $(e_{I_i},d_i)$ differs, all earlier contributions in \eqref{n:eq:mainidentity} are exactly equal. If its $e$ differs, the difference of the leading terms $-A_I R(e_I)$ has the lower bound \eqref{n:eq:sep1} times $A_I>0$. The two second and higher terms are $O(\exp(-L_IH-\delta H\log p_0+O(\eta H+1)))$ and are negligible compared with it. If $e$ agrees and $d_i$ differs, use instead the second term and \eqref{n:eq:sep2}. The absolute difference is bounded below by a positive constant times
+\[
+ \exp(-L_I H-\delta H\log p_0-O(\eta H+1)).
+\]
+The remainder has an additional factor $\exp(-\delta H\log p_0+O(\eta H+1))$ and is negligible. All later interactions are negligible compared with either lower bound, by the fixed gap between distinct $L_I$ and the boundedness of $C_I$. Thus the two norms differ, by at least $\exp(-C_1 H)$ for some fixed $C_1$ and all sufficiently large $H$.
+
+Otherwise all consecutive pairs agree in $(e,d)$. Every vector $d_i$ is now the same, so the full coefficient functions $C_I(d)$ agree exactly. If any other $e_I$ differs, the first such interaction has difference bounded below by \eqref{n:eq:sep1} times $|C_I(d)|$, which is bounded away from zero by \eqref{n:eq:coeffapprox}. Again all later interactions are negligible. If no $e_I$ differs, all $k_i$ agree since $k_1$ was fixed. Therefore all $q_I$ agree, and descending inclusion (M\"obius inversion) recovers every $s_A$. The original parameter tuples are identical. This proves injectivity and the uniform exponential separation for all distinct choices.
+
+The number of choices is
+\[
+ (1+\lfloor\eta H\rfloor)^{s(q+r-1)}=\Theta_{N,r,x}(H^{s(2^r-2)}).
+\]
+All resulting norms tend uniformly to $x$ by \eqref{n:eq:mainidentity} and positivity of all $L_I$. They are strictly below $x$: at a point in the common intersection where all payloads are nonzero the independent marker phases can be chosen so that two of the nonzero contributions are not positively collinear, giving a strict triangle loss. Taking $H$ a sufficiently small constant times $h$ or $\log(1/\epsilon)$ proves the lower bounds for denominator, ambient group order and metric counts. For the last one, choose $H$ so that $\exp(-C_1H)>\epsilon$; each interval covers at most one constructed norm. For local $r=r_N(x)$ use a maximal decomposition; $r=1$ follows from the local upper argument and fixed realization of $x$. Globally take $x=m$ and $r=m$, as every positive summand is at least one and $m$ is a sum of $m$ unit norms. For $M$ between integers the same lower bound lies below $M$. This completes Theorems \ref{n:thm:global} and \ref{n:thm:local}.

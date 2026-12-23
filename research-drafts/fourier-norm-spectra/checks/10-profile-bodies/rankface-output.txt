@@ -1,0 +1,2 @@
+35 linear-rank rays, all matched by finite graphic models
+376 simplices; ordinary volume 137/10461394944000

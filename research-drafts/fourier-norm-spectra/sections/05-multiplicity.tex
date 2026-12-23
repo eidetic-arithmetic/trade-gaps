@@ -1,0 +1,140 @@
+\section{The complete bounded-multiplicity hierarchy}\label{sec:cap}
+The square identity for simple measures is not an isolated phenomenon. There is an exact intermediate theory for every fixed integer bound on the signed coefficients of a trade. In this section $B\ge1$ is that bound; the letter $L$ continues to denote a coset-length bound. Define
+\[
+ E_B(m)=\sum_{j=2}^{\min(2B,m)}\binom mj,\qquad
+ \mathcal S_{2,B}=\{\|\mu\|_1:\mathscr F\mu\text{ integral},\; 2^h\mu(u)\in[-B,B]\cap\Z\text{ for some }h\ge0\}.
+\]
+The group in the second definition ranges over finite binary groups. Denote by $\mathcal T_B$ the normalized trade spectrum with $|z(u)|\le B$, including zero, and by $V_B(M,t)$ its positive volume count at strength $t$ and upper bound $M2^t$. Thus $\mathcal T_1=\mathcal T_{\rm simp}$, $\bigcup_B\mathcal T_B=\mathcal T$, and $\mathcal T_B\subseteq\mathcal S_{2,B}$. The multiplicity refers to the reduced signed table, so that a block common to both legs has already been canceled.
+
+\begin{theorem}[Exact intermediate exponents]\label{thm:capcount}
+Fix $B\ge1$, $M\ge1$, and $m=\lfloor M\rfloor$. Then
+\begin{align}
+ V_B(M,t)&=\Theta_{B,M}((1+t)^{E_B(m)}),\label{eq:capcount}\\
+ \#(\mathcal S_{2,B}\cap[0,M]\cap 2^{-h}\Z)&=\Theta_{B,M}((1+h)^{E_B(m)}),\\
+ N_\epsilon(\mathcal S_{2,B}\cap[0,M])&=\Theta_{B,M}((1+\log(1/\epsilon))^{E_B(m)}).
+\end{align}
+The last two assertions hold also for $\overline{\mathcal T_B}$ in place of $\mathcal S_{2,B}$. For $m\ge2$, every lower bound is attained already in $(m-1,m)$ after normalization. In the norm count one can additionally require a realization with $2^h\mu$ integer-valued and bounded by $B$. Uniform block size, when free to vary, gives the same trade-counting exponent.
+\end{theorem}
+Thus for $m\le2B$ the full exponent $2^m-m-1$ occurs, while for fixed $B$ and large integer $m$ the exponent is a polynomial of degree $2B$ in $m$, with leading coefficient $1/(2B)!$. This is a statement about the exponent of the counting function, not about the leading coefficient of that function. Table~\ref{tab:cap} shows the first transition values.
+\begin{table}[ht]
+\centering
+\caption{Sharp exponents under progressively relaxed multiplicity caps. The last column permits unrestricted multiplicities.}\label{tab:cap}
+\begin{tabular}{rrrrr}\toprule
+$m$ & $B=1$ & $B=2$ & $B=3$ & Unrestricted \\\midrule
+2&1&1&1&1\\
+3&3&4&4&4\\
+4&6&11&11&11\\
+5&10&25&26&26\\
+6&15&50&57&57\\
+7&21&91&119&120\\
+8&28&154&238&247\\
+9&36&246&456&502\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The polynomial upper bound}
+\begin{lemma}[Bounded-amplitude clusters]\label{lem:capclusters}
+If $2^h\mu$ is integer-valued and bounded by $B$ in absolute value, and $\norm\mu\le M$, there is a decomposition into at most $\lfloor M\rfloor$ nonzero clusters, each satisfying the same coefficient condition at $h$. The bounds on their internal distances and atom counts depend only on $M,B$. Moreover, the cluster atom subgroups have dimensions in $[h-C,h+C]$ for a constant $C=C(M,B)$.
+\end{lemma}
+\begin{proof}
+Apply the two-sided size pruning of Lemma~\ref{b:lem:prune} with the following change: choose a positive integer $b$ with $2^b>L^2+B+L+1$. The upper size pruning is unchanged, since it used only granularity. For the lower size pruning, at an empty interval $[h-(j+1)b,h-jb)$ the sum of the smaller-dimension terms is a multiple of $2^{-h+(j+1)b}$ pointwise. Subtracting the remaining terms from the original measure bounds its magnitude by
+\[
+ B2^{-h}+L2^{-h+jb}<2^{-h+(j+1)b}.
+\]
+It vanishes. Thus every remaining supporting dimension is in $[h-Lb,h+Lb]$. With this size bound, use the empty-interval clustering and the uncovered-atom argument of Lemma~\ref{b:lem:simpleclusters}. Namely, for each cluster choose its common subgroup $K_C$ by intersecting its supports and character kernels. Its atoms have at least $2^{h-Lb-(L-1)R_j-L}$ points; by choosing $R_{j+1}>2Lb+(L-1)R_j+L+\log_2 L+1$ (integer thresholds) the supports of the other clusters cannot cover any occupied atom. The value of the cluster is consequently equal to a value of the original measure at some point of each atom, and satisfies the bound and granularity everywhere. Its atom dimension differs from $h$ by a bounded amount. Choose the starting threshold sufficiently large that the triangle loss bound \eqref{r:eq:cancel} is less than $\lfloor M\rfloor+1-M$. Each nonzero cluster is integral-transform, of norm at least one, so at most $\lfloor M\rfloor$ survive.
+\end{proof}
+
+There is a unique polynomial $P_B\in\Q[X]$ of degree at most $B$ with $P_B(j^2)=j$ for $j=0,\ldots,B$. Let $Q_B(X)=P_B(X^2)$. Then $Q_B(0)=0$, $Q_B(u)=|u|$ for integers $|u|\le B$, and $Q_B$ has degree at most $2B$. The polynomial identity replaces the square identity when $B>1$. For a finite label set $I$ let
+\[
+ D_I^{Q_B}(a)=\sum_{J\subseteq I}(-1)^{|I|-|J|}Q_B\left(\sum_{i\in J}a_i\right).
+\]
+Expanding each monomial shows that $D_I^{Q_B}$ vanishes identically when $|I|>2B$: every surviving monomial has to contain all $|I|$ arguments. It also vanishes if any argument is zero. M\"obius inversion gives $Q_B(\sum_i a_i)=\sum_{I\ne\varnothing}D_I^{Q_B}(a)$ for every tuple, regardless of whether intermediate subset sums exceed $B$. It is important to use the polynomial on those intermediate sums, not to assume they are within the allowed amplitude range.
+
+For the clusters of Lemma~\ref{lem:capclusters} write $z_i=2^h\mu_i$. Both each $z_i$ and $z=\sum_i z_i$ take values in the finite interval $[-B,B]\cap\Z$. Therefore
+\[
+ \norm\mu=\sum_i\norm{\mu_i}+2^{-h}\sum_{2\le |I|\le 2B}\sum_u D_I^{Q_B}(z_i(u):i\in I).
+\]
+For a fixed $I$ partition the nonzero domain of this summand by the occupied atom of every involved cluster. Each nonempty intersection is a coset of $\bigcap_{i\in I}K_i$, of dimension $k_I$. The polynomial mixed difference is a constant from a fixed finite rational set on each such intersection. There are boundedly many intersections. Hence the whole contribution of $I$ has the form $a_I2^{k_I-h}$ where $a_I$ ranges over a finite set; $k_I\le h+C$ by the pruning lemma. The singleton sum also takes finitely many values. With $c\le m$ clusters, there are at most $E_B(m)$ nonsingleton parameters. Absorbing the bounded negative exponents into coefficients yields the finite dyadic expression of Lemma~\ref{b:lem:count}. Its grid, metric and closure bounds prove all the upper estimates of Theorem~\ref{thm:capcount}, including the coefficient-budget restriction, since the norm of a $2^h$-granular binary measure is on $2^{-h}\Z$. The trade count uses the grid $2^{-t}\Z$. No estimate on the degree of the norm as a polynomial in geometric intersection sizes was required.
+
+\subsection{A marker construction imposing the cap}
+It remains to prove that all the permitted interactions can occur independently, even under the pointwise cap and the trade-strength conditions. A construction using fixed groups of mutually canceling cubes would lose interactions between labels in the same group; instead we impose comparisons conditional on the set of cubes containing the point.
+
+\begin{lemma}[All allowed intersections with bounded signs]\label{lem:capmarker}
+For every $m\ge2$ and $B\ge1$, there are $m$ parametrized signed affine cubes $C_1,\ldots,C_m$ on a finite common marker coordinate set, each having the same free dimension $a$, with these properties:
+\begin{enumerate}
+\item $\bigcap_{i\in I}C_i$ is nonempty if and only if $1\le |I|\le 2B$ (or $|I|\le m$ if $2B>m$).
+\item At every point of the union, at most $B$ cubes contribute a positive sign and at most $B$ contribute a negative sign.
+\item On each nonempty nonsingleton intersection there is a point at which the participating cube signs are not all equal.
+\end{enumerate}
+Every ground coordinate of each cube is a constant, a free bit, or its complement, and its sign is the parity of its free bits times an overall sign.
+\end{lemma}
+\begin{proof}
+Introduce marker bits $u_i,v_i$ for every label $i\in[m]$. Cube $C_i$ imposes $v_i=u_i$, and initially there are no other constraints. For every set $J\subseteq[m]$ of size $B+1$, make a path of $B+1$ edges from $u_{\min J}$ to $u_{\max J}$, with fresh internal vertices and with a fresh dummy bit on each edge. Assign the edges bijectively to the labels of $J$, for definiteness in increasing order along the path. The label assigned to an edge from bit $w$ to bit $w'$ imposes
+\[
+ w'=w+e\pmod2,\qquad \text{dummy}=w,
+\]
+where $e=0$ except on the last edge, where $e=1$. No other cube imposes that edge's constraints. The dummy bits do not appear elsewhere. In the intersection of all labels of $J$, the chain forces $u_{\min J}+u_{\max J}=1$. If at least one label of $J$ is missing, the broken path puts no constraint between its two endpoint marker bits. All internal and dummy bits are otherwise local to the path.
+
+For each label $i$ individually, the equations have a simple structure. Its initial pair $u_i,v_i$ forms one even-sized equivalence class. In each path it imposes at most one edge, which merges two otherwise separate bit classes together with one fresh dummy. Each edge has at most one endpoint among the original $u_j$ (the path has length at least two). Thus as all its edges are imposed, the components containing original bits can grow only by adding two fresh bits at a time, and all other components have odd size. No two original bit classes are joined within a single cube, and there is no contradictory cycle. Exactly one equivalence class, the one containing $u_i$, has even size. Complement constraints change only the constants in expressions for bits. The dimension of each cube is
+\[
+ a = D-1-2\binom{m-1}{B},
+\]
+where $D$ is the number of marker coordinates and the binomial is zero if $B>m-1$. Indeed each assigned edge introduces two independent equalities and each label is in exactly $\binom{m-1}{B}$ paths. In each class choose a representative free bit, choosing $u_i$ itself for the even class. The parity of all marker coordinates differs from the parity of these free bits by $u_i$ and a constant. By choosing the overall sign of each cube, its sign at a marker point $x$ is therefore exactly
+\begin{equation}\label{eq:capmarksign}
+ (-1)^{\sum_{k=1}^D x_k+u_i}.
+\end{equation}
+Here and throughout, these sums in exponents are taken modulo two. This verifies the required signed-cube form.
+
+At a point belonging to the cubes with labels $I$, every $J\subseteq I$ of size $B+1$ forces the endpoint bits $u_{\min J},u_{\max J}$ to differ. Hence neither bit value can occur among the $u_i$ for $i\in I$ more than $B$ times: otherwise take $J$ among labels with the same bit value. In particular $|I|\le2B$. Formula \eqref{eq:capmarksign} gives property 2.
+
+Conversely take any nonempty $I$ of size $s\le2B$. In its increasing order assign bit zero to the first $\min(s,B)$ labels and bit one to the rest. If $s\ge B+1$, the extremes of every $(B+1)$-subset of $I$ are at positions at least $B$ apart, so they have opposite bits. For $s\le B$ there are no full-path constraints, so the $u_i$ in $I$ may instead be assigned arbitrarily. The other original bits are arbitrary. Each path with all its labels in $I$ has compatible endpoints, and each path not fully present has independent broken components, which can be completed regardless of the endpoint bits. Assign all dummy bits consistently where constrained, arbitrarily elsewhere. Also impose the selected $v_i=u_i$. This gives a point of the common intersection. If $s\ge2$, choose a mixed bit assignment when $s\le B$; when $s>B$ the assignment already has both values. The relative signs are given by the $u_i$, proving property 3. This establishes the lemma.
+\end{proof}
+
+\subsection{Independent cancellation parameters}
+Let $k=\min(m,2B)$ and $\mathcal A=\{A\subseteq[m]:2\le |A|\le k\}$, of size $q=E_B(m)$. Use the marker cubes of Lemma~\ref{lem:capmarker}. For each $A\in\mathcal A$ introduce a shared block of $s_A\ge0$ bits free precisely on the cubes with label in $A$, fixed to zero otherwise. Give cube $i$ a private block of $h-a-\sum_{A\ni i}s_A$ free bits. For sufficiently large $h$ and $\sum_A s_A\le h/4$, these sizes are nonnegative, and every cube has dimension $h$. The sign on shared or private bits is full parity. At a common point of a collection of cubes, the additional parity factor is the same for all participating cubes, since every coordinate not free in a cube is zero there. Hence the cap of Lemma~\ref{lem:capmarker} continues to hold. Summing the signed cube tables gives a trade of strength $h-1$, since each cube has the free-bit property proved in Section~\ref{b:sec:intlower}. Its pointwise multiplicities are bounded by $B$ even before cancellation within a sign.
+
+For $I\in\mathcal A$, write $q_I=\sum_{A\supseteq I}s_A$ and let $M_I$ denote the nonempty marker intersection. With the ordinary absolute-value mixed difference $D_I$, define the fixed integer
+\[
+ b_I=\sum_{x\in M_I}D_I(\varepsilon_i(x):i\in I),
+\]
+where $\varepsilon_i(x)$ are the signed marker values. By the finite-difference calculation \eqref{b:eq:signmixed}, the summand vanishes when all signs agree and otherwise has constant sign $(-1)^{|I|-1}$ and strictly positive absolute value. Lemma~\ref{lem:capmarker}(3) therefore makes every $b_I$ nonzero. In the full intersection the shared free bits are precisely those with $A\supseteq I$, and the common parity factor does not change the mixed difference. Intersections of size greater than $k$ are empty. Summing the ordinary absolute-value mixed differences yields the exact identity
+\begin{equation}\label{eq:capformula}
+ \rho=m+\sum_{I\in\mathcal A} b_I2^{q_I-h}.
+\end{equation}
+All parameters $s_A$ can be varied independently on intervals of lengths proportional to $h$. To see distinctness use the proof of Lemma~\ref{b:lem:parameters}, assigning distinct binary weights to the $q$ members of the present family $\mathcal A$. Its argument applies unchanged: the set of supersets in $\mathcal A$ distinguishes $I$ because it contains $I$ itself and the inclusion order is antisymmetric; descending inclusion recovers every $s_A$ from $q_I$. Choose disjoint scale intervals for the $q_I$, with total $s_A\le h/4$. The highest differing interval dominates the lower ones, because all coefficients $b_I$ are fixed and nonzero. Thus there are $\Omega_{B,m}(h^q)$ distinct values, all within $O_{B,m}(2^{-3h/4})$ of $m$. Strict triangle loss holds since any chosen pair of labels has a marker point with mixed signs and its full intersection contains a corresponding point; the possible presence of additional labels does not remove the strict loss. For large $h$, every value lies in $(m-1,m)$. This proves the required lower bound for all finite caps. For $m=1$ the minimum cube suffices. For covering counts choose $h$ so that distinct grid points of mesh $2^{-h}$ are separated by more than $\epsilon$; for the grid and coefficient counts use the constructed strength $h-1$. The uniform-block encoding of Section~\ref{b:sec:simplower} preserves multiplicity. Theorem~\ref{thm:capcount} is proved.
+
+\subsection{Strictness, closure, and finite membership}
+The cap is a genuine invariant of numerical realizability, even if arbitrary strengths and ground sets are allowed.
+\begin{corollary}[Every multiplicity level is distinct]\label{cor:capstrict}
+For any $B<C$ and integer $m\ge2B+1$, infinitely many normalized trade values in $\mathcal T_C\cap(m-1,m)$ lie outside $\mathcal S_{2,B}$ and its closure, hence also outside $\overline{\mathcal T_B}$. At strength $t$, the proportion of distinct cap-$C$ volumes in that band which belong to $\overline{\mathcal S_{2,B}}$ is
+\[
+ O_{B,C,m}\big((1+t)^{E_B(m)-E_C(m)}\big).
+\]
+In particular neither the full integral-trade spectrum nor the full binary norm spectrum can be obtained from any fixed multiplicity bound, even by taking closures.
+\end{corollary}
+\begin{proof}
+Apply the finite dyadic expression upper bound, which also holds on the closure, using $M=m$. Compare it with the lower count of Theorem~\ref{thm:capcount} at cap $C$. Since $m\ge2B+1$ and $C>B$, $E_C(m)>E_B(m)$. The quotient tends to zero and the difference in counts tends to infinity. The same argument works even if one counts values realized at all strengths and takes closures before comparing on the dyadic grid.
+\end{proof}
+
+\begin{theorem}[Topology of the bounded-amplitude Fourier spectra]\label{thm:captop}
+For every finite $B\ge1$, $\mathcal S_{2,B}$ is a closed well-ordered additive submonoid of $\mathcal S_2$, and for each $j\ge1$
+\begin{equation}\label{eq:capderivative}
+ (\mathcal S_{2,B})^{(j)}=(j+1)\mathcal S_{2,B}^{+}.
+\end{equation}
+It has the same order type $\omega^\omega$ and the same integer-cut order types $\omega^{m-1}+1$ as $\mathcal S_2$. Nevertheless the inclusions $\mathcal S_{2,B}\subsetneq\mathcal S_{2,B+1}$ are strict. The increasing union of these closed submonoids is $\mathcal S_2$.
+\end{theorem}
+\begin{proof}
+In exponent two, translation of a measure multiplies its transform by a sign and preserves integral transform. To add two capped norms exactly, first make their coefficient denominators equal by tensoring the smaller-budget measure with a normalized Haar measure on a binary space of the required dimension; the scaled integer amplitudes are unchanged. Put the measures in disjoint tagged affine sectors of a direct sum (using a selector bit). Translation and embedding preserve integral transform, and the cap and common budget persist on the disjoint union. This proves additivity.
+
+For a convergent sequence of capped norm values choose realizing measures with respective budgets $2^{h_n}$. Apply Lemma~\ref{lem:capclusters}, pass to a subsequence with fixed number of terms and bounded or divergent pair distances, and choose clusters with those bounded distances. More explicitly, apply the two-sided pruning first; after passing to such a subsequence, the common atom dimensions in any bounded-distance cluster differ from $h_n$ by a bounded amount. Divergent cross distances then give the uncovered-atom property used in Lemma~\ref{lem:capclusters} for every sufficiently large $n$. Thus every cluster is itself capped at $h_n$. Its norm belongs to a finite set by Lemma~\ref{r:lem:cluster}, so pass to constant cluster norms. Cross-cluster cancellation tends to zero by \eqref{r:eq:cancel}. Their sum is a capped norm by additivity, establishing closedness. If the sequence consisted of distinct norms at least two positive cluster norms must survive. This proves $(\mathcal S_{2,B})'\subseteq2\mathcal S_{2,B}^+$.
+
+For the converse choose two positive capped norms, synchronize budgets as before and translate each measure to have nonzero mass at the origin. Embed them on independent coordinate groups, choosing opposite signs at the common origin. Their only overlap is that point; the absolute difference of the two scaled multiplicities is at most $B$. Before embedding tensor both with Haar probabilities on separate binary groups of dimension $n$. This increases the common denominator by $2^n$ and leaves the cap unchanged. The norm is now the sum of the original norms minus $2^{-n}$ times a fixed positive deficit. The resulting values are distinct and tend to the sum from below. This gives the reverse inclusion. The sum-derivative identity \eqref{r:eq:sumderive} proves all the higher derivatives. The least positive value is one, so the ordinal argument of Section~\ref{r:thm:spectrum} (equivalently the proof following \eqref{r:eq:sumderive}) applies. Strictness follows from Corollary~\ref{cor:capstrict}. Every binary integral-transform measure has a dyadic coefficient denominator and finite amplitude at that denominator; hence it belongs to some cap. This proves the union assertion.
+\end{proof}
+This theorem concerns bounded-amplitude Fourier measures, not all trades of bounded multiplicity. The closure assertion here alone does not imply closedness of $\mathcal T_B$; Section~\ref{sec:tradeclosure} proves it independently. Theorem~\ref{thm:strict-spectrum} gives numerical separation in the unrestricted case. The trade moment constraints are stronger than Fourier integrality.
+
+\begin{corollary}[Finite membership under a fixed amplitude cap]\label{cor:capdecision}
+Given $B$ and a nonnegative dyadic rational $x$, membership in $\mathcal S_{2,B}$ is decidable by finite enumeration, using an admissible quantitative coset-length bound. For fixed $x$ and $B$, the enumeration needs only bounded group dimension and bounded denominator exponent, even if a hypothetical realization uses arbitrarily large values of both.
+\end{corollary}
+\begin{proof}
+The case $x=0$ is immediate. Choose $M>x$ and refine the threshold recursion of Theorem~\ref{r:thm:effective} to include the inequalities of Lemma~\ref{lem:capclusters}. The two-sided pruning is performed first. As in the effective clustering proof, any realizing measure admits bounded-distance capped clusters whose norms sum exactly to $x$: the gap between $x$ and any other candidate finite sum at each threshold dominates the triangle loss. Let a cluster's atom subgroup have dimension $k$, with $|k-h|\le C$ and the generated support group's quotient by that subgroup of bounded dimension. Push the cluster forward by a subspace of the atom subgroup of dimension $\min(k,h)$. Each coefficient on the quotient is the original constant coefficient multiplied by $2^{\min(k,h)}$; hence it remains capped at budget exponent $h-\min(k,h)$, a bounded nonnegative number. Its quotient support group has bounded dimension since $k-\min(k,h)\le C$. The integral-transform condition is preserved by pushforward. Thus each cluster norm can be realized with bounded dimension and budget exponent. Enumerate all such capped measures, testing integrality exactly, and all sums of at most $L$ of their norms. Additivity proves sufficiency of any matching sum; the construction proves necessity. All finite bounds depend on $B,M,x,L$, but not on the hypothetical original realization.
+\end{proof}

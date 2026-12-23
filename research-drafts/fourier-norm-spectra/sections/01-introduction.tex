@@ -1,0 +1,49 @@
+\section{Introduction and main results}
+A nonzero binary $[t]$-trade has minimum volume $2^t$ (the definition and its short Fourier proof are given in Section~\ref{r:sec:trades}). The problem of describing volumes near this minimum has led to sharp gaps theorems and classifications of affine types \cite{Krotov,Ghorbani}. We ask a different question: what is the organization of the \emph{entire} normalized volume spectrum, with the strength and ground set both allowed to vary? In particular, can distinct normalized volumes approach a limit from above? How many values can occur in a fixed multiple of the minimum as $t$ increases?
+
+The ambient harmonic-analysis problem is useful in its own right. For a finite abelian group $G$, write
+\[
+\widehat f(\gamma)=\frac1{|G|}\sum_{x\in G} f(x)\overline{\gamma(x)},\qquad
+\|f\|_{A(G)}=\sum_{\gamma\in\widehat G}|\widehat f(\gamma)|.
+\]
+For an integer $N\ge1$, put
+\[
+\mathcal S_N=\{\|f\|_{A(G)}: G\text{ finite abelian},\ NG=0,\ f:G\to\Z\},
+\qquad \mathcal S_N^+=\mathcal S_N\setminus\{0\}.
+\]
+The condition $NG=0$ allows all exponents dividing $N$, including the trivial group. The spectrum of values for indicator functions is an important special subproblem, studied for small norms in \cite{Saeki,MudgePham}; we consider all integer-valued functions, not just indicators. We use the dimension-free coset decomposition established by Green--Sanders and its integer-valued refinement \cite{GS,Sanders}. Sanders also establishes a qualitative norm-additive decomposition in the locally compact setting \cite[Theorem~12.5]{Sanders}; its bounded-exponent consequence is stated separately in Proposition~\ref{r:prop:lca}. Here we exploit bounded group exponent and compare sequences of finite decompositions to determine the possible limiting \emph{values}. The new issue is the interaction of the normalized subgroup measures, rather than another bound on the length of their decomposition.
+
+If $X\subseteq\R$, write $X'$ for its derived set (limits of sequences of distinct elements), $X^{(0)}=X$, and $X^{(j+1)}=(X^{(j)})'$. For $r\ge1$, $rX$ denotes the $r$-fold Minkowski sum, not dilation. The order type of a well-ordered subset of $\R$ is its ordinal in the usual increasing order.
+\begin{theorem}[Main spectrum theorem]\label{r:thm:spectrum}
+For every $N\ge2$ the following hold.
+\begin{enumerate}
+\item $\mathcal S_N$ is closed, well-ordered, and closed under addition and multiplication. Its least positive element is $1$. All elements are algebraic numbers; for $N=2$ they are dyadic rationals.
+\item For each integer $j\ge1$,
+\begin{equation}\label{r:eq:derivative}
+\mathcal S_N^{(j)}=(j+1)\mathcal S_N^+.
+\end{equation}
+Thus a positive norm is isolated exactly when it is not the sum of two positive norms. More generally, the largest $j$ for which a positive norm belongs to the $j$th derived set is one less than its largest length as a sum of positive norms.
+\item For every integer $m\ge1$, the set $\mathcal S_N\cap[0,m]$ has order type $\omega^{m-1}+1$. The full spectrum has order type $\omega^\omega$.
+\end{enumerate}
+\end{theorem}
+Here $\omega^\omega$ describes the order of the numerical values, not a parameter of their realizations. In particular there is a right-hand gap above \emph{every} real threshold, not only above the smallest possible norms. The integer $m$ is the first point of derived order $m-1$; below $m$ that order cannot occur. The exceptional case $N=1$ is simply $\mathcal S_1=\Z_{\ge0}$, a discrete set of type $\omega$.
+
+
+The principal quantitative results are collected in Table~\ref{tab:overview}. In that table $M\ge1$, $m=\lfloor M\rfloor$, $s=\omega(N)$ is the number of prime divisors of the fixed exponent, and $B$ is a fixed positive integer bounding each signed block multiplicity. All counts are of \emph{distinct values}, not of isomorphism classes of realizing functions. The trade counts refer to a fixed strength $t$; the norm counts use coefficient denominators supported on the primes of $N$ and the corresponding logarithmic metric resolution. We use $h$ for the denominator exponent and usually $h=t+1$ for a trade.
+\begin{table}[ht]
+\centering
+\caption{Exact powers in the counting laws. Each row holds below the fixed bound $M$, and the norm rows also give a logarithmic covering law.}\label{tab:overview}
+\begin{tabular}{ll}\toprule
+Model & Polynomial exponent\\\midrule
+Binary Fourier norms / unrestricted integral trades & $2^m-m-1$\\
+Simple binary trades & $\binom m2$\\
+Binary trades of multiplicity at most $B$ & $\displaystyle\sum_{j=2}^{\min(2B,m)}\binom mj$\\[3pt]
+Nonbinary exponent $N>2$ & $\omega(N)(2^m-2)$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The common mechanism is a bounded collection of clusters of coset measures, whose nonzero norms sum to the limiting value. At a positive norm $x$, their greatest possible number is the additive rank $r_N(x)$, which equals one plus the Cantor--Bendixson rank. Intersections give the independent scale parameters in the binary model. Complex phases additionally preserve relative sizes; at the first accumulation point their Taylor jets control exact metric constants. Bounded block multiplicity changes the order of the interactions that can be observed, producing the intermediate exponents of Table~\ref{tab:overview}. The proof of the intermediate law uses a new marker construction and applies to every finite multiplicity cap.
+
+Sections~\ref{r:sec:effective}--\ref{r:sec:generalcover} develop the effective and geometric consequences of clustering. Sections~\ref{r:sec:trades}--\ref{b:sec:local} give the binary theory and its trade applications. The bounded-multiplicity extension follows in Section~\ref{sec:cap}. Sections~\ref{n:sec:cluster}--\ref{n:sec:lower} give the nonbinary counting theorem. Sections~\ref{c:sec:constants}--\ref{c:sec:exact} compute the first-band constants. Finally Sections~\ref{c:sec:core}--\ref{c:sec:decide} give finite decision bounds for isolated trade values. This is one self-contained treatment of the results, not a collection of papers requiring cross-citations to one another. The quantitative idempotent theorem and the linear-forms-in-logarithms bound are the principal external inputs. Section~\ref{sec:thirdband} computes a higher-band leading coefficient, $1/6$, for simple trades at norm three, by classifying three norm-one cluster interactions. Section~\ref{sec:tradeclosure} resolves closedness for every trade spectrum, identifies every derived set, and extends finite decidability to all binary norm values. Section~\ref{sec:integralconstant} determines the remaining third-band coefficients. Section~\ref{sec:characteristic-obstruction} exhibits a separated binary intersection profile that cannot be realized by minimum trades. Section~\ref{sec:numerical-separation} turns that obstruction into actual numerical nonrealizability by recovering labels from separated scales. It proves $\mathcal T\subsetneq\mathcal S_2$ and a full-order family of isolated missing norms in every integer band $m\ge7$. Section~\ref{sec:general-binary-constants} establishes the existence of all integer-band unrestricted binary leading coefficients, with exact convex-volume expressions and strict inequality between the trade and ambient coefficients for $m\ge7$. Section~\ref{sec:local-effective-frontier} gives the sharp local trade exponent at every positive value, the full-order jump locations within each band and the first-half plateaus, and finite rational-volume algorithms for the fourth and fifth ambient leading constants. The actual general numerical evaluation, the smaller multiplicity caps beyond the third band, and the nonbinary higher-band leading coefficients are not resolved.
+
+Sections~\ref{sec:sharp-separation} and~\ref{sec:small-ambient} establish the sharp integer threshold and the global small-norm classification. At four labels an amplitude ratio of two produces an extra positive interaction that no trade can match. Below two, splitting the multiplicities of an integer Walsh table and analyzing the remaining quadratic parity case give agreement with simple trades in every dimension. The least individual missing norm lies strictly between two and four.

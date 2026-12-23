@@ -1,0 +1,6 @@
+Mixed-difference identities: 508 sign vectors, including superincreasing weights: PASS
+Integral signed-cube norm formulas and sampled Walsh divisibility: 30 instances: PASS
+Simple signed-cube pair-cancellation formulas: 19 instances: PASS
+Independent powers on separated parameter windows: 218 distinct instances: PASS
+Noninteger-norm payload construction: 8 instances: PASS
+All checks passed. Finite tests are not formal certification of general theorems.
